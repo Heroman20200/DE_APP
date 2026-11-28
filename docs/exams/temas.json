@@ -1,0 +1,224 @@
+[
+ {
+  "area": "BigQuery",
+  "temas": [
+   "BigQuery"
+  ],
+  "resumen": "Almacén de datos serverless para analítica SQL a gran escala. Pagas por bytes escaneados (bajo demanda) o por capacidad reservada (slots), así que el diseño de tablas importa.",
+  "claves": [
+   "Particiona por fecha o ingesta y agrupa (clustering) por columnas de filtro para escanear menos.",
+   "LIMIT no reduce bytes escaneados; seleccionar menos columnas sí.",
+   "Vistas autorizadas, seguridad por fila y policy tags (columna) controlan el acceso fino.",
+   "Streaming con Storage Write API; cargas batch desde Cloud Storage son gratis.",
+   "BigQuery ML entrena modelos con SQL; las vistas materializadas aceleran agregados repetidos."
+  ]
+ },
+ {
+  "area": "Dataflow",
+  "temas": [
+   "Dataflow"
+  ],
+  "resumen": "Servicio gestionado para ejecutar pipelines de Apache Beam, batch y streaming con el mismo código. Escala solo y ofrece semántica exactly-once.",
+  "claves": [
+   "Ventanas: fijas, deslizantes, de sesión y globales; los triggers deciden cuándo emitir.",
+   "Watermark y allowed lateness gestionan los datos que llegan tarde.",
+   "Actualizar un job compatible: --update (con transform mapping si renombras pasos). Incompatible: drain y lanzar uno nuevo.",
+   "Drain termina lo que está en vuelo; cancel lo corta y puede perder datos.",
+   "Side inputs para datos de referencia pequeños; plantillas Flex para reutilizar pipelines."
+  ]
+ },
+ {
+  "area": "ML",
+  "temas": [
+   "ML"
+  ],
+  "resumen": "Machine learning en Google Cloud: desde APIs preentrenadas hasta modelos propios en Vertex AI, pasando por BigQuery ML.",
+  "claves": [
+   "Sobreajuste: más datos, menos features, más regularización, dropout o early stopping.",
+   "Elige la opción más simple: API preentrenada > AutoML > BigQuery ML > entrenamiento propio.",
+   "Vertex AI: entrenamiento, Feature Store, endpoints, pipelines y monitorización de deriva.",
+   "Métricas: precisión vs recall según el coste de falsos positivos o negativos; AUC para clasificación.",
+   "Divide en entrenamiento, validación y test, y evita la fuga de datos (data leakage)."
+  ]
+ },
+ {
+  "area": "IAM/Seguridad",
+  "temas": [
+   "IAM/Seguridad",
+   "Cumplimiento"
+  ],
+  "resumen": "Control de acceso y protección de datos: quién puede hacer qué, y cómo se cifran y descubren los datos sensibles.",
+  "claves": [
+   "Principio de mínimo privilegio: roles predefinidos o personalizados, mejor a grupos que a usuarios.",
+   "Cuentas de servicio para aplicaciones; evita claves descargadas.",
+   "Cifrado por defecto; CMEK con Cloud KMS si necesitas controlar la clave.",
+   "Sensitive Data Protection (DLP) detecta y desidentifica PII (enmascarar, tokenizar).",
+   "VPC Service Controls crea perímetros contra la exfiltración de datos."
+  ]
+ },
+ {
+  "area": "Storage",
+  "temas": [
+   "Storage"
+  ],
+  "resumen": "Cloud Storage es almacenamiento de objetos para archivos de cualquier tamaño, la base de los data lakes en Google Cloud.",
+  "claves": [
+   "Clases: Standard, Nearline (30 días), Coldline (90) y Archive (365), según la frecuencia de acceso.",
+   "Lifecycle rules mueven o borran objetos solos.",
+   "Ubicación regional, dual-region o multi-region según latencia y disponibilidad.",
+   "Storage Transfer Service para mover datos grandes desde otras nubes u on-premise; Transfer Appliance para petabytes sin red.",
+   "Retention policies y bucket lock para cumplimiento; versionado para recuperar borrados."
+  ]
+ },
+ {
+  "area": "Bigtable",
+  "temas": [
+   "Bigtable"
+  ],
+  "resumen": "Base de datos NoSQL de columnas anchas para cargas enormes con baja latencia: series temporales, IoT, analítica de usuarios.",
+  "claves": [
+   "Todo gira alrededor de la row key: es el único índice.",
+   "Evita hotspots: no empieces la clave por timestamp ni por valores secuenciales; usa field promotion o salting.",
+   "Escala añadiendo nodos; el rendimiento crece de forma casi lineal.",
+   "No es para SQL complejo ni transacciones entre filas.",
+   "Replicación entre clústeres para alta disponibilidad y separar cargas."
+  ]
+ },
+ {
+  "area": "Pub/Sub",
+  "temas": [
+   "Pub/Sub"
+  ],
+  "resumen": "Mensajería asíncrona global para desacoplar productores y consumidores e ingerir eventos en streaming.",
+  "claves": [
+   "Entrega al menos una vez; la deduplicación se hace aguas abajo (por ejemplo en Dataflow).",
+   "Suscripciones pull o push; una suscripción nueva solo recibe mensajes posteriores a crearla.",
+   "Retención y seek permiten volver a procesar mensajes.",
+   "Ordering keys si necesitas orden por clave.",
+   "Dead-letter topics para mensajes que fallan repetidamente."
+  ]
+ },
+ {
+  "area": "Dataproc",
+  "temas": [
+   "Dataproc"
+  ],
+  "resumen": "Hadoop y Spark gestionados. La opción natural para migrar trabajos existentes con pocos cambios.",
+  "claves": [
+   "Clústeres efímeros por trabajo y datos en Cloud Storage (no en HDFS) para ahorrar.",
+   "Workers preemptibles o spot para abaratar procesamiento tolerante a fallos.",
+   "Dataproc Serverless para Spark sin gestionar clústeres.",
+   "Acciones de inicialización para instalar software al crear el clúster.",
+   "Si empiezas de cero y quieres serverless con streaming, suele encajar mejor Dataflow."
+  ]
+ },
+ {
+  "area": "Cloud SQL/Spanner",
+  "temas": [
+   "Cloud SQL/Spanner"
+  ],
+  "resumen": "Bases de datos relacionales gestionadas: Cloud SQL para cargas regionales clásicas y Spanner para escala horizontal global.",
+  "claves": [
+   "Cloud SQL: MySQL, PostgreSQL o SQL Server; escala sobre todo en vertical, réplicas de lectura.",
+   "Spanner: SQL, consistencia fuerte y escala horizontal multirregión.",
+   "En Spanner evita claves primarias monotónicas (hotspots); usa UUID o hash.",
+   "Índices secundarios e interleaving en Spanner para consultas eficientes.",
+   "Alta disponibilidad en Cloud SQL con instancia regional (failover automático)."
+  ]
+ },
+ {
+  "area": "Otras bases de datos",
+  "temas": [
+   "Firestore/Datastore",
+   "Memorystore",
+   "Bases de datos"
+  ],
+  "resumen": "Otras opciones de almacenamiento operacional según el patrón de acceso.",
+  "claves": [
+   "Firestore: documentos NoSQL para apps web y móviles, con transacciones y sincronización.",
+   "Memorystore (Redis o Memcached): caché en memoria de latencia submilisegundo.",
+   "Elige por patrón: relacional (Cloud SQL/Spanner), clave-valor masivo (Bigtable), documentos (Firestore), analítica (BigQuery).",
+   "AlloyDB: PostgreSQL de alto rendimiento para cargas mixtas."
+  ]
+ },
+ {
+  "area": "Gobierno de datos",
+  "temas": [
+   "Gobierno de datos",
+   "Dataplex"
+  ],
+  "resumen": "Descubrir, catalogar y gobernar los datos de toda la organización.",
+  "claves": [
+   "Dataplex Catalog (antes Data Catalog) guarda metadatos y etiquetas para buscar y clasificar datos.",
+   "Dataplex organiza lagos y zonas, y aplica políticas y calidad de forma centralizada.",
+   "Linaje de datos para saber de dónde viene cada tabla.",
+   "Combínalo con DLP para etiquetar datos sensibles automáticamente."
+  ]
+ },
+ {
+  "area": "Calidad y preparación de datos",
+  "temas": [
+   "Calidad de datos",
+   "Dataprep"
+  ],
+  "resumen": "Limpiar, validar y preparar datos antes de analizarlos.",
+  "claves": [
+   "Dataprep: preparación visual sin código (por debajo ejecuta Dataflow).",
+   "Validar esquemas y valores en el pipeline; enviar los registros malos a una tabla o tópico de errores.",
+   "Dataplex data quality para reglas declarativas sobre tablas de BigQuery.",
+   "Deduplicar con claves únicas y ventanas cuando la fuente entrega al menos una vez."
+  ]
+ },
+ {
+  "area": "Orquestación y ETL",
+  "temas": [
+   "Composer",
+   "Orquestación",
+   "Data Fusion",
+   "Dataform"
+  ],
+  "resumen": "Coordinar pipelines con dependencias, reintentos y calendario, y construir ETL.",
+  "claves": [
+   "Cloud Composer (Airflow gestionado): DAGs con dependencias entre servicios.",
+   "Workflows: orquestación serverless ligera de llamadas a APIs.",
+   "Data Fusion: ETL visual sin código basado en CDAP.",
+   "Dataform: transformaciones SQL versionadas dentro de BigQuery (ELT).",
+   "Cloud Scheduler para disparar tareas simples periódicas."
+  ]
+ },
+ {
+  "area": "Migración",
+  "temas": [
+   "Migración"
+  ],
+  "resumen": "Llevar datos y cargas a Google Cloud con el menor riesgo e interrupción.",
+  "claves": [
+   "BigQuery Data Transfer Service para traer datos de SaaS, Teradata o Redshift.",
+   "Database Migration Service para MySQL, PostgreSQL u Oracle hacia Cloud SQL o AlloyDB.",
+   "Storage Transfer Service o Transfer Appliance para grandes volúmenes de archivos.",
+   "Lift and shift de Hadoop a Dataproc; modernizar después."
+  ]
+ },
+ {
+  "area": "Arquitectura y operaciones",
+  "temas": [
+   "Operaciones",
+   "Logging",
+   "Infraestructura",
+   "Kubernetes",
+   "Compute",
+   "Serverless",
+   "Arquitectura",
+   "Visualización",
+   "Modelado de datos"
+  ],
+  "resumen": "Diseño general de soluciones y operación diaria: monitorización, costes, fiabilidad y presentación de resultados.",
+  "claves": [
+   "Cloud Monitoring y Logging para métricas, alertas y auditoría; exporta logs a BigQuery para analizarlos.",
+   "Prefiere servicios gestionados y serverless para reducir operación.",
+   "Diseña para fallos: reintentos, idempotencia y despliegues multirregión cuando se exige alta disponibilidad.",
+   "Looker y Looker Studio para visualización; modelado en estrella o tablas desnormalizadas con campos anidados en BigQuery.",
+   "GKE o Compute Engine solo cuando necesitas control fino del entorno."
+  ]
+ }
+]
