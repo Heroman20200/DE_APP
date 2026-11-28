@@ -140,7 +140,7 @@ const KEY = 'gcpde-progress-v1';
 const $app = document.getElementById('app');
 let index = [];            // entries from exams/index.json
 const cache = {};          // id -> exam json
-let ui = { sheet:false, confirmReset:false };
+let ui = { sheet:false, confirmReset:false, confirmRestart:false }; let keepUi=false;
 
 /* ---------- storage ---------- */
 function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {exams:{}, last:null}; }catch(e){ return {exams:{}, last:null}; } }
@@ -177,7 +177,7 @@ window.addEventListener('hashchange', render);
 async function render(){
   const h = location.hash.slice(1);
   let m;
-  ui.sheet=false; ui.confirmReset=false;
+  ui.sheet=false; ui.confirmReset=false; if(!keepUi) ui.confirmRestart=false; keepUi=false;
   if((m = h.match(/^exam-(\d+)$/))) return renderExam(+m[1]);
   if((m = h.match(/^result-(\d+)$/))) return renderResult(+m[1]);
   if(h==='repaso') return renderHome('repaso');
@@ -322,7 +322,7 @@ function sheetView(id, exam){
     <div class="legend"><span style="--c:var(--ok)">Bien</span><span style="--c:var(--bad)">Mal</span><span style="--c:var(--accent)">Sin comprobar</span><span style="--c:var(--warn)">Marcada</span></div>
     <div class="grid">${cells}</div>
     <div class="confirm"><button class="btn" data-go="result-${id}">Ver resultado</button>
-    ${ui.confirmReset ? `<span>¿Borrar todas las respuestas de este examen?</span><button class="btn danger" data-act="reset-yes">Sí, empezar de cero</button><button class="btn" data-act="reset-no">Cancelar</button>` : `<button class="btn danger" data-act="reset">Reiniciar examen</button>`}</div>
+    ${ui.confirmReset ? `<span>¿Borrar todas las respuestas de este examen?</span><button class="btn danger" data-act="reset-yes">Sí, empezar de cero</button><button class="btn" data-act="reset-no">Cancelar</button>` : `<button class="btn danger" data-act="reset">Empezar de cero</button>`}</div>
   </div></div>`;
 }
 
@@ -342,6 +342,7 @@ async function renderResult(id){
     <div class="score"><b style="color:${pct>=70?'var(--ok)':'var(--bad)'}">${pct}%</b><span class="muted">${s.ok} de ${N} bien${pending?` · ${pending} sin responder`:''}</span></div>
     <p class="muted" style="margin:0;font-size:.9rem">Google no publica la nota de corte; como referencia orientativa se suele apuntar a un 70% o más en práctica.</p>
     ${pending?`<button class="btn primary" data-go="exam-${id}">Seguir con el examen</button>`:''}
+    <div class="confirm" id="restart-box">${ui.confirmRestart ? `<span>¿Borrar todas tus respuestas de este examen y empezar de cero?</span><button class="btn danger" data-act="restart-yes" data-id="${id}">Sí, empezar de cero</button><button class="btn" data-act="restart-no" data-id="${id}">Cancelar</button>` : `<button class="btn danger" data-act="restart" data-id="${id}">Empezar de cero</button>`}</div>
     ${wrong.length?`<section><h2>Falladas (${wrong.length})</h2>${list(wrong)}</section>`:''}
     ${flagged.length?`<section><h2>Marcadas (${flagged.length})</h2>${list(flagged)}</section>`:''}
   </main>`;
@@ -372,6 +373,9 @@ $app.addEventListener('click', async e => {
     case 'flag': { const n = exam.questions[p.current-1].n; p.flagged[n] ? delete p.flagged[n] : p.flagged[n]=true; save(); renderExam(id); break; }
     case 'sheet': ui.sheet=true; renderExam(id); break;
     case 'close': ui.sheet=false; ui.confirmReset=false; renderExam(id); break;
+    case 'restart': ui.confirmRestart=true; renderResult(+t.dataset.id); break;
+    case 'restart-no': ui.confirmRestart=false; renderResult(+t.dataset.id); break;
+    case 'restart-yes': { const rid=+t.dataset.id; delete store.exams[rid]; save(); ui.confirmRestart=false; toast('Examen reiniciado'); go('exam-'+rid); break; }
     case 'reset': ui.sheet=true; ui.confirmReset=true; renderExam(id); break;
     case 'reset-no': ui.sheet=true; ui.confirmReset=false; renderExam(id); break;
     case 'reset-yes': delete store.exams[id]; save(); ui.sheet=false; renderExam(id); toast('Examen reiniciado'); break;
