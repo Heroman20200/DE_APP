@@ -16,18 +16,18 @@
 :root{
   --bg:#f3f6f7; --surface:#ffffff; --ink:#14232b; --muted:#5b6d76; --line:#d8e1e5;
   --accent:#0f6b80; --accent-ink:#ffffff; --accent-soft:#e1f0f3;
-  --ok:#1d7a46; --ok-soft:#e3f3e9; --bad:#b3372d; --bad-soft:#fae6e3; --warn:#9a6400; --warn-soft:#fbf0d9;
+  --ok:#1d7a46; --ok-soft:#e3f3e9; --bad:#b3372d; --bad-soft:#fae6e3; --warn:#9a6400; --warn-soft:#fbf0d9; --orange:#c2410c; --orange-soft:#fdeadd;
   --f-display:"Space Grotesk",system-ui,sans-serif; --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
   --r:12px;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0d1619; --surface:#152227; --ink:#e4ecef; --muted:#93a6ae; --line:#2a3b42;
   --accent:#5cc0d4; --accent-ink:#06232b; --accent-soft:#183840;
-  --ok:#5fcf8e; --ok-soft:#173326; --bad:#f08a7f; --bad-soft:#3a1d1a; --warn:#e8b65a; --warn-soft:#352a14; color-scheme:dark}}
+  --ok:#5fcf8e; --ok-soft:#173326; --bad:#f08a7f; --bad-soft:#3a1d1a; --warn:#e8b65a; --warn-soft:#352a14; --orange:#fb923c; --orange-soft:#3a2214; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0d1619; --surface:#152227; --ink:#e4ecef; --muted:#93a6ae; --line:#2a3b42;
   --accent:#5cc0d4; --accent-ink:#06232b; --accent-soft:#183840;
-  --ok:#5fcf8e; --ok-soft:#173326; --bad:#f08a7f; --bad-soft:#3a1d1a; --warn:#e8b65a; --warn-soft:#352a14; color-scheme:dark}
+  --ok:#5fcf8e; --ok-soft:#173326; --bad:#f08a7f; --bad-soft:#3a1d1a; --warn:#e8b65a; --warn-soft:#352a14; --orange:#fb923c; --orange-soft:#3a2214; color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0}[hidden]{display:none!important}img{max-width:100%}
 :root{padding-top:env(safe-area-inset-top,0px)}
@@ -71,7 +71,7 @@ main{padding-block:20px 120px;display:flex;flex-direction:column;gap:20px}
 .chip.n-mid{background:var(--warn-soft);color:var(--warn)}
 .chip.n-ok{background:var(--ok-soft);color:var(--ok)}
 .chip.done{background:var(--ok-soft);color:var(--ok)}
-.chip.retry{background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok)}
+.chip.retry{background:var(--orange-soft);color:var(--orange);border:1px solid var(--orange)}
 .chip.na{background:var(--line);color:var(--muted)}
 .chip.sample{background:var(--warn-soft);color:var(--warn)}
 .note-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;font-size:.92rem}
@@ -498,7 +498,7 @@ async function renderResult(id){
   const list = (qs) => `<div class="list">${qs.map(q=>`<button class="row" data-jump-exam="${id}:${q.n}"><span class="num">${q.n}</span><span class="t"><span style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(q.text)}</span><span class="mono muted">${esc(q.topic||'')}</span></span><span class="iconbtn" aria-hidden="true">›</span></button>`).join('')}</div>`;
   $app.innerHTML = `<header class="bar"><div class="wrap"><button class="iconbtn" data-go="${id===REPASO_ID?'repaso':'home'}">‹ ${id===REPASO_ID?'Repaso':'Exámenes'}</button><h1>${esc(exam.title)} · resultado</h1></div></header>
   <main class="wrap">
-    ${isRep?'':`<p class="mono muted" style="margin:0">${fin?`Intento ${att.length} terminado`:`<span style="color:var(--ok)">Intento ${att.length+1} en curso</span>`}</p>`}
+    ${isRep?'':`<p class="mono muted" style="margin:0">${fin?`Intento ${att.length} terminado`:`<span style="color:var(--orange)">Intento ${att.length+1} en curso</span>`}</p>`}
     <div class="score"><b style="color:${notaVar(s.ok,N)}">${pct}%</b><span class="muted">${s.ok} de ${N} bien${pending?` · ${pending-unchecked.length} sin responder${unchecked.length?` · ${unchecked.length} sin corregir`:''}`:''}</span></div>
     <p class="muted" style="margin:0;font-size:.9rem">Google no publica la nota de corte; como referencia orientativa se suele apuntar a un 70% o más en práctica.</p>
     ${fin ? `<button class="btn primary" data-act="repeat" data-id="${id}">Repetir examen (intento ${att.length+1})</button><button class="btn" data-go="exam-${id}">Revisar respuestas</button>` : `
