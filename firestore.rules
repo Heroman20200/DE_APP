@@ -2,11 +2,25 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     // Progreso por nombre de usuario (sin contraseña).
+    // Solo se puede leer un documento concreto o guardarlo con el formato de la app.
+    // No se puede listar la colección ni borrar nada.
     match /progress/{user} {
-      allow read: if user.matches('^[a-z0-9._-]{2,30}$');
-      allow write: if user.matches('^[a-z0-9._-]{2,30}$')
-                   && request.resource.data.keys().hasOnly(['exams', 'updated'])
-                   && request.resource.data.exams is map;
+      allow get: if validUser(user);
+      allow create, update: if validUser(user) && validProgress(request.resource.data);
+      allow list, delete: if false;
     }
+    // Cualquier otra colección queda cerrada.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+  function validUser(u) {
+    return u.matches('^[a-z0-9._-]{2,30}$');
+  }
+  function validProgress(d) {
+    return d.keys().hasOnly(['exams', 'updated'])
+        && d.exams is map
+        && d.exams.size() <= 20
+        && d.updated is number;
   }
 }
