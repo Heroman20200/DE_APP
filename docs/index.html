@@ -579,7 +579,7 @@ async function initSync(){
   }catch(e){ return; }
   firebase.initializeApp(cfg);
   // App Check: solo esta web puede hablar con Firestore.
-  if(window.APPCHECK_SITE_KEY){ try{ firebase.appCheck().activate(window.APPCHECK_SITE_KEY, true); }catch(e){} }
+  if(window.APPCHECK_SITE_KEY){ try{ firebase.appCheck().activate(new firebase.appCheck.ReCaptchaEnterpriseProvider(window.APPCHECK_SITE_KEY), true); }catch(e){} }
   sync.db = firebase.firestore(); sync.enabled = true;
   let u=null; try{ u=localStorage.getItem(UKEY); }catch(e){}
   if(u && validUser(u)){ sync.user=u; sync.status='Sincronizando…'; render(); await pullRemote(); }
