@@ -166,6 +166,9 @@ let ui = { sheet:false, confirmReset:false, confirmRestart:false }; let keepUi=f
 function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {exams:{}, last:null}; }catch(e){ return {exams:{}, last:null}; } }
 let store = load();
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} schedulePush(); }
+// marca cuándo cambió cada pregunta, para fusionar bien el progreso de varios dispositivos
+function touch(p, n){ (p.t ||= {})[n] = Date.now(); }
+const blankProgress = () => ({answers:{}, checked:{}, flagged:{}, current:1, updated:Date.now(), reset:Date.now()});
 function prog(id){ return store.exams[id] || (store.exams[id] = {answers:{}, checked:{}, flagged:{}, current:1, updated:0}); }
 
 /* ---------- helpers ---------- */
@@ -334,7 +337,7 @@ async function startPractice(area){
   const refs = [...new Set([...failed, ...freshNew, ...fresh, ...okOnes])].slice(0,10);
   if(!refs.length){ toast('No hay preguntas de este tema'); return; }
   store.repasoDef = {area, refs, created: Date.now()};
-  store.exams[REPASO_ID] = {answers:{}, checked:{}, flagged:{}, current:1, updated:Date.now()};
+  store.exams[REPASO_ID] = blankProgress();
   delete cache[REPASO_ID]; save();
   go('exam-'+REPASO_ID);
 }
@@ -349,7 +352,7 @@ async function buildRepasoExam(){
 }
 function markChecked(id, q, p){
   const r = same(p.answers[q.n]||[], q.correct)?'ok':'bad';
-  p.checked[q.n] = r;
+  p.checked[q.n] = r; touch(p, q.n);
   if(id===REPASO_ID && q.src){ (store.repasoHist ||= {})[q.src] = r; }
 }
 
@@ -486,7 +489,7 @@ function errorView(msg){ return `<main class="wrap"><div class="note-box"><b>No 
 $app.addEventListener('change', e => {
   if(e.target.name!=='opt') return;
   const id = +$app.dataset.exam; const exam = cache[id]; const p = prog(id); const q = exam.questions[p.current-1];
-  p.answers[q.n] = [...document.querySelectorAll('#opts input:checked')].map(i=>i.value);
+  p.answers[q.n] = [...document.querySelectorAll('#opts input:checked')].map(i=>i.value); touch(p, q.n);
   p.updated = Date.now(); save(); renderExam(id);
 });
 
@@ -503,7 +506,7 @@ $app.addEventListener('click', async e => {
     case 'check': { const q = exam.questions[p.current-1]; markChecked(id, q, p); p.updated=Date.now(); save(); renderExam(id); setTimeout(()=>document.getElementById('fb')?.scrollIntoView({behavior:'smooth',block:'nearest'}),30); break; }
     case 'next': if(p.current<exam.questions.length){ p.current++; save(); renderExam(id); scrollTo(0,0);} break;
     case 'prev': if(p.current>1){ p.current--; save(); renderExam(id); scrollTo(0,0);} break;
-    case 'flag': { const n = exam.questions[p.current-1].n; p.flagged[n] ? delete p.flagged[n] : p.flagged[n]=true; save(); renderExam(id); break; }
+    case 'flag': { const n = exam.questions[p.current-1].n; p.flagged[n] ? delete p.flagged[n] : p.flagged[n]=true; touch(p, n); p.updated=Date.now(); save(); renderExam(id); break; }
     case 'sheet': ui.sheet=true; renderExam(id); break;
     case 'close': ui.sheet=false; ui.confirmReset=false; renderExam(id); break;
     case 'check-all': { const cid=+t.dataset.id; const ex=cache[cid]; const pp=prog(cid); for(const q of ex.questions){ if(!pp.checked[q.n] && (pp.answers[q.n]||[]).length) markChecked(cid, q, pp); } pp.updated=Date.now(); save(); renderResult(cid); toast('Respuestas corregidas'); break; }
@@ -511,10 +514,10 @@ $app.addEventListener('click', async e => {
     case 'practice': startPractice(t.dataset.area); break;
     case 'restart': ui.confirmRestart=true; renderResult(+t.dataset.id); break;
     case 'restart-no': ui.confirmRestart=false; renderResult(+t.dataset.id); break;
-    case 'restart-yes': { const rid=+t.dataset.id; store.exams[rid]={answers:{}, checked:{}, flagged:{}, current:1, updated:Date.now()}; save(); ui.confirmRestart=false; toast('Examen reiniciado'); go('exam-'+rid); break; }
+    case 'restart-yes': { const rid=+t.dataset.id; store.exams[rid]=blankProgress(); save(); ui.confirmRestart=false; toast('Examen reiniciado'); go('exam-'+rid); break; }
     case 'reset': ui.sheet=true; ui.confirmReset=true; renderExam(id); break;
     case 'reset-no': ui.sheet=true; ui.confirmReset=false; renderExam(id); break;
-    case 'reset-yes': store.exams[id]={answers:{}, checked:{}, flagged:{}, current:1, updated:Date.now()}; save(); ui.sheet=false; renderExam(id); toast('Examen reiniciado'); break;
+    case 'reset-yes': store.exams[id]=blankProgress(); save(); ui.sheet=false; renderExam(id); toast('Examen reiniciado'); break;
     case 'export': {
       const code = btoa(unescape(encodeURIComponent(JSON.stringify(store))));
       const box = document.getElementById('import-box');
@@ -538,17 +541,79 @@ function loadScript(src){ return new Promise((ok,ko)=>{ const el=document.create
 const cleanUser = v => String(v||'').trim().toLowerCase();
 const validUser = v => /^[a-z0-9._-]{2,30}$/.test(v);
 function schedulePush(){ if(!sync.user || !sync.db) return; clearTimeout(sync.timer); sync.status='Guardando…'; sync.timer=setTimeout(pushRemote, 1200); }
+// Antes de guardar se lee lo que hay en la nube y se fusiona pregunta a pregunta,
+// así un dispositivo nunca pisa lo que otro ha respondido después.
 async function pushRemote(){
   if(!sync.user || !sync.db) return;
-  try{ await sync.db.collection('progress').doc(sync.user).set({exams: store.exams, updated: Date.now()}); sync.status='Guardado en la nube ✓'; }
+  const ref = sync.db.collection('progress').doc(sync.user);
+  try{
+    let merged;
+    await sync.db.runTransaction(async tx => {
+      const doc = await tx.get(ref);
+      const remote = (doc.exists && doc.data().exams) || {};
+      merged = mergeExams(store.exams, remote);
+      tx.set(ref, {exams: merged, updated: Date.now()});
+    });
+    applyMerged(merged);
+    sync.status='Guardado en la nube ✓';
+  }
   catch(e){ sync.status='Sin conexión: se guardará cuando vuelva la red'; }
   if(location.hash.slice(1)==='' || location.hash==='#home') render();
 }
-function mergeExams(a, b){
-  const out = {...a};
-  for(const id in b){ if(!out[id] || (b[id].updated||0) > (out[id].updated||0)) out[id] = b[id]; }
+// fusiona el progreso de un examen de dos dispositivos
+function mergeExam(a, b){
+  if(!a) return b; if(!b) return a;
+  const newer = (b.updated||0) > (a.updated||0) ? b : a;
+  // el repaso cambia de preguntas en cada tanda: gana entero el más reciente
+  if(a === b || +a.id === REPASO_ID) return newer;
+  const R = Math.max(a.reset||0, b.reset||0);           // último "reiniciar examen"
+  const out = {answers:{}, checked:{}, flagged:{}, t:{}, current:newer.current||1,
+               updated:Math.max(a.updated||0, b.updated||0), reset:R};
+  const has = (x,n) => n in x.answers || n in x.checked || n in x.flagged;
+  const when = (x,n) => (x.t && x.t[n]) || (has(x,n) ? (x.updated||0) : 0);
+  const ns = new Set([a,b].flatMap(x=>[...Object.keys(x.answers||{}),...Object.keys(x.checked||{}),...Object.keys(x.flagged||{}),...Object.keys(x.t||{})]));
+  for(const n of ns){
+    const ta = when(a,n), tb = when(b,n); const w = tb > ta ? b : a; const tw = Math.max(ta,tb);
+    if(tw < R) continue;                                   // respondida antes de reiniciar
+    if(w.answers && n in w.answers) out.answers[n] = w.answers[n];
+    if(w.checked && n in w.checked) out.checked[n] = w.checked[n];
+    if(w.flagged && n in w.flagged) out.flagged[n] = w.flagged[n];
+    out.t[n] = tw;
+  }
   return out;
 }
+function mergeExams(a, b){
+  const out = {};
+  for(const id of new Set([...Object.keys(a||{}), ...Object.keys(b||{})])){
+    const x = a[id] && {...a[id], id}, y = b[id] && {...b[id], id};
+    const m = mergeExam(x, y); delete m.id; out[id] = m;
+  }
+  return out;
+}
+// guarda en este dispositivo lo fusionado sin perder lo que se haya tocado mientras tanto
+function applyMerged(merged){
+  const before = JSON.stringify(store.exams);
+  store.exams = mergeExams(store.exams, merged);
+  try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){}
+  return before !== JSON.stringify(store.exams);
+}
+// al volver a la app (otra pestaña, otro dispositivo) trae lo último de la nube
+let lastPull = 0;
+async function refreshFromCloud(){
+  if(!sync.user || !sync.db || document.visibilityState!=='visible' || Date.now()-lastPull < 5000) return;
+  lastPull = Date.now();
+  try{
+    const doc = await sync.db.collection('progress').doc(sync.user).get();
+    const remote = (doc.exists && doc.data().exams) || {};
+    if(applyMerged(remote)){
+      await Promise.all(Object.keys(store.exams).filter(id=>entry(+id)).map(id=>getExam(+id).catch(()=>null)));
+      const y = scrollY; await render(); scrollTo(0, y);
+    }
+  }catch(e){}
+}
+document.addEventListener('visibilitychange', refreshFromCloud);
+window.addEventListener('focus', refreshFromCloud);
+window.addEventListener('online', () => schedulePush());
 async function pullRemote(){
   try{
     const doc = await sync.db.collection('progress').doc(sync.user).get();
