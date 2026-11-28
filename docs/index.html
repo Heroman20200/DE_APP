@@ -89,16 +89,13 @@ main{padding-block:20px 120px;display:flex;flex-direction:column;gap:20px}
 .agree{border-radius:8px;padding:10px 12px;font-size:.92rem}
 .agree.yes{background:var(--ok-soft);color:var(--ok)}
 .agree.no{background:var(--warn-soft);color:var(--warn)}
-.ap-acc{display:flex;flex-direction:column;gap:8px}
-.ap-sec{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);scroll-margin-top:calc(72px + env(safe-area-inset-top,0px))}
+.ap-index{display:flex;flex-wrap:wrap;gap:6px}
+.ap-chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 13px;font-size:.88rem;font-weight:500;cursor:pointer}
+.ap-chip.weak{border-color:var(--warn)}
+.ap-chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.ap-sec{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:12px}
 .ap-sec.weak{border-color:var(--warn)}
-.ap-sec summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;gap:8px;align-items:center;font-weight:600;font-size:1.05rem}
-.ap-sec summary::-webkit-details-marker{display:none}
-.ap-sec summary::after{content:"›";margin-left:8px;color:var(--muted);font-size:1.3rem;line-height:1;transition:transform .15s}
-.ap-sec[open] summary::after{transform:rotate(90deg)}
-.ap-sec .ap-t{flex:1}
-.ap-sec .ap-n{color:var(--muted);font-weight:400;font-size:.82rem}
-.ap-body{padding:0 16px 16px;display:flex;flex-direction:column;gap:12px}
+.ap-sec h2{font-size:1.2rem;margin:0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .ap-list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;line-height:1.5}
 .ap-list li::marker{color:var(--accent)}
 .ap-pistas{display:flex;flex-direction:column;gap:6px}
@@ -366,24 +363,17 @@ function apuntesSection(){
   const list = apuntes.length ? apuntes : temas.map(t=>({area:t.area, puntos:t.claves, pistas:[]}));
   const st = areaStats();
   const weak = a => st[a.area] && isWeak(st[a.area]);
-  let html = `<p class="muted">Pulsa un tema para ver sus apuntes.</p><div class="ap-acc">`;
-  html += list.map(a=>`<details class="ap-sec${weak(a)?' weak':''}" name="apuntes" id="${slug(a.area)}">
-    <summary><span class="ap-t">${esc(a.area)}</span>${weak(a)?'<span class="chip prog">Te cuesta</span>':''}<span class="ap-n">${(a.puntos||[]).length} puntos</span></summary>
-    <div class="ap-body">
-    <ul class="ap-list">${(a.puntos||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-    ${(a.pistas&&a.pistas.length)?`<div class="ap-pistas">${a.pistas.map(p=>`<div class="ap-pista"><span>Si ves</span> ${esc(p.si)} <span>→</span> <b>${esc(p.entonces)}</b></div>`).join('')}</div>`:''}
-    </div>
-  </details>`).join('') + '</div>';
+  let sel = null; try{ sel = localStorage.getItem('gcpde-apsel'); }catch(e){}
+  const cur = list.find(a=>a.area===sel) || list[0];
+  if(!cur) return '';
+  let html = `<nav class="ap-index" aria-label="Temas">${list.map(a=>`<button class="ap-chip${weak(a)?' weak':''}${a===cur?' on':''}" data-ap="${esc(a.area)}" aria-pressed="${a===cur}">${esc(a.area)}</button>`).join('')}</nav>`;
+  html += `<section class="ap-sec${weak(cur)?' weak':''}">
+    <h2>${esc(cur.area)}${weak(cur)?' <span class="chip prog">Te cuesta</span>':''}</h2>
+    <ul class="ap-list">${(cur.puntos||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+    ${(cur.pistas&&cur.pistas.length)?`<div class="ap-pistas">${cur.pistas.map(p=>`<div class="ap-pista"><span>Si ves</span> ${esc(p.si)} <span>→</span> <b>${esc(p.entonces)}</b></div>`).join('')}</div>`:''}
+  </section>`;
   return html;
 }
-
-document.addEventListener('toggle', e => {
-  const d = e.target;
-  if(!(d instanceof HTMLDetailsElement) || !d.classList.contains('ap-sec') || !d.open) return;
-  document.querySelectorAll('details.ap-sec[open]').forEach(o => { if(o!==d) o.open=false; });
-  const top = d.getBoundingClientRect().top;
-  if(top < 60 || top > innerHeight*0.6) d.scrollIntoView({behavior:'smooth',block:'start'});
-}, true);
 
 /* ---------- exam ---------- */
 async function renderExam(id){
@@ -501,6 +491,7 @@ $app.addEventListener('change', e => {
 });
 
 $app.addEventListener('click', async e => {
+  const apb = e.target.closest('[data-ap]'); if(apb){ try{ localStorage.setItem('gcpde-apsel', apb.dataset.ap); }catch(err){} const y=scrollY; await render(); scrollTo(0,y); return; }
   const t = e.target.closest('[data-go],[data-act],[data-jump],[data-jump-exam]');
   if(!t) return;
   if(t.dataset.act==='close' && t!==e.target && t.classList.contains('sheet')) return; // clicks inside sheet
