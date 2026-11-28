@@ -89,6 +89,16 @@ main{padding-block:20px 120px;display:flex;flex-direction:column;gap:20px}
 .agree{border-radius:8px;padding:10px 12px;font-size:.92rem}
 .agree.yes{background:var(--ok-soft);color:var(--ok)}
 .agree.no{background:var(--warn-soft);color:var(--warn)}
+.ap-index{display:flex;flex-wrap:wrap;gap:6px}
+.ap-chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.85rem;font-weight:500}
+.ap-chip.weak{border-color:var(--warn);color:var(--warn)}
+.ap-sec{scroll-margin-top:calc(72px + env(safe-area-inset-top,0px));padding-top:8px;border-top:1px solid var(--line);gap:10px}
+.ap-sec h2{font-size:1.2rem;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ap-list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;line-height:1.5}
+.ap-list li::marker{color:var(--accent)}
+.ap-pistas{display:flex;flex-direction:column;gap:6px}
+.ap-pista{background:var(--accent-soft);border-radius:8px;padding:8px 12px;font-size:.92rem}
+.ap-pista span{color:var(--muted)}
 .topic-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:8px}
 .topic-card.weak{border-color:var(--warn)}
 .tc-head{display:flex;justify-content:space-between;gap:8px;align-items:center}
@@ -190,6 +200,7 @@ async function render(){
   if((m = h.match(/^exam-(\d+)$/))) return renderExam(+m[1]);
   if((m = h.match(/^result-(\d+)$/))) return renderResult(+m[1]);
   if(h==='repaso') return renderHome('repaso');
+  if(h==='apuntes') return renderHome('apuntes');
   return renderHome('exams');
 }
 
@@ -204,6 +215,7 @@ function renderHome(tab){
     <div class="tabs" role="tablist">
       <button role="tab" aria-selected="${tab==='exams'}" data-go="home">Exámenes</button>
       <button role="tab" aria-selected="${tab==='repaso'}" data-go="repaso">Repaso</button>
+      <button role="tab" aria-selected="${tab==='apuntes'}" data-go="apuntes">Apuntes</button>
     </div>`;
   if(tab==='exams'){
     html += accountSection();
@@ -223,6 +235,8 @@ function renderHome(tab){
     }
     html += `</div>`;
     html += backupSection();
+  } else if(tab==='apuntes'){
+    html += apuntesSection();
   } else {
     html += repasoSection();
   }
@@ -335,6 +349,24 @@ function markChecked(id, q, p){
   const r = same(p.answers[q.n]||[], q.correct)?'ok':'bad';
   p.checked[q.n] = r;
   if(id===REPASO_ID && q.src){ (store.repasoHist ||= {})[q.src] = r; }
+}
+
+/* ---------- apuntes: resumen por tema ---------- */
+let apuntes = null;
+async function loadApuntes(){ try{ const r=await fetch('exams/apuntes.json',{cache:'no-cache'}); apuntes = r.ok ? await r.json() : []; }catch(e){ apuntes=[]; } }
+const slug = t => 'ap-' + t.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-');
+function apuntesSection(){
+  if(apuntes===null){ loadApuntes().then(()=>{ if(location.hash==='#apuntes') render(); }); return '<p class="muted">Cargando apuntes…</p>'; }
+  // sin archivo de apuntes, usa las claves de cada tema
+  const list = apuntes.length ? apuntes : temas.map(t=>({area:t.area, puntos:t.claves, pistas:[]}));
+  const st = areaStats();
+  let html = `<nav class="ap-index" aria-label="Temas">${list.map(a=>`<button class="ap-chip${st[a.area]&&isWeak(st[a.area])?' weak':''}" data-jump-ap="${slug(a.area)}">${esc(a.area)}</button>`).join('')}</nav>`;
+  html += list.map(a=>`<section class="ap-sec" id="${slug(a.area)}">
+    <h2>${esc(a.area)}${st[a.area]&&isWeak(st[a.area])?' <span class="chip prog">Te cuesta</span>':''}</h2>
+    <ul class="ap-list">${(a.puntos||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+    ${(a.pistas&&a.pistas.length)?`<div class="ap-pistas">${a.pistas.map(p=>`<div class="ap-pista"><span>Si ves</span> ${esc(p.si)} <span>→</span> <b>${esc(p.entonces)}</b></div>`).join('')}</div>`:''}
+  </section>`).join('');
+  return html;
 }
 
 /* ---------- exam ---------- */
@@ -453,6 +485,7 @@ $app.addEventListener('change', e => {
 });
 
 $app.addEventListener('click', async e => {
+  const ja = e.target.closest('[data-jump-ap]'); if(ja){ document.getElementById(ja.dataset.jumpAp)?.scrollIntoView({behavior:'smooth',block:'start'}); return; }
   const t = e.target.closest('[data-go],[data-act],[data-jump],[data-jump-exam]');
   if(!t) return;
   if(t.dataset.act==='close' && t!==e.target && t.classList.contains('sheet')) return; // clicks inside sheet
