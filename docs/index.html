@@ -132,6 +132,7 @@ textarea{width:100%;min-height:90px;font:.8rem/1.4 var(--f-mono);background:var(
 <div id="app"></div>
 <div id="toast" class="toast" hidden></div>
 
+<script src="firebase-config.js"></script>
 <script>
 (() => {
 'use strict';
@@ -145,7 +146,7 @@ let ui = { sheet:false, confirmReset:false, confirmRestart:false }; let keepUi=f
 /* ---------- storage ---------- */
 function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {exams:{}, last:null}; }catch(e){ return {exams:{}, last:null}; } }
 let store = load();
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} schedulePush(); }
 function prog(id){ return store.exams[id] || (store.exams[id] = {answers:{}, checked:{}, flagged:{}, current:1, updated:0}); }
 
 /* ---------- helpers ---------- */
@@ -186,7 +187,7 @@ async function render(){
 
 /* ---------- home ---------- */
 function renderHome(tab){
-  store.last = null; save();
+  if(store.last){ store.last = null; save(); }
   const inProgress = Object.entries(store.exams)
     .filter(([id,p]) => entry(+id) && p.updated && stats(+id).done < (entry(+id).count||0))
     .sort((a,b)=>b[1].updated-a[1].updated)[0];
@@ -197,6 +198,7 @@ function renderHome(tab){
       <button role="tab" aria-selected="${tab==='repaso'}" data-go="repaso">Repaso</button>
     </div>`;
   if(tab==='exams'){
+    html += accountSection();
     if(inProgress){
       const [id,p] = inProgress;
       html += `<button class="resume" data-go="exam-${id}"><div><b>Continuar Examen ${id}</b><span>Pregunta ${p.current} de ${entry(+id).count}</span></div><span class="go" aria-hidden="true">›</span></button>`;
@@ -220,9 +222,15 @@ function renderHome(tab){
   $app.innerHTML = html;
 }
 
+function accountSection(){
+  if(!sync.enabled) return '';
+  if(sync.user) return `<section class="note-box"><div style="display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center"><span style="flex:1;min-width:0">Usuario: <b>${esc(sync.user)}</b>. Tu progreso se guarda en la nube y lo verás en cualquier dispositivo con este nombre.<br><span class="mono muted">${esc(sync.status)}</span></span><button class="btn" data-act="logout">Cambiar de usuario</button></div></section>`;
+  return `<section class="note-box"><form id="login-form" style="display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center"><label for="user-box" style="flex:1 1 100%">Escribe tu nombre de usuario para ver y guardar tu progreso en cualquier dispositivo.</label><input id="user-box" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="por ejemplo: anfd" style="flex:1;min-width:0;font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)"><button class="btn primary" style="flex:none" type="submit">Entrar</button></form></section>`;
+}
+
 function backupSection(){
   return `<section><h2>Copia de seguridad</h2>
-  <p class="muted" style="margin:0;font-size:.92rem">El progreso se guarda solo en este dispositivo. Para pasarlo al móvil u ordenador, copia el código aquí y pégalo en el otro.</p>
+  <p class="muted" style="margin:0;font-size:.92rem">${sync.user?'Además de la nube, puedes':'Sin iniciar sesión, el progreso se guarda solo en este dispositivo. Para pasarlo a otro,'} copiar el código aquí y pegarlo en el otro dispositivo.</p>
   <div class="confirm"><button class="btn" data-act="export">Copiar mi progreso</button></div>
   <textarea id="import-box" placeholder="Pega aquí un código de progreso"></textarea>
   <div class="confirm"><button class="btn" data-act="import">Restaurar desde el código</button></div></section>`;
@@ -377,12 +385,13 @@ $app.addEventListener('click', async e => {
     case 'sheet': ui.sheet=true; renderExam(id); break;
     case 'close': ui.sheet=false; ui.confirmReset=false; renderExam(id); break;
     case 'check-all': { const cid=+t.dataset.id; const ex=cache[cid]; const pp=prog(cid); for(const q of ex.questions){ if(!pp.checked[q.n] && (pp.answers[q.n]||[]).length) pp.checked[q.n]=same(pp.answers[q.n],q.correct)?'ok':'bad'; } pp.updated=Date.now(); save(); renderResult(cid); toast('Respuestas corregidas'); break; }
+    case 'logout': logout(); break;
     case 'restart': ui.confirmRestart=true; renderResult(+t.dataset.id); break;
     case 'restart-no': ui.confirmRestart=false; renderResult(+t.dataset.id); break;
-    case 'restart-yes': { const rid=+t.dataset.id; delete store.exams[rid]; save(); ui.confirmRestart=false; toast('Examen reiniciado'); go('exam-'+rid); break; }
+    case 'restart-yes': { const rid=+t.dataset.id; store.exams[rid]={answers:{}, checked:{}, flagged:{}, current:1, updated:Date.now()}; save(); ui.confirmRestart=false; toast('Examen reiniciado'); go('exam-'+rid); break; }
     case 'reset': ui.sheet=true; ui.confirmReset=true; renderExam(id); break;
     case 'reset-no': ui.sheet=true; ui.confirmReset=false; renderExam(id); break;
-    case 'reset-yes': delete store.exams[id]; save(); ui.sheet=false; renderExam(id); toast('Examen reiniciado'); break;
+    case 'reset-yes': store.exams[id]={answers:{}, checked:{}, flagged:{}, current:1, updated:Date.now()}; save(); ui.sheet=false; renderExam(id); toast('Examen reiniciado'); break;
     case 'export': {
       const code = btoa(unescape(encodeURIComponent(JSON.stringify(store))));
       const box = document.getElementById('import-box');
@@ -398,6 +407,64 @@ $app.addEventListener('click', async e => {
 // close sheet when tapping the dark backdrop
 $app.addEventListener('click', e => { if(e.target.classList?.contains('sheet')){ ui.sheet=false; ui.confirmReset=false; renderExam(+$app.dataset.exam); } }, true);
 
+
+/* ---------- sincronización en la nube por nombre de usuario (Firebase, opcional) ---------- */
+const UKEY='gcpde-user';
+const sync = { enabled:false, user:null, status:'', timer:null, db:null };
+function loadScript(src){ return new Promise((ok,ko)=>{ const el=document.createElement('script'); el.src=src; el.onload=ok; el.onerror=ko; document.head.appendChild(el); }); }
+const cleanUser = v => String(v||'').trim().toLowerCase();
+const validUser = v => /^[a-z0-9._-]{2,30}$/.test(v);
+function schedulePush(){ if(!sync.user || !sync.db) return; clearTimeout(sync.timer); sync.status='Guardando…'; sync.timer=setTimeout(pushRemote, 1200); }
+async function pushRemote(){
+  if(!sync.user || !sync.db) return;
+  try{ await sync.db.collection('progress').doc(sync.user).set({exams: store.exams, updated: Date.now()}); sync.status='Guardado en la nube ✓'; }
+  catch(e){ sync.status='Sin conexión: se guardará cuando vuelva la red'; }
+  if(location.hash.slice(1)==='' || location.hash==='#home') render();
+}
+function mergeExams(a, b){
+  const out = {...a};
+  for(const id in b){ if(!out[id] || (b[id].updated||0) > (out[id].updated||0)) out[id] = b[id]; }
+  return out;
+}
+async function pullRemote(){
+  try{
+    const doc = await sync.db.collection('progress').doc(sync.user).get();
+    const remote = (doc.exists && doc.data().exams) || {};
+    // el progreso local de otro usuario no se mezcla; el progreso sin usuario sí se suma
+    store.exams = (store.owner && store.owner!==sync.user) ? remote : mergeExams(store.exams, remote);
+    store.owner = sync.user;
+    try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){}
+    await Promise.all(Object.keys(store.exams).filter(id=>entry(+id)).map(id=>getExam(+id).catch(()=>null)));
+    await pushRemote();
+  }catch(e){ sync.status='No se pudo leer la nube; sigues con el progreso de este dispositivo'; }
+}
+async function initSync(){
+  const cfg = window.FIREBASE_CONFIG; if(!cfg || !cfg.apiKey) return;
+  const B='https://www.gstatic.com/firebasejs/10.12.2/';
+  try{ await loadScript(B+'firebase-app-compat.js'); await loadScript(B+'firebase-firestore-compat.js'); }
+  catch(e){ return; }
+  firebase.initializeApp(cfg);
+  sync.db = firebase.firestore(); sync.enabled = true;
+  let u=null; try{ u=localStorage.getItem(UKEY); }catch(e){}
+  if(u && validUser(u)){ sync.user=u; sync.status='Sincronizando…'; render(); await pullRemote(); }
+  render();
+}
+async function login(){
+  const v = cleanUser(document.getElementById('user-box')?.value);
+  if(!validUser(v)){ toast('Usa de 2 a 30 letras, números, punto, guion o guion bajo'); return; }
+  sync.user=v; try{ localStorage.setItem(UKEY, v); }catch(e){}
+  sync.status='Sincronizando…'; render(); await pullRemote(); render(); toast('Hola, '+v);
+}
+function logout(){
+  clearTimeout(sync.timer); sync.user=null; sync.status='';
+  try{ localStorage.removeItem(UKEY); }catch(e){}
+  store = {exams:{}, last:null, owner:null};
+  try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){}
+  render(); toast('Has salido');
+}
+
+$app.addEventListener('submit', e => { if(e.target.id==='login-form'){ e.preventDefault(); login(); } });
+
 /* ---------- boot ---------- */
 (async function boot(){
   try{ const r = await fetch('exams/index.json',{cache:'no-cache'}); index = await r.json(); }catch(e){ index = []; }
@@ -405,6 +472,7 @@ $app.addEventListener('click', e => { if(e.target.classList?.contains('sheet')){
   await Promise.all(Object.keys(store.exams).filter(id=>entry(+id)).map(id=>getExam(+id).catch(()=>null)));
   if(!location.hash && store.last) location.replace('#'+store.last);
   render();
+  initSync();
   if('serviceWorker' in navigator && location.protocol==='https:'){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
 })();
 })();
