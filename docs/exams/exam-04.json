@@ -34,7 +34,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto según la respuesta clásica: agrupar las llamadas en lotes de unos segundos reduce el número de peticiones al servicio externo y la contrapresión. Llamar por HTTP elemento a elemento no escala."
+    "note": "Según la respuesta clásica: agrupar las llamadas en lotes de unos segundos reduce el número de peticiones al servicio externo y la contrapresión. Llamar por HTTP elemento a elemento no escala."
    }
   },
   {
@@ -74,7 +74,7 @@
      "A",
      "B"
     ],
-    "note": "Correcto. Exportación gestionada a Cloud Storage en Nearline/Coldline para archivar barato, o importarla en otro proyecto para clonar el entorno."
+    "note": "Exportación gestionada a Cloud Storage en Nearline/Coldline para archivar barato, o importarla en otro proyecto para clonar el entorno."
    }
   },
   {
@@ -108,7 +108,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Sin plugins de Kafka Connect, la vía es replicar los topics (MirrorMaker) a un Kafka en GCE y leerlo con Dataproc o Dataflow."
+    "note": "Sin plugins de Kafka Connect, la vía es replicar los topics (MirrorMaker) a un Kafka en GCE y leerlo con Dataproc o Dataflow."
    }
   },
   {
@@ -142,7 +142,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Empezar barato con Cloud SQL zonal y pasar a Spanner (con driver JDBC) cuando haga falta presencia global."
+    "note": "Empezar barato con Cloud SQL zonal y pasar a Spanner (con driver JDBC) cuando haga falta presencia global."
    }
   },
   {
@@ -176,7 +176,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Pocos ficheros grandes se suben bien con gsutil (subida paralela/compuesta), y para tiempo real, Pub/Sub + Dataflow."
+    "note": "Pocos ficheros grandes se suben bien con gsutil (subida paralela/compuesta), y para tiempo real, Pub/Sub + Dataflow."
    }
   },
   {
@@ -210,7 +210,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. Cloud Storage lo leen Dataproc, BigQuery y Compute Engine directamente, guarda cualquier formato (incluido PDF), y multirregional maximiza la disponibilidad."
+    "note": "Cloud Storage lo leen Dataproc, BigQuery y Compute Engine directamente, guarda cualquier formato (incluido PDF), y multirregional maximiza la disponibilidad."
    }
   },
   {
@@ -244,7 +244,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Cruce de latitud y longitud bucketizado captura la ubicación; genera muchas features dispersas, y L1 lleva a cero las inútiles."
+    "note": "Cruce de latitud y longitud bucketizado captura la ubicación; genera muchas features dispersas, y L1 lleva a cero las inútiles."
    }
   },
   {
@@ -278,7 +278,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Si procesó algunos elementos y luego falló en un DoFn concreto, el error está en el código que ejecutan los workers, no en la construcción ni la validación."
+    "note": "Si procesó algunos elementos y luego falló en un DoFn concreto, el error está en el código que ejecutan los workers, no en la construcción ni la validación."
    }
   },
   {
@@ -312,7 +312,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. Pub/Sub (al menos una vez, escala solo) + Dataflow (ventanas y ordenación por tiempo de evento), ambos gestionados y autoescalables."
+    "note": "Pub/Sub (al menos una vez, escala solo) + Dataflow (ventanas y ordenación por tiempo de evento), ambos gestionados y autoescalables."
    }
   },
   {
@@ -346,7 +346,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Las TPU no admiten ops personalizadas en C++. Con GPU sí, implementando el kernel de GPU para esas ops."
+    "note": "Las TPU no admiten ops personalizadas en C++. Con GPU sí, implementando el kernel de GPU para esas ops."
    }
   },
   {
@@ -380,7 +380,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. En Cloud Storage los ficheros más grandes (≥1 GB) rinden mejor que muchos pequeños, y no añade coste."
+    "note": "En Cloud Storage los ficheros más grandes (≥1 GB) rinden mejor que muchos pequeños, y no añade coste."
    }
   },
   {
@@ -414,7 +414,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Publicar directamente en Pub/Sub (global, por internet) evita depender de las líneas alquiladas y es barato. Interconnect es caro."
+    "note": "Publicar directamente en Pub/Sub (global, por internet) evita depender de las líneas alquiladas y es barato. Interconnect es caro."
    }
   },
   {
@@ -448,7 +448,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Un dataset por departamento; WRITER deja a los responsables crear y modificar tablas y READER solo deja consultar."
+    "note": "Un dataset por departamento; WRITER deja a los responsables crear y modificar tablas y READER solo deja consultar."
    }
   },
   {
@@ -482,7 +482,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Varios jobs de Dataproc y Dataflow con dependencias y ejecución diaria: Cloud Composer. Las Workflow Templates solo cubren Dataproc."
+    "note": "Varios jobs de Dataproc y Dataflow con dependencias y ejecución diaria: Cloud Composer. Las Workflow Templates solo cubren Dataproc."
    }
   },
   {
@@ -516,7 +516,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. Patrón dead-letter: try/catch y un side output con las filas erróneas, que luego se guardan (p. ej. en Pub/Sub) para reprocesarlas."
+    "note": "Patrón dead-letter: try/catch y un side output con las filas erróneas, que luego se guardan (p. ej. en Pub/Sub) para reprocesarlas."
    }
   },
   {
@@ -556,7 +556,7 @@
      "B",
      "E"
     ],
-    "note": "Correcto según la respuesta clásica. La jerarquía de recursos permite heredar políticas (el equipo central en la organización), y el acceso a cada bucket o dataset se da a quien lo necesite."
+    "note": "Según la respuesta clásica. La jerarquía de recursos permite heredar políticas (el equipo central en la organización), y el acceso a cada bucket o dataset se da a quien lo necesite."
    }
   },
   {
@@ -596,7 +596,7 @@
      "A",
      "D"
     ],
-    "note": "Correcto. En BigQuery conviene desnormalizar, y añadir los cambios de estado (append) en lugar de hacer UPDATE, que es caro y limitado."
+    "note": "En BigQuery conviene desnormalizar, y añadir los cambios de estado (append) en lugar de hacer UPDATE, que es caro y limitado."
    }
   },
   {
@@ -630,7 +630,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. BigQuery no da latencias de <100 ms por usuario; se precalculan las predicciones y se sirven desde Bigtable, que sí lo hace."
+    "note": "BigQuery no da latencias de <100 ms por usuario; se precalculan las predicciones y se sirven desde Bigtable, que sí lo hace."
    }
   },
   {
@@ -664,7 +664,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Solo tienes préstamos aprobados: el modelo estaría sesgado. Hay que corregir sesgos y conseguir datos de solicitudes rechazadas."
+    "note": "Solo tienes préstamos aprobados: el modelo estaría sesgado. Hay que corregir sesgos y conseguir datos de solicitudes rechazadas."
    }
   },
   {
@@ -698,7 +698,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto según la respuesta clásica: mover lo acumulado a producción y vaciar staging cada 3 horas mantiene un único dataset maestro sin afectar a la ingesta (el buffer de streaming tarda en vaciarse)."
+    "note": "Según la respuesta clásica: mover lo acumulado a producción y vaciar staging cada 3 horas mantiene un único dataset maestro sin afectar a la ingesta (el buffer de streaming tarda en vaciarse)."
    }
   },
   {
@@ -732,7 +732,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Un segundo clúster con enrutamiento a un solo clúster por app profile aísla del todo la carga analítica de la de producción. Con multi-cluster routing se mezclarían."
+    "note": "Un segundo clúster con enrutamiento a un solo clúster por app profile aísla del todo la carga analítica de la de producción. Con multi-cluster routing se mezclarían."
    }
   },
   {
@@ -800,7 +800,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Data Fusion limpia y transforma visualmente los CSV con problemas antes de cargarlos, así a BigQuery solo llegan datos válidos."
+    "note": "Data Fusion limpia y transforma visualmente los CSV con problemas antes de cargarlos, así a BigQuery solo llegan datos válidos."
    }
   },
   {
@@ -834,7 +834,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. Multirregional para alta disponibilidad, y como el time travel solo llega a 7 días, para un RPO de 30 días hacen falta copias programadas."
+    "note": "Multirregional para alta disponibilidad, y como el time travel solo llega a 7 días, para un RPO de 30 días hacen falta copias programadas."
    }
   },
   {
@@ -908,7 +908,7 @@
      "C",
      "D"
     ],
-    "note": "Correcto. Se escala Bigtable cuando la latencia de escritura sube de forma sostenida o el almacenamiento pasa del ~70%."
+    "note": "Se escala Bigtable cuando la latencia de escritura sube de forma sostenida o el almacenamiento pasa del ~70%."
    }
   },
   {
@@ -948,7 +948,7 @@
      "D",
      "E"
     ],
-    "note": "Correcto. Si los mensajes no se confirman (ack) o el suscriptor no da abasto, Pub/Sub los reenvía y la tasa de procesamiento parece más alta, sin errores en los logs."
+    "note": "Si los mensajes no se confirman (ack) o el suscriptor no da abasto, Pub/Sub los reenvía y la tasa de procesamiento parece más alta, sin errores en los logs."
    }
   },
   {
@@ -1014,7 +1014,7 @@
      "B",
      "D"
     ],
-    "note": "Correcto. Insertar los cambios en una tabla staging y aplicarlos con un MERGE periódico es mucho más eficiente que un DML por cada registro."
+    "note": "Insertar los cambios en una tabla staging y aplicarlos con un MERGE periódico es mucho más eficiente que un DML por cada registro."
    }
   },
   {
@@ -1048,7 +1048,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Exportar los logs a BigQuery y crear vistas filtradas permite generar informes diarios rápido."
+    "note": "Exportar los logs a BigQuery y crear vistas filtradas permite generar informes diarios rápido."
    }
   },
   {
@@ -1082,7 +1082,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Google recomienda campos anidados y repetidos (STRUCT) en lugar de joins: los datos del autor anidados dentro del libro."
+    "note": "Google recomienda campos anidados y repetidos (STRUCT) en lugar de joins: los datos del autor anidados dentro del libro."
    }
   },
   {
@@ -1116,7 +1116,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Datos disponibles en menos de 1 minuto y creciendo: streaming a BigQuery con Dataflow. Los bq load cada minuto chocan con los límites de cargas."
+    "note": "Datos disponibles en menos de 1 minuto y creciendo: streaming a BigQuery con Dataflow. Los bq load cada minuto chocan con los límites de cargas."
    }
   },
   {
@@ -1150,7 +1150,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Particionar por el timestamp y clusterizar por el ID reduce lo escaneado sin cambiar las consultas. LIMIT no reduce los bytes leídos."
+    "note": "Particionar por el timestamp y clusterizar por el ID reduce lo escaneado sin cambiar las consultas. LIMIT no reduce los bytes leídos."
    }
   },
   {
@@ -1184,7 +1184,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Dataprep es visual, sin código ni SQL, y detecta datos inválidos con recetas."
+    "note": "Dataprep es visual, sin código ni SQL, y detecta datos inválidos con recetas."
    }
   },
   {
@@ -1218,7 +1218,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. El raw se archiva barato en Cloud Storage y los datos extraídos van a BigQuery para analizarlos."
+    "note": "El raw se archiva barato en Cloud Storage y los datos extraídos van a BigQuery para analizarlos."
    }
   },
   {
@@ -1252,7 +1252,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Con capacidad reservada (flat-rate, hoy «editions» con reservas) asignas slots por prioridad y presupuesto de cada unidad de negocio."
+    "note": "Con capacidad reservada (flat-rate, hoy «editions» con reservas) asignas slots por prioridad y presupuesto de cada unidad de negocio."
    }
   },
   {
@@ -1286,7 +1286,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. El cuello de botella está en la salida de tu centro de datos hacia GCP; dentro de Google la red ya es rápida."
+    "note": "El cuello de botella está en la salida de tu centro de datos hacia GCP; dentro de Google la red ya es rápida."
    }
   },
   {
@@ -1320,7 +1320,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Pub/Sub para los streams en tiempo real, BigQuery para SQL sobre datos actuales e históricos y Cloud Storage para las exportaciones batch."
+    "note": "Pub/Sub para los streams en tiempo real, BigQuery para SQL sobre datos actuales e históricos y Cloud Storage para las exportaciones batch."
    }
   },
   {
@@ -1354,7 +1354,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Spanner da un endpoint global, SQL y lecturas consistentes, y aguanta 200.000 escrituras por segundo. Las réplicas de Cloud SQL tienen retraso."
+    "note": "Spanner da un endpoint global, SQL y lecturas consistentes, y aguanta 200.000 escrituras por segundo. Las réplicas de Cloud SQL tienen retraso."
    }
   },
   {
@@ -1388,7 +1388,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Ya tienes un dataset etiquetado y poco tiempo: AutoML Vision con todos los datos es la vía más rápida a un buen prototipo."
+    "note": "Ya tienes un dataset etiquetado y poco tiempo: AutoML Vision con todos los datos es la vía más rápida a un buen prototipo."
    }
   },
   {
@@ -1422,7 +1422,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. BigQuery para el análisis tipo data warehouse y una copia comprimida en Cloud Storage para que herramientas de otras nubes lean ficheros."
+    "note": "BigQuery para el análisis tipo data warehouse y una copia comprimida en Cloud Storage para que herramientas de otras nubes lean ficheros."
    }
   },
   {
@@ -1456,7 +1456,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Pub/Sub absorbe los picos de forma global y gestionada, y Dataflow procesa escalando solo."
+    "note": "Pub/Sub absorbe los picos de forma global y gestionada, y Dataflow procesa escalando solo."
    }
   },
   {
@@ -1490,7 +1490,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto según el banco: Interconnect da una conexión privada y rápida, y Storage Transfer Service gestiona la transferencia. Con poca red, para 1 PB también valdría Transfer Appliance, pero la B propone cifrar a mano, que no es buena práctica."
+    "note": "Según el banco: Interconnect da una conexión privada y rápida, y Storage Transfer Service gestiona la transferencia. Con poca red, para 1 PB también valdría Transfer Appliance, pero la B propone cifrar a mano, que no es buena práctica."
    }
   },
   {
@@ -1524,7 +1524,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Composer (Airflow) tiene operadores para otras nubes y orquesta pipelines híbridos y multicloud."
+    "note": "Composer (Airflow) tiene operadores para otras nubes y orquesta pipelines híbridos y multicloud."
    }
   },
   {
@@ -1558,7 +1558,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Dialogflow se integra con Google Assistant/Home, entiende comandos de voz y llama al backend para hacer pedidos."
+    "note": "Dialogflow se integra con Google Assistant/Home, entiende comandos de voz y llama al backend para hacer pedidos."
    }
   },
   {
@@ -1592,7 +1592,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Recrear la tabla particionada por fecha hace que las consultas de 30-90 días lean solo esas particiones."
+    "note": "Recrear la tabla particionada por fecha hace que las consultas de 30-90 días lean solo esas particiones."
    }
   },
   {
@@ -1626,7 +1626,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Un ParDo que solo emite los elementos válidos filtra los corruptos."
+    "note": "Un ParDo que solo emite los elementos válidos filtra los corruptos."
    }
   },
   {
@@ -1660,7 +1660,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. Una Cloud Function que llama a DLP antes de que los datos lleguen a analítica y pone en cuarentena lo que tenga PII. Una vista autorizada no evita que la PII se transmita."
+    "note": "Una Cloud Function que llama a DLP antes de que los datos lleguen a analítica y pone en cuarentena lo que tenga PII. Una vista autorizada no evita que la PII se transmita."
    }
   },
   {
@@ -1694,7 +1694,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Empezar la row key por la fecha concentra las escrituras; empezar por el símbolo reparte la carga y permite leer el rango de tiempo de una acción."
+    "note": "Empezar la row key por la fecha concentra las escrituras; empezar por el símbolo reparte la carga y permite leer el rango de tiempo de una acción."
    }
   },
   {
@@ -1728,7 +1728,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. 3 TB relacional, sin cambiar la aplicación y al menor coste: Cloud SQL."
+    "note": "3 TB relacional, sin cambiar la aplicación y al menor coste: Cloud SQL."
    }
   },
   {
@@ -1762,7 +1762,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. En vez de muchos UPDATE, cargar el CSV en una tabla y hacer un único MERGE/join con los datos existentes."
+    "note": "En vez de muchos UPDATE, cargar el CSV en una tabla y hacer un único MERGE/join con los datos existentes."
    }
   },
   {
@@ -1796,7 +1796,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Tablas mensuales exportadas y comprimidas en Cloud Storage son copias baratas. El time travel (decoradores) solo cubre 7 días y los errores pueden tardar 2 semanas en verse."
+    "note": "Tablas mensuales exportadas y comprimidas en Cloud Storage son copias baratas. El time travel (decoradores) solo cubre 7 días y los errores pueden tardar 2 semanas en verse."
    }
   },
   {
@@ -1830,7 +1830,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. Un job de Dataprep se exporta como plantilla de Dataflow y Composer lo lanza cuando termina la carga, que tiene duración variable (un cron fijo no sirve)."
+    "note": "Un job de Dataprep se exporta como plantilla de Dataflow y Composer lo lanza cuando termina la carga, que tiene duración variable (un cron fijo no sirve)."
    }
   },
   {
@@ -1864,7 +1864,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Streaming de los movimientos en una tabla diaria y una vista que suma el saldo histórico: datos al día sin miles de UPDATE."
+    "note": "Streaming de los movimientos en una tabla diaria y una vista que suma el saldo histórico: datos al día sin miles de UPDATE."
    }
   },
   {
@@ -1898,7 +1898,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Sin clave para cruzar, se ordenan las filas y se calcula un hash de cada tabla completa; si coinciden, el contenido es idéntico. Las muestras aleatorias no lo garantizan."
+    "note": "Sin clave para cruzar, se ordenan las filas y se calcula un hash de cada tabla completa; si coinciden, el contenido es idéntico. Las muestras aleatorias no lo garantizan."
    }
   },
   {
@@ -1932,7 +1932,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. gsutil rsync se ejecuta desde dentro (conexión saliente), así no hay que abrir los servidores a IPs externas, y solo copia lo nuevo cada día."
+    "note": "Gsutil rsync se ejecuta desde dentro (conexión saliente), así no hay que abrir los servidores a IPs externas, y solo copia lo nuevo cada día."
    }
   }
  ]

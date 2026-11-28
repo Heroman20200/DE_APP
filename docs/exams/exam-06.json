@@ -34,7 +34,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Pub/Sub absorbe los picos de forma global y gestionada, y Dataflow procesa escalando solo."
+    "note": "Pub/Sub absorbe los picos de forma global y gestionada, y Dataflow procesa escalando solo."
    }
   },
   {
@@ -80,7 +80,7 @@
      "C",
      "D"
     ],
-    "note": "Correcto. Sin etiquetas de fraude, detectarlo es no supervisado; el clustering agrupa transacciones; y la ubicación sí está en los datos, así que se puede predecir de forma supervisada."
+    "note": "Sin etiquetas de fraude, detectarlo es no supervisado; el clustering agrupa transacciones; y la ubicación sí está en los datos, así que se puede predecir de forma supervisada."
    }
   },
   {
@@ -114,7 +114,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Es falsa porque BigQuery también exporta a CSV y Parquet, no solo JSON y Avro."
+    "note": "Es falsa porque BigQuery también exporta a CSV y Parquet, no solo JSON y Avro."
    }
   },
   {
@@ -148,7 +148,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Con hash buckets no necesitas conocer todos los valores posibles; cada valor se asigna a un bucket por hash."
+    "note": "Con hash buckets no necesitas conocer todos los valores posibles; cada valor se asigna a un bucket por hash."
    }
   },
   {
@@ -186,7 +186,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto según el banco: empezar la row key por el device_id evita hotspots y agrupa los datos del dispositivo. Lo ideal sería device_id#fecha en la row key, para leer un día exacto sin filas enormes."
+    "note": "Según el banco: empezar la row key por el device_id evita hotspots y agrupa los datos del dispositivo. Lo ideal sería device_id#fecha en la row key, para leer un día exacto sin filas enormes."
    }
   },
   {
@@ -224,7 +224,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Pub/Sub para ingerir de fuentes globales, Dataflow para procesar en tiempo real y Cloud Storage para guardar de forma fiable."
+    "note": "Pub/Sub para ingerir de fuentes globales, Dataflow para procesar en tiempo real y Cloud Storage para guardar de forma fiable."
    }
   },
   {
@@ -258,7 +258,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. Con CSEK Google no guarda tu clave; guardarla en un proyecto aparte al que solo accede seguridad mantiene el «no confíes en nadie»."
+    "note": "Con CSEK Google no guarda tu clave; guardarla en un proyecto aparte al que solo accede seguridad mantiene el «no confíes en nadie»."
    }
   },
   {
@@ -292,7 +292,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Pocos gráficos genéricos con filtros son mantenibles y siempre muestran los datos actuales; un gráfico por combinación no escala."
+    "note": "Pocos gráficos genéricos con filtros son mantenibles y siempre muestran los datos actuales; un gráfico por combinación no escala."
    }
   },
   {
@@ -326,7 +326,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Jobs de Dataproc y Dataflow con dependencias y ejecución diaria: Cloud Composer."
+    "note": "Jobs de Dataproc y Dataflow con dependencias y ejecución diaria: Cloud Composer."
    }
   },
   {
@@ -360,7 +360,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. La receta se exporta como plantilla de Dataflow y Composer la lanza cuando termina la carga de duración variable."
+    "note": "La receta se exporta como plantilla de Dataflow y Composer la lanza cuando termina la carga de duración variable."
    }
   },
   {
@@ -394,7 +394,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Dataset etiquetado y poco tiempo: AutoML Vision con todos los datos."
+    "note": "Dataset etiquetado y poco tiempo: AutoML Vision con todos los datos."
    }
   },
   {
@@ -428,7 +428,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Empezar por la fecha concentra las escrituras; empezar por el símbolo reparte la carga y permite leer rangos de tiempo de una acción."
+    "note": "Empezar por la fecha concentra las escrituras; empezar por el símbolo reparte la carga y permite leer rangos de tiempo de una acción."
    }
   },
   {
@@ -462,7 +462,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. Relacional, 2 TB, sin refactorizar y barato: Cloud SQL."
+    "note": "Relacional, 2 TB, sin refactorizar y barato: Cloud SQL."
    }
   },
   {
@@ -496,7 +496,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto según el banco: Bigtable (sin coste por consulta) con tabla estrecha y row key equipo + tiempo, como recomienda Google para series temporales. En otras fuentes se da la D (tabla ancha por minuto)."
+    "note": "Según el banco: Bigtable (sin coste por consulta) con tabla estrecha y row key equipo + tiempo, como recomienda Google para series temporales. En otras fuentes se da la D (tabla ancha por minuto)."
    }
   },
   {
@@ -530,7 +530,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Los Data Access logs de BigQuery registran cada lectura. Los Admin Activity logs no registran lecturas de datos."
+    "note": "Los Data Access logs de BigQuery registran cada lectura. Los Admin Activity logs no registran lecturas de datos."
    }
   },
   {
@@ -564,7 +564,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Dataprep es visual, sin código ni SQL."
+    "note": "Dataprep es visual, sin código ni SQL."
    }
   },
   {
@@ -598,7 +598,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Partición por timestamp y clustering por ID reducen lo escaneado sin tocar las consultas."
+    "note": "Partición por timestamp y clustering por ID reducen lo escaneado sin tocar las consultas."
    }
   },
   {
@@ -632,7 +632,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Spanner: endpoint global, SQL, lecturas consistentes y escala de escritura enorme."
+    "note": "Spanner: endpoint global, SQL, lecturas consistentes y escala de escritura enorme."
    }
   },
   {
@@ -666,7 +666,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Cuenta de servicio con lo justo: leer los ficheros y escribir en BigQuery."
+    "note": "Cuenta de servicio con lo justo: leer los ficheros y escribir en BigQuery."
    }
   },
   {
@@ -700,7 +700,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Con parámetros por defecto, lo primero es ajustar hiperparámetros."
+    "note": "Con parámetros por defecto, lo primero es ajustar hiperparámetros."
    }
   },
   {
@@ -740,7 +740,7 @@
      "A",
      "B"
     ],
-    "note": "Correcto. Exportación gestionada a Nearline/Coldline para archivar barato, o importación en otro proyecto para clonar."
+    "note": "Exportación gestionada a Nearline/Coldline para archivar barato, o importación en otro proyecto para clonar."
    }
   },
   {
@@ -808,7 +808,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. Es falsa: el dialecto se elige por consulta, no por dataset."
+    "note": "Es falsa: el dialecto se elige por consulta, no por dataset."
    }
   },
   {
@@ -842,7 +842,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. Patrón dead-letter: try/catch y side output con las filas erróneas para reprocesarlas."
+    "note": "Patrón dead-letter: try/catch y side output con las filas erróneas para reprocesarlas."
    }
   },
   {
@@ -876,7 +876,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. Error mayor en entrenamiento que en test indica subajuste: hay que dar más capacidad al modelo."
+    "note": "Error mayor en entrenamiento que en test indica subajuste: hay que dar más capacidad al modelo."
    }
   },
   {
@@ -944,7 +944,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. Para proteger la privacidad, el consultor trabaja con una muestra anonimizada en otro proyecto, sin acceso a los datos reales."
+    "note": "Para proteger la privacidad, el consultor trabaja con una muestra anonimizada en otro proyecto, sin acceso a los datos reales."
    }
   },
   {
@@ -978,7 +978,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Media móvil de 1 hora recalculada cada 5 minutos: ventana deslizante en Dataflow leyendo de Kafka."
+    "note": "Media móvil de 1 hora recalculada cada 5 minutos: ventana deslizante en Dataflow leyendo de Kafka."
    }
   },
   {
@@ -1018,7 +1018,7 @@
      "C",
      "D"
     ],
-    "note": "Correcto. Copiar al master y de ahí a HDFS con hadoop, o montar los ORC como tablas externas de Hive con el conector de Cloud Storage y replicarlas en tablas nativas."
+    "note": "Copiar al master y de ahí a HDFS con hadoop, o montar los ORC como tablas externas de Hive con el conector de Cloud Storage y replicarlas en tablas nativas."
    }
   },
   {
@@ -1052,7 +1052,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Los transforms son las operaciones de procesamiento; con ellos se construyen pipelines con ramas."
+    "note": "Los transforms son las operaciones de procesamiento; con ellos se construyen pipelines con ramas."
    }
   },
   {
@@ -1086,7 +1086,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Para un job con mucho I/O, los datos intermedios en HDFS sobre disco persistente van más rápido que en Cloud Storage."
+    "note": "Para un job con mucho I/O, los datos intermedios en HDFS sobre disco persistente van más rápido que en Cloud Storage."
    }
   },
   {
@@ -1120,7 +1120,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Un cron que lanza el job batch una vez al día es lo más barato. Un job en streaming estaría encendido todo el día."
+    "note": "Un cron que lanza el job batch una vez al día es lo más barato. Un job en streaming estaría encendido todo el día."
    }
   },
   {
@@ -1154,7 +1154,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. BigQueryIO escribe tanto en batch como en streaming."
+    "note": "BigQueryIO escribe tanto en batch como en streaming."
    }
   },
   {
@@ -1188,7 +1188,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. El conjunto de test mide si el modelo generaliza a datos que no ha visto."
+    "note": "El conjunto de test mide si el modelo generaliza a datos que no ha visto."
    }
   },
   {
@@ -1222,7 +1222,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. BigQuery es columnar: solo lee las columnas que pones en el SELECT."
+    "note": "BigQuery es columnar: solo lee las columnas que pones en el SELECT."
    }
   },
   {
@@ -1256,7 +1256,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Dataflow procesa batch y streaming con el mismo modelo de Beam."
+    "note": "Dataflow procesa batch y streaming con el mismo modelo de Beam."
    }
   },
   {
@@ -1294,7 +1294,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. Dataproc reutiliza los jobs de Hadoop con poca gestión y el conector de Cloud Storage hace que los datos sobrevivan al clúster."
+    "note": "Dataproc reutiliza los jobs de Hadoop con poca gestión y el conector de Cloud Storage hace que los datos sobrevivan al clúster."
    }
   },
   {
@@ -1328,7 +1328,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Pub/Sub para el stream, BigQuery para SQL en tiempo real e histórico y Cloud Storage para las exportaciones."
+    "note": "Pub/Sub para el stream, BigQuery para SQL en tiempo real e histórico y Cloud Storage para las exportaciones."
    }
   },
   {
@@ -1362,7 +1362,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. El SDK de Dataflow se donó a Apache y pasó a ser Apache Beam."
+    "note": "El SDK de Dataflow se donó a Apache y pasó a ser Apache Beam."
    }
   },
   {
@@ -1396,7 +1396,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. BigQuery tiene GIS y BigQuery ML: geoespacial y predicción nativos."
+    "note": "BigQuery tiene GIS y BigQuery ML: geoespacial y predicción nativos."
    }
   },
   {
@@ -1430,7 +1430,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Un ParDo que descarta los elementos corruptos."
+    "note": "Un ParDo que descarta los elementos corruptos."
    }
   },
   {
@@ -1464,7 +1464,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Mirroring a un Kafka en GCE (sin plugins de Kafka Connect) y leerlo con Dataproc o Dataflow."
+    "note": "Mirroring a un Kafka en GCE (sin plugins de Kafka Connect) y leerlo con Dataproc o Dataflow."
    }
   },
   {
@@ -1498,7 +1498,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Los watermarks y las marcas de tiempo de evento permiten gestionar datos tardíos o desordenados."
+    "note": "Los watermarks y las marcas de tiempo de evento permiten gestionar datos tardíos o desordenados."
    }
   },
   {
@@ -1532,7 +1532,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Dataproc gestionado, disco estándar, workers preemptibles y datos en Cloud Storage."
+    "note": "Dataproc gestionado, disco estándar, workers preemptibles y datos en Cloud Storage."
    }
   },
   {
@@ -1566,7 +1566,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Dataprep es gráfico, lo modifican analistas sin programar y se puede programar su ejecución."
+    "note": "Dataprep es gráfico, lo modifican analistas sin programar y se puede programar su ejecución."
    }
   },
   {
@@ -1600,7 +1600,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Una vista que concatena los campos no ocupa almacenamiento ni requiere procesar la tabla entera."
+    "note": "Una vista que concatena los campos no ocupa almacenamiento ni requiere procesar la tabla entera."
    }
   },
   {
@@ -1634,7 +1634,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Un job nuevo que calibra los datos crudos al principio de la cadena hace que todos los demás trabajen ya con datos calibrados."
+    "note": "Un job nuevo que calibra los datos crudos al principio de la cadena hace que todos los demás trabajen ya con datos calibrados."
    }
   },
   {
@@ -1668,7 +1668,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Entrenar con una submuestra del conjunto de entrenamiento acelera el entrenamiento. Submuestrear el test no cambia nada."
+    "note": "Entrenar con una submuestra del conjunto de entrenamiento acelera el entrenamiento. Submuestrear el test no cambia nada."
    }
   },
   {
@@ -1708,7 +1708,7 @@
      "A",
      "C"
     ],
-    "note": "Correcto. La detección de anomalías encaja cuando las mutaciones son raras y cuando las futuras pueden ser distintas de las conocidas."
+    "note": "La detección de anomalías encaja cuando las mutaciones son raras y cuando las futuras pueden ser distintas de las conocidas."
    }
   },
   {
@@ -1744,7 +1744,7 @@
      "B",
      "D"
     ],
-    "note": "Correcto. La predicción online devuelve el resultado en la respuesta y está optimizada para baja latencia. Batch escribe ficheros en Cloud Storage."
+    "note": "La predicción online devuelve el resultado en la respuesta y está optimizada para baja latencia. Batch escribe ficheros en Cloud Storage."
    }
   },
   {
@@ -1778,7 +1778,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto según la respuesta clásica: usar las copias de seguridad que ya existen no toca la base de datos en producción."
+    "note": "Según la respuesta clásica: usar las copias de seguridad que ya existen no toca la base de datos en producción."
    }
   },
   {
@@ -1812,7 +1812,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto según el banco: si cambias ventanas y triggers el job nuevo puede no ser compatible con --update, así que se hace Drain (termina lo que está en vuelo, sin perder datos) y se lanza el nuevo. Hay fuentes que dan la A."
+    "note": "Según el banco: si cambias ventanas y triggers el job nuevo puede no ser compatible con --update, así que se hace Drain (termina lo que está en vuelo, sin perder datos) y se lanza el nuevo. Hay fuentes que dan la A."
    }
   }
  ]
