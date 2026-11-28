@@ -1,0 +1,4686 @@
+{
+ "id": 99,
+ "title": "Preguntas nuevas",
+ "questions": [
+  {
+   "n": 1,
+   "text": "Your analysts run daily queries on a 40 TB BigQuery table of web events. Almost every query filters on event_date for the last 7 days and on customer_id. Costs are high because queries scan the whole table. What should you do to reduce bytes scanned with the least effort?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Create a separate table for each day and query them with a wildcard."
+    },
+    {
+     "key": "B",
+     "text": "Recreate the table partitioned by event_date and clustered by customer_id."
+    },
+    {
+     "key": "C",
+     "text": "Add LIMIT 1000 to every query."
+    },
+    {
+     "key": "D",
+     "text": "Create a view that filters the last 7 days and ask analysts to query the view."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "BigQuery",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Particionar por la fecha hace que solo se lean los días filtrados, y el clustering por customer_id reduce aún más lo que se escanea dentro de cada partición.",
+    "why": {
+     "A": "Las tablas por día (sharding) son una práctica desaconsejada; las particiones las sustituyen con menos gestión.",
+     "C": "LIMIT no reduce los bytes escaneados en una tabla sin clustering; se cobra lo leído.",
+     "D": "Una vista normal no reduce lo escaneado si la tabla de debajo no está particionada."
+    }
+   }
+  },
+  {
+   "n": 2,
+   "text": "A dashboard runs the same aggregation query on a BigQuery table every few minutes. The base table receives new rows continuously, and the dashboard must always show up-to-date results while minimizing cost. What should you do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Schedule a query every 5 minutes that overwrites a summary table."
+    },
+    {
+     "key": "B",
+     "text": "Export the table to Cloud Storage and query it as an external table."
+    },
+    {
+     "key": "C",
+     "text": "Create a materialized view with the aggregation and point the dashboard to it."
+    },
+    {
+     "key": "D",
+     "text": "Enable the query cache and rely on cached results."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "BigQuery",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Una vista materializada se refresca sola de forma incremental y BigQuery combina lo precalculado con los datos nuevos, así el resultado siempre está al día y cuesta menos.",
+    "why": {
+     "A": "Una consulta programada deja huecos de datos entre ejecuciones y recalcula todo cada vez.",
+     "B": "Las tablas externas son más lentas y no reducen el coste de agregar.",
+     "D": "La caché se invalida en cuanto la tabla recibe filas nuevas, así que casi nunca se usaría."
+    }
+   }
+  },
+  {
+   "n": 3,
+   "text": "A team must give analysts access to only a subset of columns and rows of a BigQuery table that lives in a restricted dataset. Analysts must not get any permission on the source dataset. What should you create?",
+   "options": [
+    {
+     "key": "A",
+     "text": "An authorized view in a separate dataset that analysts can read."
+    },
+    {
+     "key": "B",
+     "text": "A standard view in the same dataset as the source table."
+    },
+    {
+     "key": "C",
+     "text": "A copy of the table refreshed nightly by a scheduled query."
+    },
+    {
+     "key": "D",
+     "text": "A row-level access policy on the source table only."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "BigQuery",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Una vista autorizada en otro dataset deja consultar solo las filas y columnas que expone, sin dar permisos sobre el dataset original.",
+    "why": {
+     "B": "Una vista normal exige que el usuario tenga acceso a la tabla de origen.",
+     "C": "Copiar los datos duplica el almacenamiento y queda desfasado.",
+     "D": "Una política de filas sola no oculta columnas y exige dar acceso a la tabla de origen."
+    }
+   }
+  },
+  {
+   "n": 4,
+   "text": "Your company wants predictable BigQuery costs. Several teams share one organization, and the finance team wants a fixed monthly baseline but allows short bursts during month-end processing. What should you configure?",
+   "options": [
+    {
+     "key": "A",
+     "text": "On-demand pricing with custom daily quotas per user."
+    },
+    {
+     "key": "B",
+     "text": "A reservation with a baseline of 0 slots and no autoscaling."
+    },
+    {
+     "key": "C",
+     "text": "Flat-rate annual commitments sized for the month-end peak."
+    },
+    {
+     "key": "D",
+     "text": "A BigQuery Editions reservation with baseline slots plus autoscaling up to a maximum."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "BigQuery",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Con BigQuery Editions, los slots base dan un coste fijo y el autoescalado hasta un máximo cubre los picos de fin de mes pagando solo lo que se usa.",
+    "why": {
+     "A": "Las cuotas limitan, pero el coste por bytes escaneados sigue variando.",
+     "B": "Con 0 slots base y sin autoescalado las consultas no tendrían capacidad.",
+     "C": "Dimensionar para el pico deja slots pagados sin usar el resto del mes; además flat-rate es el modelo antiguo."
+    }
+   }
+  },
+  {
+   "n": 5,
+   "text": "You need to load 2 TB of daily CSV files from Cloud Storage into BigQuery. The data must be queryable immediately after loading and you want to avoid ingestion costs. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "The BigQuery streaming insert API (insertAll)."
+    },
+    {
+     "key": "B",
+     "text": "Batch load jobs from Cloud Storage."
+    },
+    {
+     "key": "C",
+     "text": "A Dataflow streaming pipeline writing with the Storage Write API."
+    },
+    {
+     "key": "D",
+     "text": "An external table over the CSV files."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "BigQuery",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Los trabajos de carga por lotes desde Cloud Storage son gratuitos y dejan los datos listos para consultar al terminar.",
+    "why": {
+     "A": "La inserción en streaming se cobra por volumen; para cargas diarias en batch es más cara.",
+     "C": "Un pipeline de streaming añade coste y complejidad para ficheros diarios.",
+     "D": "Las tablas externas sobre CSV son lentas y no cargan los datos en BigQuery."
+    }
+   }
+  },
+  {
+   "n": 6,
+   "text": "A data scientist accidentally deleted rows from a production BigQuery table 3 hours ago. You need to restore the table to its state before the deletion with minimal effort. What should you do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Restore the table from the last weekly export in Cloud Storage."
+    },
+    {
+     "key": "B",
+     "text": "Open a support case to recover the data."
+    },
+    {
+     "key": "C",
+     "text": "Query the table with FOR SYSTEM_TIME AS OF a timestamp before the deletion and write the result to a table."
+    },
+    {
+     "key": "D",
+     "text": "Re-run all ingestion pipelines from the beginning."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "BigQuery",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "El time travel de BigQuery guarda hasta 7 días de historial; con FOR SYSTEM_TIME AS OF se recupera la tabla tal como estaba.",
+    "why": {
+     "A": "Una exportación semanal perdería los datos de varios días.",
+     "B": "No hace falta soporte: el time travel lo hace el propio usuario.",
+     "D": "Reprocesar todo es lento y caro cuando existe el time travel."
+    }
+   }
+  },
+  {
+   "n": 7,
+   "text": "Analysts query a large partitioned BigQuery table and sometimes forget the partition filter, scanning the full table. You want BigQuery to reject such queries. What should you do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Set the require_partition_filter option on the table."
+    },
+    {
+     "key": "B",
+     "text": "Create a custom IAM role that removes bigquery.jobs.create."
+    },
+    {
+     "key": "C",
+     "text": "Add clustering on the partitioning column."
+    },
+    {
+     "key": "D",
+     "text": "Set a maximum bytes billed of 1 GB on every analyst account."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "BigQuery",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "La opción require_partition_filter hace que BigQuery rechace cualquier consulta sin filtro sobre la columna de partición.",
+    "why": {
+     "B": "Quitar bigquery.jobs.create impide ejecutar cualquier consulta.",
+     "C": "El clustering no obliga a filtrar.",
+     "D": "Un límite de bytes facturados frena consultas grandes en general, no exige el filtro de partición, y puede bloquear consultas legítimas."
+    }
+   }
+  },
+  {
+   "n": 8,
+   "text": "You want to train a simple churn classification model directly where your customer data lives in BigQuery, using SQL, without moving data. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Export the data to Cloud Storage and train with a custom container on Vertex AI."
+    },
+    {
+     "key": "B",
+     "text": "Use Dataproc with Spark MLlib reading from BigQuery."
+    },
+    {
+     "key": "C",
+     "text": "Use Dataflow with a TensorFlow transform."
+    },
+    {
+     "key": "D",
+     "text": "Use BigQuery ML with CREATE MODEL and a logistic regression model."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "BigQuery",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "BigQuery ML entrena modelos con SQL donde están los datos; la regresión logística es el modelo típico de clasificación binaria.",
+    "why": {
+     "A": "Exportar y montar un contenedor propio es mucho más trabajo y mueve los datos.",
+     "B": "Spark obliga a gestionar un clúster y a programar.",
+     "C": "Dataflow procesa datos; no es una herramienta para entrenar modelos con SQL."
+    }
+   }
+  },
+  {
+   "n": 9,
+   "text": "A streaming Dataflow pipeline computes the number of clicks per user in 1-minute intervals. Each event must belong to exactly one interval. Which windowing should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Sliding windows of 1 minute every 10 seconds."
+    },
+    {
+     "key": "B",
+     "text": "Fixed (tumbling) windows of 1 minute."
+    },
+    {
+     "key": "C",
+     "text": "Session windows with a 1-minute gap."
+    },
+    {
+     "key": "D",
+     "text": "A single global window with a 1-minute trigger."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Dataflow",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Las ventanas fijas no se solapan, así cada evento cae en exactamente un intervalo de 1 minuto.",
+    "why": {
+     "A": "Las ventanas deslizantes se solapan; un evento caería en varias.",
+     "C": "Las sesiones dependen de la actividad del usuario, no de intervalos fijos.",
+     "D": "Una ventana global con trigger acumula todo el histórico, no intervalos separados."
+    }
+   }
+  },
+  {
+   "n": 10,
+   "text": "Your streaming pipeline groups events by event time. Some events arrive up to 10 minutes late due to mobile connectivity, and they are currently dropped. You want to include them in the correct window. What should you do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Switch the pipeline to processing-time windows."
+    },
+    {
+     "key": "B",
+     "text": "Increase the number of workers."
+    },
+    {
+     "key": "C",
+     "text": "Configure allowed lateness of at least 10 minutes on the window."
+    },
+    {
+     "key": "D",
+     "text": "Use a global window."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Dataflow",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Con allowed lateness la ventana acepta datos que llegan después del watermark durante ese margen y los asigna a su ventana correcta.",
+    "why": {
+     "A": "Usar el tiempo de proceso asignaría los datos tardíos a la ventana equivocada.",
+     "B": "Más workers no cambian qué datos se consideran tardíos.",
+     "D": "Una ventana global no agrupa por intervalos."
+    }
+   }
+  },
+  {
+   "n": 11,
+   "text": "You need to deploy a new version of a streaming Dataflow pipeline. The change only adds a new transform after existing steps, and you must not lose in-flight data or reprocess messages. What should you do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Launch the new job with the --update option and the same job name."
+    },
+    {
+     "key": "B",
+     "text": "Cancel the running job and start the new one."
+    },
+    {
+     "key": "C",
+     "text": "Drain the running job, then start the new job with a new subscription."
+    },
+    {
+     "key": "D",
+     "text": "Start the new job in parallel and delete the old subscription."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Dataflow",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Si el cambio es compatible, --update sustituye el trabajo en caliente conservando el estado y los datos en vuelo.",
+    "why": {
+     "B": "Cancelar descarta los datos que estaban en proceso.",
+     "C": "Una suscripción nueva no recibe los mensajes pendientes de la antigua.",
+     "D": "Dos trabajos en paralelo duplican el procesamiento y borrar la suscripción pierde mensajes."
+    }
+   }
+  },
+  {
+   "n": 12,
+   "text": "A batch Dataflow job must run every night, but it is not time-sensitive and you want to reduce costs as much as possible. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Streaming Engine."
+    },
+    {
+     "key": "B",
+     "text": "A larger machine type with fewer workers."
+    },
+    {
+     "key": "C",
+     "text": "Dataflow Prime vertical autoscaling."
+    },
+    {
+     "key": "D",
+     "text": "Flexible Resource Scheduling (FlexRS)."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "Dataflow",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "FlexRS abarata los trabajos batch usando VMs preemptibles y permitiendo que el inicio se retrase hasta 6 horas.",
+    "why": {
+     "A": "Streaming Engine es para trabajos en streaming.",
+     "B": "Cambiar el tipo de máquina no da el descuento de FlexRS.",
+     "C": "El autoescalado vertical ajusta memoria, no está pensado para abaratar trabajos que pueden esperar."
+    }
+   }
+  },
+  {
+   "n": 13,
+   "text": "In a Dataflow pipeline, each element must be enriched with a small lookup table (about 50 MB) that is updated once a day. What is the most efficient way to make the lookup data available to every element?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Call an external REST API for every element."
+    },
+    {
+     "key": "B",
+     "text": "Pass the lookup table as a side input."
+    },
+    {
+     "key": "C",
+     "text": "Use CoGroupByKey between the main collection and the lookup table on every element."
+    },
+    {
+     "key": "D",
+     "text": "Write the lookup table to Bigtable and read it with a new connection per element."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Dataflow",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Una tabla pequeña como side input se reparte a cada worker y se consulta en memoria al procesar cada elemento.",
+    "why": {
+     "A": "Una llamada por elemento es lenta y sobrecarga el servicio.",
+     "C": "CoGroupByKey hace un shuffle completo, innecesario para una tabla pequeña.",
+     "D": "Abrir una conexión por elemento es muy lento."
+    }
+   }
+  },
+  {
+   "n": 14,
+   "text": "A Dataflow pipeline reads CSV records, and some malformed records throw exceptions that make the job fail. You want the job to keep running and store bad records for later analysis. What should you do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Catch exceptions in the DoFn and send failed records to a dead-letter output written to Cloud Storage or BigQuery."
+    },
+    {
+     "key": "B",
+     "text": "Increase the number of retries for failed bundles."
+    },
+    {
+     "key": "C",
+     "text": "Set the pipeline to ignore all errors with a global flag."
+    },
+    {
+     "key": "D",
+     "text": "Validate the files manually before every run."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Dataflow",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "El patrón dead-letter: capturar el error en el DoFn y enviar el registro malo por una salida aparte, así el trabajo sigue y los fallos quedan guardados.",
+    "why": {
+     "B": "Reintentar un registro mal formado vuelve a fallar siempre.",
+     "C": "No existe un flag global para ignorar errores, y se perderían los datos.",
+     "D": "Revisar a mano no escala."
+    }
+   }
+  },
+  {
+   "n": 15,
+   "text": "A streaming Dataflow pipeline shows high system lag. Monitoring shows that one step after a GroupByKey has a few keys that receive most of the data. What is the most likely cause and fix?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Too few Pub/Sub subscriptions; add more subscriptions."
+    },
+    {
+     "key": "B",
+     "text": "Network latency; move the job to another region."
+    },
+    {
+     "key": "C",
+     "text": "Hot keys; use Combine.perKey with hot key fanout or redistribute the key."
+    },
+    {
+     "key": "D",
+     "text": "Insufficient disk; use SSD persistent disks."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Dataflow",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Pocas claves con casi todo el volumen (hot keys) saturan a un solo worker; repartir la clave o usar fanout en el combine lo soluciona.",
+    "why": {
+     "A": "Más suscripciones duplican los mensajes, no reparten las claves.",
+     "B": "Cambiar de región no arregla una clave desequilibrada.",
+     "D": "El disco no es la causa de que pocas claves concentren el trabajo."
+    }
+   }
+  },
+  {
+   "n": 16,
+   "text": "You want to write streaming data from Dataflow into BigQuery with exactly-once semantics and high throughput at low cost. Which write method should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Streaming inserts with insertAll."
+    },
+    {
+     "key": "B",
+     "text": "Periodic file loads every 10 seconds."
+    },
+    {
+     "key": "C",
+     "text": "Writing to Cloud Storage and querying through an external table."
+    },
+    {
+     "key": "D",
+     "text": "The BigQuery Storage Write API."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "Dataflow",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "La Storage Write API es la forma recomendada: da exactly-once, mucho rendimiento y es más barata que las inserciones en streaming antiguas.",
+    "why": {
+     "A": "Las inserciones antiguas solo dan al menos una vez y cuestan más.",
+     "B": "Las cargas muy frecuentes chocan con los límites de trabajos de carga.",
+     "C": "Una tabla externa no carga los datos ni da exactly-once."
+    }
+   }
+  },
+  {
+   "n": 17,
+   "text": "Your model has 98% accuracy on training data but 70% on validation data. What is happening and what should you try first?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Underfitting; add more layers."
+    },
+    {
+     "key": "B",
+     "text": "Overfitting; add regularization or more training data."
+    },
+    {
+     "key": "C",
+     "text": "Data leakage; remove the validation set."
+    },
+    {
+     "key": "D",
+     "text": "Underfitting; reduce the training data."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "ML",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Mucho mejor en entrenamiento que en validación es sobreajuste; se combate con regularización, más datos o un modelo más simple.",
+    "why": {
+     "A": "Es lo contrario: el modelo memoriza; más capas lo empeora.",
+     "C": "Quitar la validación impide medir el problema.",
+     "D": "Menos datos empeoran el sobreajuste."
+    }
+   }
+  },
+  {
+   "n": 18,
+   "text": "You are building a fraud detection model where only 0.5% of transactions are fraudulent. Which metric is most appropriate to evaluate the model?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Accuracy."
+    },
+    {
+     "key": "B",
+     "text": "Mean squared error."
+    },
+    {
+     "key": "C",
+     "text": "Precision-recall AUC (or F1 score)."
+    },
+    {
+     "key": "D",
+     "text": "R-squared."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "ML",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Con clases muy desequilibradas, la precisión y el recall (PR AUC, F1) muestran si se detecta el fraude; la exactitud engaña.",
+    "why": {
+     "A": "Un modelo que diga siempre «no fraude» tendría 99,5% de exactitud y no serviría.",
+     "B": "MSE es para regresión.",
+     "D": "R² es para regresión."
+    }
+   }
+  },
+  {
+   "n": 19,
+   "text": "A retailer wants to classify product images into 30 custom categories. They have 10,000 labeled images, little ML experience and a deadline of one week. What should they use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Vertex AI AutoML image classification."
+    },
+    {
+     "key": "B",
+     "text": "Cloud Vision API label detection only."
+    },
+    {
+     "key": "C",
+     "text": "A custom TensorFlow model trained from scratch on GPUs."
+    },
+    {
+     "key": "D",
+     "text": "BigQuery ML linear regression."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "ML",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "AutoML entrena un modelo propio con sus categorías a partir de las imágenes etiquetadas, sin experiencia en ML y en poco tiempo.",
+    "why": {
+     "B": "La Vision API da etiquetas genéricas, no sus 30 categorías propias.",
+     "C": "Un modelo desde cero exige experiencia y más tiempo.",
+     "D": "La regresión lineal no clasifica imágenes."
+    }
+   }
+  },
+  {
+   "n": 20,
+   "text": "During training you apply normalization using the mean and standard deviation of the training data. At serving time predictions are poor because raw values are sent to the model. How do you prevent this training-serving skew?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Normalize the serving data using statistics computed on each request."
+    },
+    {
+     "key": "B",
+     "text": "Remove normalization from training."
+    },
+    {
+     "key": "C",
+     "text": "Retrain the model every day."
+    },
+    {
+     "key": "D",
+     "text": "Include the same preprocessing in the model (for example, a TRANSFORM clause in BigQuery ML or a preprocessing layer) so it is applied at both training and serving."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "ML",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Si el preprocesado va dentro del modelo, se aplica igual al entrenar y al predecir, y desaparece el desfase.",
+    "why": {
+     "A": "Calcular estadísticas por petición da valores distintos a los del entrenamiento.",
+     "B": "Quitar la normalización puede empeorar el modelo y no ataca la causa.",
+     "C": "Reentrenar no arregla que se envíen datos sin preprocesar."
+    }
+   }
+  },
+  {
+   "n": 21,
+   "text": "You need to predict next month's sales for 500 stores using several years of daily history in BigQuery, with minimal ML code. Which model type should you use in BigQuery ML?",
+   "options": [
+    {
+     "key": "A",
+     "text": "K-means."
+    },
+    {
+     "key": "B",
+     "text": "ARIMA_PLUS (time series forecasting)."
+    },
+    {
+     "key": "C",
+     "text": "Matrix factorization."
+    },
+    {
+     "key": "D",
+     "text": "Logistic regression."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "ML",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "ARIMA_PLUS es el modelo de series temporales de BigQuery ML y puede predecir muchas series a la vez, una por tienda.",
+    "why": {
+     "A": "K-means agrupa; no predice valores futuros.",
+     "C": "La factorización de matrices es para recomendaciones.",
+     "D": "La regresión logística clasifica; no predice series temporales."
+    }
+   }
+  },
+  {
+   "n": 22,
+   "text": "A model deployed on a Vertex AI endpoint was accurate at launch, but accuracy has dropped over several months as customer behavior changed. What should you set up?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Increase the number of endpoint replicas."
+    },
+    {
+     "key": "B",
+     "text": "Switch the model to a larger machine type."
+    },
+    {
+     "key": "C",
+     "text": "Vertex AI Model Monitoring for drift and skew, with retraining when thresholds are exceeded."
+    },
+    {
+     "key": "D",
+     "text": "Disable logging of prediction requests to reduce latency."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "ML",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "El comportamiento cambió (drift); Model Monitoring lo detecta y avisa para reentrenar con datos recientes.",
+    "why": {
+     "A": "Más réplicas dan capacidad, no precisión.",
+     "B": "Una máquina más grande no corrige el drift.",
+     "D": "Sin registro de peticiones no se puede detectar el drift."
+    }
+   }
+  },
+  {
+   "n": 23,
+   "text": "You have a dataset with hundreds of features and suspect many are irrelevant. You want a regularization method that pushes the weights of useless features to exactly zero. Which should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "L1 regularization."
+    },
+    {
+     "key": "B",
+     "text": "L2 regularization."
+    },
+    {
+     "key": "C",
+     "text": "Increasing the learning rate."
+    },
+    {
+     "key": "D",
+     "text": "Adding more hidden layers."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "ML",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "L1 (Lasso) lleva a cero los pesos de las features inútiles, así que también selecciona features.",
+    "why": {
+     "B": "L2 reduce los pesos pero no los deja en cero.",
+     "C": "La tasa de aprendizaje no es regularización.",
+     "D": "Más capas aumentan la complejidad y el riesgo de sobreajuste."
+    }
+   }
+  },
+  {
+   "n": 24,
+   "text": "A support team wants to build a chatbot that answers questions using the company's internal documents, with minimal custom ML work, on Google Cloud. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Train a custom language model from scratch on Vertex AI."
+    },
+    {
+     "key": "B",
+     "text": "Cloud Natural Language API entity analysis."
+    },
+    {
+     "key": "C",
+     "text": "BigQuery ML k-means on the documents."
+    },
+    {
+     "key": "D",
+     "text": "A Gemini model on Vertex AI grounded on the documents with Vertex AI Search (RAG)."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "ML",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Un modelo Gemini con grounding en los documentos (RAG con Vertex AI Search) responde con la información de la empresa sin entrenar un modelo propio.",
+    "why": {
+     "A": "Entrenar un modelo de lenguaje desde cero es carísimo e innecesario.",
+     "B": "El análisis de entidades extrae nombres; no responde preguntas.",
+     "C": "K-means agrupa documentos; no conversa ni responde."
+    }
+   }
+  },
+  {
+   "n": 25,
+   "text": "A Dataflow pipeline needs to read from Cloud Storage and write to BigQuery. Following least privilege, how should the pipeline authenticate?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Use a developer's personal account credentials stored on the workers."
+    },
+    {
+     "key": "B",
+     "text": "Use the Compute Engine default service account with the Editor role."
+    },
+    {
+     "key": "C",
+     "text": "Use a dedicated worker service account with only the roles needed on the bucket and dataset."
+    },
+    {
+     "key": "D",
+     "text": "Download a service account key and embed it in the pipeline code."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "IAM/Seguridad",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Una cuenta de servicio propia con solo los roles necesarios sobre el bucket y el dataset sigue el mínimo privilegio y no requiere claves.",
+    "why": {
+     "A": "Las cuentas personales no son para procesos automáticos.",
+     "B": "Editor da muchísimos más permisos de los necesarios.",
+     "D": "Las claves descargadas pueden filtrarse; mejor no usarlas."
+    }
+   }
+  },
+  {
+   "n": 26,
+   "text": "Your security team requires that BigQuery data be encrypted with keys your company controls and can disable at any time. Google must still manage the encryption process. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Customer-managed encryption keys (CMEK) in Cloud KMS."
+    },
+    {
+     "key": "B",
+     "text": "Google default encryption."
+    },
+    {
+     "key": "C",
+     "text": "Encrypt each value in the application before loading."
+    },
+    {
+     "key": "D",
+     "text": "Customer-supplied encryption keys (CSEK) for BigQuery."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "IAM/Seguridad",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Con CMEK la clave está en tu Cloud KMS: la controlas, la rotas o la desactivas, y BigQuery cifra con ella.",
+    "why": {
+     "B": "Con el cifrado por defecto la clave la gestiona Google y no puedes desactivarla.",
+     "C": "Cifrar en la aplicación impide consultar los datos con normalidad.",
+     "D": "BigQuery no admite CSEK; CSEK es de Cloud Storage y Compute Engine."
+    }
+   }
+  },
+  {
+   "n": 27,
+   "text": "You must prevent data exfiltration: users with valid IAM permissions should not be able to copy BigQuery data to projects outside your organization. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Firewall rules on the VPC."
+    },
+    {
+     "key": "B",
+     "text": "IAM deny policies on each user."
+    },
+    {
+     "key": "C",
+     "text": "Organization policy to restrict resource locations."
+    },
+    {
+     "key": "D",
+     "text": "A VPC Service Controls perimeter around the projects."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "IAM/Seguridad",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "VPC Service Controls crea un perímetro que impide mover datos a proyectos de fuera aunque el usuario tenga permisos IAM.",
+    "why": {
+     "A": "Los firewalls controlan tráfico de red, no llamadas a las APIs de Google.",
+     "B": "Las políticas IAM no impiden copiar a otro proyecto donde el usuario tenga permisos.",
+     "C": "Restringir ubicaciones no evita copiar a otro proyecto."
+    }
+   }
+  },
+  {
+   "n": 28,
+   "text": "Analysts need to query a table, but only members of the HR group should see the salary column; others should see the rest of the columns. What should you configure?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A separate table without the salary column for non-HR users."
+    },
+    {
+     "key": "B",
+     "text": "Column-level security with a policy tag on the salary column, granting Fine-Grained Reader to the HR group."
+    },
+    {
+     "key": "C",
+     "text": "A row-level access policy filtering salary."
+    },
+    {
+     "key": "D",
+     "text": "Cloud DLP to delete the salary column."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "IAM/Seguridad",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Con una policy tag en la columna, solo quien tenga Fine-Grained Reader la ve; el resto consulta las demás columnas.",
+    "why": {
+     "A": "Una tabla aparte duplica datos y mantenimiento.",
+     "C": "Las políticas de filas filtran filas, no columnas.",
+     "D": "Borrar la columna la pierde también para RR. HH."
+    }
+   }
+  },
+  {
+   "n": 29,
+   "text": "An auditor needs to know who read data from specific BigQuery tables during the last 90 days. Which logs contain this information?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Admin Activity audit logs."
+    },
+    {
+     "key": "B",
+     "text": "System Event audit logs."
+    },
+    {
+     "key": "C",
+     "text": "Data Access audit logs."
+    },
+    {
+     "key": "D",
+     "text": "VPC Flow Logs."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "IAM/Seguridad",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Las lecturas de datos quedan en los Data Access audit logs.",
+    "why": {
+     "A": "Admin Activity registra cambios de configuración, no lecturas de datos.",
+     "B": "System Event registra acciones del sistema, no de usuarios.",
+     "D": "VPC Flow Logs registra tráfico de red, no accesos a tablas."
+    }
+   }
+  },
+  {
+   "n": 30,
+   "text": "Customer emails must be stored in BigQuery so analysts can join datasets on them, but analysts must not see the real values. What should you do before loading?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Use Sensitive Data Protection (DLP) to apply deterministic encryption or format-preserving encryption to the email field."
+    },
+    {
+     "key": "B",
+     "text": "Use DLP to replace emails with random values."
+    },
+    {
+     "key": "C",
+     "text": "Remove the email column entirely."
+    },
+    {
+     "key": "D",
+     "text": "Store emails in plain text and rely on IAM."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "IAM/Seguridad",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "El cifrado determinista da siempre el mismo valor para el mismo email, así se puede unir por él sin ver el dato real.",
+    "why": {
+     "B": "Valores aleatorios rompen las uniones.",
+     "C": "Sin la columna no se puede unir.",
+     "D": "Los analistas verían los emails reales."
+    }
+   }
+  },
+  {
+   "n": 31,
+   "text": "Your organization wants to block the creation of service account keys in all projects. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A custom IAM role without iam.serviceAccountKeys.create assigned to each developer."
+    },
+    {
+     "key": "B",
+     "text": "The organization policy constraint iam.disableServiceAccountKeyCreation."
+    },
+    {
+     "key": "C",
+     "text": "A Cloud Function that deletes new keys."
+    },
+    {
+     "key": "D",
+     "text": "VPC Service Controls."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "IAM/Seguridad",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "La restricción de política de organización iam.disableServiceAccountKeyCreation bloquea crear claves en toda la organización.",
+    "why": {
+     "A": "Un rol personalizado no impide que otros roles den ese permiso.",
+     "C": "Borrar claves después es reactivo; la clave ya existió.",
+     "D": "VPC Service Controls no controla la creación de claves."
+    }
+   }
+  },
+  {
+   "n": 32,
+   "text": "A Cloud Composer environment needs a database password to connect to an external system. Where should you store it?",
+   "options": [
+    {
+     "key": "A",
+     "text": "In the DAG source code."
+    },
+    {
+     "key": "B",
+     "text": "In an environment variable in plain text in the DAG file."
+    },
+    {
+     "key": "C",
+     "text": "In a Cloud Storage object readable by all users."
+    },
+    {
+     "key": "D",
+     "text": "In Secret Manager, configured as an Airflow secrets backend."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "IAM/Seguridad",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Secret Manager guarda secretos de forma segura y con auditoría, y Composer puede leerlos como backend de secretos de Airflow.",
+    "why": {
+     "A": "El código fuente queda en el repositorio y en el bucket: el secreto se expone.",
+     "B": "Igual que en el código: queda en texto plano.",
+     "C": "Cualquiera podría leer el secreto."
+    }
+   }
+  },
+  {
+   "n": 33,
+   "text": "Raw files land in a Cloud Storage bucket. They are read often during the first 30 days, rarely afterwards, and must be kept for 5 years. Access patterns are predictable. What is the most cost-effective approach?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Object Lifecycle Management rules that move objects to Nearline after 30 days, Coldline after 90 days and Archive after 365 days, and delete after 5 years."
+    },
+    {
+     "key": "B",
+     "text": "Keep all objects in Standard storage."
+    },
+    {
+     "key": "C",
+     "text": "Store all objects in Archive from the start."
+    },
+    {
+     "key": "D",
+     "text": "Copy objects manually to a second bucket each month."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Storage",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Con un patrón de acceso conocido, el ciclo de vida baja la clase de almacenamiento con la edad y borra al final, sin intervención.",
+    "why": {
+     "B": "Standard es caro para datos que casi no se leen.",
+     "C": "Archive cobra por leer y los primeros 30 días se leen a menudo.",
+     "D": "Copiar a mano es trabajo y propenso a errores."
+    }
+   }
+  },
+  {
+   "n": 34,
+   "text": "A bucket stores objects with unpredictable access: some old objects are suddenly read again. You want to minimize cost without managing rules and without retrieval fees. What should you enable?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A lifecycle rule to Coldline after 30 days."
+    },
+    {
+     "key": "B",
+     "text": "Object Versioning."
+    },
+    {
+     "key": "C",
+     "text": "Autoclass."
+    },
+    {
+     "key": "D",
+     "text": "Requester Pays."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Storage",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Autoclass mueve cada objeto de clase según su uso real y lo devuelve a Standard si se lee, sin costes de recuperación.",
+    "why": {
+     "A": "Con acceso impredecible, Coldline cobra recuperación cada vez que se lee.",
+     "B": "Las versiones aumentan el almacenamiento.",
+     "D": "Requester Pays cambia quién paga, no reduce el coste."
+    }
+   }
+  },
+  {
+   "n": 35,
+   "text": "Legal requires that log files in a bucket cannot be deleted or overwritten by anyone for 7 years. What should you configure?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Object Versioning."
+    },
+    {
+     "key": "B",
+     "text": "A bucket retention policy of 7 years, and lock it."
+    },
+    {
+     "key": "C",
+     "text": "IAM roles that remove delete permissions from users."
+    },
+    {
+     "key": "D",
+     "text": "A lifecycle rule that deletes objects after 7 years."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Storage",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Una política de retención bloqueada impide borrar o sobrescribir objetos hasta que cumplan 7 años, ni siquiera un administrador.",
+    "why": {
+     "A": "Las versiones no impiden borrar.",
+     "C": "Un administrador podría volver a dar permisos.",
+     "D": "El ciclo de vida borra; no protege."
+    }
+   }
+  },
+  {
+   "n": 36,
+   "text": "Your team needs access control for a bucket that is simple to manage and applies the same permissions to all objects. What should you enable?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Fine-grained access with ACLs per object."
+    },
+    {
+     "key": "B",
+     "text": "Signed URLs for every user."
+    },
+    {
+     "key": "C",
+     "text": "Public access prevention only."
+    },
+    {
+     "key": "D",
+     "text": "Uniform bucket-level access with IAM."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "Storage",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "El acceso uniforme a nivel de bucket usa solo IAM y aplica los mismos permisos a todos los objetos; es lo que recomienda Google.",
+    "why": {
+     "A": "Las ACL por objeto son difíciles de gestionar.",
+     "B": "Las URL firmadas son para acceso temporal, no para equipos.",
+     "C": "Evitar el acceso público no define quién del equipo tiene acceso."
+    }
+   }
+  },
+  {
+   "n": 37,
+   "text": "You must store data so that it survives a full regional outage with an RPO of 15 minutes, while applications keep using the same bucket name. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A dual-region bucket with turbo replication."
+    },
+    {
+     "key": "B",
+     "text": "A regional bucket with Object Versioning."
+    },
+    {
+     "key": "C",
+     "text": "Two regional buckets with a nightly copy job."
+    },
+    {
+     "key": "D",
+     "text": "A multi-region bucket with default replication."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Storage",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Un bucket dual-region con replicación turbo garantiza un RPO de 15 minutos y mantiene un único nombre.",
+    "why": {
+     "B": "Un bucket regional se pierde con la región.",
+     "C": "Una copia nocturna da un RPO de hasta un día.",
+     "D": "La replicación por defecto no garantiza 15 minutos."
+    }
+   }
+  },
+  {
+   "n": 38,
+   "text": "An external partner must download a single file from a private bucket for 24 hours, without a Google account. What should you provide?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Make the bucket public."
+    },
+    {
+     "key": "B",
+     "text": "Add the partner's email to the bucket IAM policy."
+    },
+    {
+     "key": "C",
+     "text": "A signed URL that expires in 24 hours."
+    },
+    {
+     "key": "D",
+     "text": "A service account key for the partner."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Storage",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Una URL firmada da acceso temporal a un objeto concreto sin cuenta de Google.",
+    "why": {
+     "A": "Hacerlo público expone todo a cualquiera.",
+     "B": "IAM necesita una identidad de Google.",
+     "D": "Dar una clave de cuenta de servicio es un gran riesgo."
+    }
+   }
+  },
+  {
+   "n": 39,
+   "text": "You need to copy 300 TB from an Amazon S3 bucket to Cloud Storage and then keep them in sync daily. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "gsutil cp from a Compute Engine VM."
+    },
+    {
+     "key": "B",
+     "text": "Storage Transfer Service with a daily scheduled job."
+    },
+    {
+     "key": "C",
+     "text": "Transfer Appliance."
+    },
+    {
+     "key": "D",
+     "text": "BigQuery Data Transfer Service."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Storage",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Storage Transfer Service copia de S3 a Cloud Storage de forma gestionada y puede programarse cada día.",
+    "why": {
+     "A": "Copiar a mano 300 TB es lento y frágil.",
+     "C": "Transfer Appliance es para datos en tu centro de datos, no en otra nube.",
+     "D": "El Data Transfer Service de BigQuery carga en BigQuery, no copia ficheros."
+    }
+   }
+  },
+  {
+   "n": 40,
+   "text": "Downstream processing must start as soon as a new file is uploaded to a bucket. What is the simplest event-driven approach?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A cron job that lists the bucket every minute."
+    },
+    {
+     "key": "B",
+     "text": "A Dataproc cluster polling the bucket."
+    },
+    {
+     "key": "C",
+     "text": "Object Versioning."
+    },
+    {
+     "key": "D",
+     "text": "Cloud Storage notifications (via Pub/Sub or Eventarc) that trigger the processing."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "Storage",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Las notificaciones de Cloud Storage avisan al momento de cada objeto nuevo y disparan el proceso.",
+    "why": {
+     "A": "Listar el bucket cada minuto es lento y caro.",
+     "B": "Un clúster sondeando es caro y no es inmediato.",
+     "C": "Las versiones no avisan de nada."
+    }
+   }
+  },
+  {
+   "n": 41,
+   "text": "You store IoT sensor readings in Bigtable and query recent readings for a given sensor. Write traffic is very high. Which row key design is best?",
+   "options": [
+    {
+     "key": "A",
+     "text": "timestamp#sensor_id"
+    },
+    {
+     "key": "B",
+     "text": "sensor_id#reverse_timestamp"
+    },
+    {
+     "key": "C",
+     "text": "A sequential integer"
+    },
+    {
+     "key": "D",
+     "text": "The sensor's region only"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Bigtable",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Empezar por el sensor reparte las escrituras, y el timestamp invertido deja las lecturas más recientes al principio.",
+    "why": {
+     "A": "Empezar por la hora concentra todas las escrituras en un nodo.",
+     "C": "Un entero secuencial también crea un hotspot.",
+     "D": "Solo la región agrupa demasiado y no identifica la lectura."
+    }
+   }
+  },
+  {
+   "n": 42,
+   "text": "Writes to a Bigtable table are concentrated on one node while others are idle. Row keys start with the current date. What is the fix?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Redesign the row key so it starts with a high-cardinality field such as a device ID."
+    },
+    {
+     "key": "B",
+     "text": "Add more nodes to the cluster."
+    },
+    {
+     "key": "C",
+     "text": "Add more column families."
+    },
+    {
+     "key": "D",
+     "text": "Switch from SSD to HDD."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Bigtable",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "La clave empieza por la fecha y todo lo nuevo va al mismo nodo; empezar por un campo con muchos valores reparte la carga.",
+    "why": {
+     "B": "Más nodos no ayudan si todo cae en el mismo rango de claves.",
+     "C": "Las familias no deciden en qué nodo se escribe.",
+     "D": "HDD es más lento."
+    }
+   }
+  },
+  {
+   "n": 43,
+   "text": "A Bigtable instance serves a latency-sensitive application. A new nightly analytics job scans large ranges and degrades application latency. What should you do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Run the analytics job on the same cluster with a lower priority."
+    },
+    {
+     "key": "B",
+     "text": "Double the number of nodes in the existing cluster."
+    },
+    {
+     "key": "C",
+     "text": "Add a second cluster and route the analytics job to it with a single-cluster routing app profile."
+    },
+    {
+     "key": "D",
+     "text": "Export to Cloud Storage every hour."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Bigtable",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Un segundo clúster con un perfil de aplicación de un solo clúster aísla la analítica y no afecta a la aplicación.",
+    "why": {
+     "A": "Compartir clúster sigue afectando a la latencia.",
+     "B": "Más nodos ayudan, pero no aíslan la carga.",
+     "D": "Exportar cada hora añade trabajo y deja los datos desfasados."
+    }
+   }
+  },
+  {
+   "n": 44,
+   "text": "You want old cell versions and data older than 60 days to be removed automatically from a Bigtable table. What should you configure?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A daily Dataflow job that deletes old rows."
+    },
+    {
+     "key": "B",
+     "text": "A Cloud Scheduler job running cbt deleteall."
+    },
+    {
+     "key": "C",
+     "text": "Row-level TTL in the application."
+    },
+    {
+     "key": "D",
+     "text": "A garbage collection policy on the column family (max age 60 days and max versions)."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "Bigtable",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Las políticas de garbage collection por familia de columnas borran solas los datos por antigüedad o número de versiones.",
+    "why": {
+     "A": "Un trabajo de borrado diario es caro y hay que mantenerlo.",
+     "B": "Un borrado programado a mano es frágil.",
+     "C": "Bigtable no tiene un TTL por fila gestionado por la aplicación; lo hace el garbage collection."
+    }
+   }
+  },
+  {
+   "n": 45,
+   "text": "Which workload is the best fit for Bigtable?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Small relational data with complex joins and transactions."
+    },
+    {
+     "key": "B",
+     "text": "Petabytes of time-series data with high write throughput and single-digit millisecond reads by key."
+    },
+    {
+     "key": "C",
+     "text": "Ad hoc SQL analytics across many tables."
+    },
+    {
+     "key": "D",
+     "text": "A document store for a mobile app with offline sync."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Bigtable",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Bigtable brilla con muchísimas escrituras y lecturas rápidas por clave a escala de petabytes, como series temporales.",
+    "why": {
+     "A": "Para joins y transacciones encaja una base relacional.",
+     "C": "Para analítica SQL ad hoc encaja BigQuery.",
+     "D": "Para documentos con sincronización offline encaja Firestore."
+    }
+   }
+  },
+  {
+   "n": 46,
+   "text": "You are migrating an on-premises HBase application to Google Cloud with minimal code changes. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Bigtable with the HBase client for Java."
+    },
+    {
+     "key": "B",
+     "text": "BigQuery."
+    },
+    {
+     "key": "C",
+     "text": "Spanner."
+    },
+    {
+     "key": "D",
+     "text": "Firestore."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Bigtable",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Bigtable es compatible con la API de HBase, así que la aplicación apenas cambia.",
+    "why": {
+     "B": "BigQuery no es compatible con la API de HBase.",
+     "C": "Spanner es relacional y obligaría a reescribir.",
+     "D": "Firestore es de documentos y obligaría a reescribir."
+    }
+   }
+  },
+  {
+   "n": 47,
+   "text": "Your Bigtable schema has a group of columns that are always read together, and another group that is rarely read. How should you organize them?",
+   "options": [
+    {
+     "key": "A",
+     "text": "One table per column."
+    },
+    {
+     "key": "B",
+     "text": "Separate row keys for each group."
+    },
+    {
+     "key": "C",
+     "text": "Put each group in its own column family."
+    },
+    {
+     "key": "D",
+     "text": "Create secondary indexes for each group."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Bigtable",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Las columnas que se leen juntas van en la misma familia, y así se leen de una vez y se pueden gestionar por separado.",
+    "why": {
+     "A": "Una tabla por columna obliga a muchas lecturas.",
+     "B": "Una fila tiene una sola clave.",
+     "D": "Bigtable no tiene índices secundarios."
+    }
+   }
+  },
+  {
+   "n": 48,
+   "text": "Bigtable performance testing shows poor results right after creating the table. The test lasted only 5 minutes with 1 GB of data. What should you do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Switch to HDD storage."
+    },
+    {
+     "key": "B",
+     "text": "Reduce the number of nodes."
+    },
+    {
+     "key": "C",
+     "text": "Add column families."
+    },
+    {
+     "key": "D",
+     "text": "Test with at least 300 GB of data for 10 minutes or more so Bigtable can rebalance tablets."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "Bigtable",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Bigtable necesita volumen y tiempo para repartir los datos entre nodos; con pruebas tan cortas los resultados no son representativos.",
+    "why": {
+     "A": "HDD empeora la latencia.",
+     "B": "Menos nodos empeoran el rendimiento.",
+     "C": "Más familias no arreglan una prueba mal planteada."
+    }
+   }
+  },
+  {
+   "n": 49,
+   "text": "Three independent services must each receive every message published by an order system. What is the right Pub/Sub design?",
+   "options": [
+    {
+     "key": "A",
+     "text": "One topic with one subscription shared by the three services."
+    },
+    {
+     "key": "B",
+     "text": "Three topics, and the publisher writes to each one."
+    },
+    {
+     "key": "C",
+     "text": "One topic with three subscriptions, one per service."
+    },
+    {
+     "key": "D",
+     "text": "One topic and the services read the topic directly."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Pub/Sub",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Cada suscripción recibe su propia copia de todos los mensajes; una por servicio hace que los tres reciban todo.",
+    "why": {
+     "A": "Con una suscripción compartida, cada mensaje lo recibe solo uno de los servicios.",
+     "B": "Publicar tres veces acopla al productor y triplica el trabajo.",
+     "D": "Los consumidores no leen del topic, sino de una suscripción."
+    }
+   }
+  },
+  {
+   "n": 50,
+   "text": "Some messages repeatedly fail processing and keep being redelivered, blocking the subscriber. You want them moved aside after 5 attempts. What should you configure?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A dead-letter topic on the subscription with max delivery attempts set to 5."
+    },
+    {
+     "key": "B",
+     "text": "A shorter message retention duration."
+    },
+    {
+     "key": "C",
+     "text": "A larger acknowledgment deadline."
+    },
+    {
+     "key": "D",
+     "text": "Exactly-once delivery."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Pub/Sub",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Con un dead-letter topic, tras 5 intentos el mensaje se aparta a otro topic y deja de bloquear al suscriptor.",
+    "why": {
+     "B": "Acortar la retención borra mensajes sin apartarlos.",
+     "C": "Un plazo mayor no evita los fallos repetidos.",
+     "D": "Exactly-once evita duplicados, no aparta mensajes que fallan."
+    }
+   }
+  },
+  {
+   "n": 51,
+   "text": "You deploy new subscriber code and want to be able to reprocess messages if the new code acknowledges them incorrectly. What should you do before deploying?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Increase the acknowledgment deadline."
+    },
+    {
+     "key": "B",
+     "text": "Create a new topic."
+    },
+    {
+     "key": "C",
+     "text": "Enable message ordering."
+    },
+    {
+     "key": "D",
+     "text": "Create a snapshot of the subscription, so you can seek back to it if needed."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "Pub/Sub",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Un snapshot guarda el estado de la suscripción; si el código nuevo falla, con seek se vuelven a entregar los mensajes desde ese punto.",
+    "why": {
+     "A": "El plazo de confirmación no recupera mensajes ya confirmados.",
+     "B": "Un topic nuevo no tiene los mensajes anteriores.",
+     "C": "El orden no permite reprocesar."
+    }
+   }
+  },
+  {
+   "n": 52,
+   "text": "Messages for the same customer must be processed in the order they were published, while different customers can be processed in parallel. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A single subscriber with one thread."
+    },
+    {
+     "key": "B",
+     "text": "Message ordering with the customer ID as the ordering key."
+    },
+    {
+     "key": "C",
+     "text": "Exactly-once delivery."
+    },
+    {
+     "key": "D",
+     "text": "A dead-letter topic."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Pub/Sub",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Con ordering keys, los mensajes con la misma clave llegan en orden, y las claves distintas se procesan en paralelo.",
+    "why": {
+     "A": "Un solo hilo no escala.",
+     "C": "Exactly-once evita duplicados, no garantiza el orden.",
+     "D": "El dead-letter aparta fallos; no ordena."
+    }
+   }
+  },
+  {
+   "n": 53,
+   "text": "A subscriber may process duplicate messages, which causes double charges. You want Pub/Sub to avoid redelivery of acknowledged messages. What should you enable?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Message ordering."
+    },
+    {
+     "key": "B",
+     "text": "Push subscriptions."
+    },
+    {
+     "key": "C",
+     "text": "Exactly-once delivery on a pull subscription."
+    },
+    {
+     "key": "D",
+     "text": "A longer retention."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Pub/Sub",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "La entrega exactamente una vez de Pub/Sub, en suscripciones pull, evita volver a entregar mensajes ya confirmados.",
+    "why": {
+     "A": "El orden no evita duplicados.",
+     "B": "Push no evita duplicados.",
+     "D": "Más retención no evita duplicados."
+    }
+   }
+  },
+  {
+   "n": 54,
+   "text": "You must ensure that only messages matching a defined Avro structure are accepted into a topic. What should you do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Create a Pub/Sub schema and attach it to the topic."
+    },
+    {
+     "key": "B",
+     "text": "Validate messages in each subscriber."
+    },
+    {
+     "key": "C",
+     "text": "Attach the schema to each subscription."
+    },
+    {
+     "key": "D",
+     "text": "Use a Cloud Function to delete bad messages after publication."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Pub/Sub",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Con un esquema asociado al topic, Pub/Sub rechaza al publicar los mensajes que no lo cumplen.",
+    "why": {
+     "B": "Validar al leer deja entrar mensajes malos al topic.",
+     "C": "Los esquemas se asocian al topic, no a las suscripciones.",
+     "D": "Borrar después no evita que entren."
+    }
+   }
+  },
+  {
+   "n": 55,
+   "text": "You need to land Pub/Sub messages in BigQuery without transformation and with minimal operational overhead. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A Dataflow streaming pipeline you write from scratch."
+    },
+    {
+     "key": "B",
+     "text": "A Cloud Function per message that inserts rows."
+    },
+    {
+     "key": "C",
+     "text": "A Compute Engine VM running a custom subscriber."
+    },
+    {
+     "key": "D",
+     "text": "A BigQuery subscription."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "Pub/Sub",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Una suscripción de BigQuery escribe los mensajes directamente en una tabla, sin código ni pipeline.",
+    "why": {
+     "A": "Un pipeline propio es más trabajo cuando no hay transformaciones.",
+     "B": "Una función por mensaje escala peor y hay que mantenerla.",
+     "C": "Una VM propia hay que gestionarla."
+    }
+   }
+  },
+  {
+   "n": 56,
+   "text": "A new subscriber must be able to read messages published during the last 7 days, including messages already acknowledged by other subscriptions. What should you configure?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Retain acknowledged messages on an existing subscription."
+    },
+    {
+     "key": "B",
+     "text": "Topic message retention of 7 days, then create the subscription and seek to a timestamp."
+    },
+    {
+     "key": "C",
+     "text": "A dead-letter topic."
+    },
+    {
+     "key": "D",
+     "text": "A push subscription."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Pub/Sub",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Con retención en el topic, una suscripción nueva puede hacer seek a una fecha y leer los mensajes de esos 7 días.",
+    "why": {
+     "A": "Retener en otra suscripción no ayuda a una suscripción nueva.",
+     "C": "El dead-letter guarda fallos, no el histórico.",
+     "D": "El tipo de entrega no da acceso al histórico."
+    }
+   }
+  },
+  {
+   "n": 57,
+   "text": "You are migrating Spark jobs from on-premises Hadoop to Google Cloud with minimal code changes and want to stop paying for idle clusters. What should you do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Rewrite the jobs in Apache Beam and run them on Dataflow."
+    },
+    {
+     "key": "B",
+     "text": "Create a permanent Dataproc cluster with HDFS on persistent disks."
+    },
+    {
+     "key": "C",
+     "text": "Store data in Cloud Storage and run the jobs on ephemeral Dataproc clusters (or Dataproc Serverless)."
+    },
+    {
+     "key": "D",
+     "text": "Run Spark on self-managed Compute Engine VMs."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Dataproc",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Con los datos en Cloud Storage, los clústeres se crean para cada trabajo y se borran al acabar, y Spark corre casi sin cambios.",
+    "why": {
+     "A": "Reescribir en Beam es mucho cambio de código.",
+     "B": "Un clúster permanente sigue cobrando cuando está parado.",
+     "D": "Gestionar VMs propias es más trabajo."
+    }
+   }
+  },
+  {
+   "n": 58,
+   "text": "A Dataproc cluster runs fault-tolerant batch jobs. You want to cut costs without risking HDFS data. What should you do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Add secondary workers using Spot VMs and keep data in Cloud Storage."
+    },
+    {
+     "key": "B",
+     "text": "Make all workers, including primary ones, Spot VMs."
+    },
+    {
+     "key": "C",
+     "text": "Use SSD persistent disks on all nodes."
+    },
+    {
+     "key": "D",
+     "text": "Increase the number of primary workers."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Dataproc",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Los workers secundarios Spot son baratos y no guardan datos de HDFS, así que si desaparecen no se pierde nada.",
+    "why": {
+     "B": "Si los workers primarios desaparecen se pierden datos de HDFS.",
+     "C": "Los SSD son más caros.",
+     "D": "Más workers primarios cuestan más."
+    }
+   }
+  },
+  {
+   "n": 59,
+   "text": "You want to run a PySpark job without creating or managing any cluster. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Dataproc on GKE."
+    },
+    {
+     "key": "B",
+     "text": "A Dataproc cluster with autoscaling."
+    },
+    {
+     "key": "C",
+     "text": "Compute Engine with Spark installed."
+    },
+    {
+     "key": "D",
+     "text": "Dataproc Serverless for Spark."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "Dataproc",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Dataproc Serverless ejecuta trabajos de Spark sin crear ni gestionar clústeres.",
+    "why": {
+     "A": "Dataproc en GKE exige gestionar el clúster de GKE.",
+     "B": "Con autoescalado sigue habiendo un clúster que gestionar.",
+     "C": "Montar Spark en VMs es aún más trabajo."
+    }
+   }
+  },
+  {
+   "n": 60,
+   "text": "Every Dataproc cluster must have a custom Python library installed on all nodes when it is created. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "SSH into each node after creation."
+    },
+    {
+     "key": "B",
+     "text": "An initialization action script stored in Cloud Storage."
+    },
+    {
+     "key": "C",
+     "text": "A Cloud Function that installs the library."
+    },
+    {
+     "key": "D",
+     "text": "A larger machine type."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Dataproc",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Las acciones de inicialización se ejecutan en cada nodo al crear el clúster e instalan lo que haga falta.",
+    "why": {
+     "A": "Hacerlo a mano no escala y se pierde al recrear el clúster.",
+     "C": "Una función no instala nada en los nodos.",
+     "D": "El tamaño de la máquina no instala librerías."
+    }
+   }
+  },
+  {
+   "n": 61,
+   "text": "A Dataproc cluster with autoscaling shows intermittent shuffle fetch failures when it scales down. What is the recommended fix?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Disable Cloud Storage."
+    },
+    {
+     "key": "B",
+     "text": "Use only primary workers with HDFS."
+    },
+    {
+     "key": "C",
+     "text": "Enable graceful decommissioning (or use the external shuffle service / Dataproc enhanced flexibility mode) so shuffle data is not lost."
+    },
+    {
+     "key": "D",
+     "text": "Increase the number of master nodes."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Dataproc",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Al quitar nodos se pierden datos de shuffle; con decommissioning gradual o el modo de flexibilidad mejorada los trabajos no fallan.",
+    "why": {
+     "A": "Cloud Storage no tiene que ver con el shuffle.",
+     "B": "Quitar el autoescalado no es la solución recomendada.",
+     "D": "Los masters no guardan datos de shuffle."
+    }
+   }
+  },
+  {
+   "n": 62,
+   "text": "You need a Dataproc cluster that survives the failure of a master node. What should you configure when creating it?",
+   "options": [
+    {
+     "key": "A",
+     "text": "High availability mode with 3 master nodes."
+    },
+    {
+     "key": "B",
+     "text": "Two worker nodes."
+    },
+    {
+     "key": "C",
+     "text": "Autoscaling."
+    },
+    {
+     "key": "D",
+     "text": "Spot VMs for the master."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Dataproc",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "El modo de alta disponibilidad crea 3 masters; si uno falla, el clúster sigue funcionando. Se elige al crear el clúster.",
+    "why": {
+     "B": "Los workers no sustituyen al master.",
+     "C": "El autoescalado afecta a los workers, no al master.",
+     "D": "Una VM Spot puede desaparecer en cualquier momento."
+    }
+   }
+  },
+  {
+   "n": 63,
+   "text": "Data scientists using Dataproc need to keep Hive table metadata available even after ephemeral clusters are deleted. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "HDFS on the master node."
+    },
+    {
+     "key": "B",
+     "text": "A local MySQL database on the cluster."
+    },
+    {
+     "key": "C",
+     "text": "Cloud Storage to store table definitions as text files."
+    },
+    {
+     "key": "D",
+     "text": "Dataproc Metastore."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "Dataproc",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Dataproc Metastore es un metastore de Hive gestionado que sobrevive a los clústeres y lo comparten varios.",
+    "why": {
+     "A": "HDFS se borra con el clúster.",
+     "B": "Una base local también se borra con el clúster.",
+     "C": "Guardar definiciones en ficheros no es un metastore."
+    }
+   }
+  },
+  {
+   "n": 64,
+   "text": "A Spark job on Dataproc reads from a BigQuery table. What is the recommended way to read the data?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Export the table to CSV in Cloud Storage first."
+    },
+    {
+     "key": "B",
+     "text": "Use the Spark BigQuery connector, which uses the BigQuery Storage Read API."
+    },
+    {
+     "key": "C",
+     "text": "Use JDBC to query BigQuery."
+    },
+    {
+     "key": "D",
+     "text": "Copy the table to HDFS."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Dataproc",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "El conector de Spark para BigQuery lee en paralelo con la Storage Read API, sin exportar los datos.",
+    "why": {
+     "A": "Exportar a CSV es lento y añade un paso.",
+     "C": "JDBC es lento para grandes volúmenes.",
+     "D": "Copiar a HDFS duplica los datos."
+    }
+   }
+  },
+  {
+   "n": 65,
+   "text": "A global retail application needs a relational database with strong consistency, horizontal scaling and 99.999% availability across continents. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Cloud SQL for PostgreSQL with cross-region read replicas."
+    },
+    {
+     "key": "B",
+     "text": "Bigtable with multi-cluster replication."
+    },
+    {
+     "key": "C",
+     "text": "Spanner with a multi-region configuration."
+    },
+    {
+     "key": "D",
+     "text": "Firestore in Datastore mode."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Cloud SQL/Spanner",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Spanner multirregión es relacional, con consistencia fuerte, escala horizontal y 99,999% de disponibilidad.",
+    "why": {
+     "A": "Las réplicas de Cloud SQL son de solo lectura y asíncronas.",
+     "B": "Bigtable no es relacional y su replicación es eventual.",
+     "D": "Firestore no es relacional."
+    }
+   }
+  },
+  {
+   "n": 66,
+   "text": "In Spanner, inserts into a table with a monotonically increasing primary key (an auto-increment ID) are slow. What should you do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Use a UUID v4 or a bit-reversed sequence as the primary key."
+    },
+    {
+     "key": "B",
+     "text": "Use the current timestamp as the primary key."
+    },
+    {
+     "key": "C",
+     "text": "Add a secondary index on the ID."
+    },
+    {
+     "key": "D",
+     "text": "Increase the number of nodes only."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Cloud SQL/Spanner",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Una clave que siempre crece manda todas las escrituras al mismo servidor; un UUID v4 o una secuencia con bits invertidos las reparte.",
+    "why": {
+     "B": "La hora también crece siempre y crea el mismo problema.",
+     "C": "Un índice no reparte las escrituras de la tabla.",
+     "D": "Más nodos no ayudan si todo va al mismo rango de claves."
+    }
+   }
+  },
+  {
+   "n": 67,
+   "text": "An orders table and an order_items table in Spanner are almost always queried together. How should you design them?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Store items as a JSON column in a separate database."
+    },
+    {
+     "key": "B",
+     "text": "Use two unrelated tables and join them."
+    },
+    {
+     "key": "C",
+     "text": "Denormalize everything into one row per order."
+    },
+    {
+     "key": "D",
+     "text": "Create order_items as an interleaved child table of orders."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "Cloud SQL/Spanner",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Una tabla intercalada guarda las líneas físicamente junto a su pedido, y el join entre ambas es mucho más rápido.",
+    "why": {
+     "A": "Otra base de datos complica las consultas y la consistencia.",
+     "B": "Dos tablas sueltas pueden quedar en servidores distintos.",
+     "C": "Una fila por pedido no encaja con un número variable de líneas."
+    }
+   }
+  },
+  {
+   "n": 68,
+   "text": "A Cloud SQL for MySQL instance must keep working if its zone fails, with automatic failover. What should you configure?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A read replica in another zone."
+    },
+    {
+     "key": "B",
+     "text": "High availability (regional instance with a standby in another zone)."
+    },
+    {
+     "key": "C",
+     "text": "Daily automated backups."
+    },
+    {
+     "key": "D",
+     "text": "A cross-region read replica only."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Cloud SQL/Spanner",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "La alta disponibilidad de Cloud SQL tiene una instancia de reserva en otra zona y hace el failover automático.",
+    "why": {
+     "A": "Una réplica de lectura no hace failover automático.",
+     "C": "Las copias de seguridad no dan continuidad.",
+     "D": "Una réplica en otra región exige promoverla a mano."
+    }
+   }
+  },
+  {
+   "n": 69,
+   "text": "Reporting queries are slowing down the primary Cloud SQL instance used by an application. You want to offload them without changing the application's writes. What should you do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Increase the instance's storage."
+    },
+    {
+     "key": "B",
+     "text": "Enable high availability."
+    },
+    {
+     "key": "C",
+     "text": "Create a read replica and point the reports to it."
+    },
+    {
+     "key": "D",
+     "text": "Move the reports to the standby instance."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Cloud SQL/Spanner",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Una réplica de lectura atiende las consultas de informes y libera a la instancia principal.",
+    "why": {
+     "A": "Más almacenamiento no reduce la carga de consultas.",
+     "B": "La instancia de reserva de HA no acepta consultas.",
+     "D": "La instancia de reserva no se puede consultar."
+    }
+   }
+  },
+  {
+   "n": 70,
+   "text": "Applications connect to Cloud SQL from GKE and Cloud Run. You want secure, IAM-authorized connections without managing authorized networks or SSL certificates. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "The Cloud SQL Auth Proxy or Cloud SQL language connectors."
+    },
+    {
+     "key": "B",
+     "text": "Add 0.0.0.0/0 to authorized networks."
+    },
+    {
+     "key": "C",
+     "text": "A public IP with a static password only."
+    },
+    {
+     "key": "D",
+     "text": "A VPN to each application."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Cloud SQL/Spanner",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "El Auth Proxy y los conectores autorizan con IAM y cifran la conexión sin gestionar redes ni certificados.",
+    "why": {
+     "B": "Abrir a 0.0.0.0/0 expone la base de datos a internet.",
+     "C": "Una contraseña sola sobre IP pública no es lo recomendado.",
+     "D": "Una VPN por aplicación es mucha gestión."
+    }
+   }
+  },
+  {
+   "n": 71,
+   "text": "A company runs a 3 TB transactional PostgreSQL database in one region and wants a managed service with minimal changes and the lowest cost. What should you choose?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Spanner."
+    },
+    {
+     "key": "B",
+     "text": "Bigtable."
+    },
+    {
+     "key": "C",
+     "text": "BigQuery."
+    },
+    {
+     "key": "D",
+     "text": "Cloud SQL for PostgreSQL."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "Cloud SQL/Spanner",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Cloud SQL para PostgreSQL es la opción gestionada más directa y barata para 3 TB en una región.",
+    "why": {
+     "A": "Spanner es para escala horizontal o global y cuesta más.",
+     "B": "Bigtable no es relacional.",
+     "C": "BigQuery es analítico, no transaccional."
+    }
+   }
+  },
+  {
+   "n": 72,
+   "text": "A PostgreSQL application needs both transactional workloads and fast analytical queries on the same database, without changing the database engine. What should you choose?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Cloud SQL for MySQL."
+    },
+    {
+     "key": "B",
+     "text": "AlloyDB for PostgreSQL."
+    },
+    {
+     "key": "C",
+     "text": "Bigtable."
+    },
+    {
+     "key": "D",
+     "text": "Firestore."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Cloud SQL/Spanner",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "AlloyDB es compatible con PostgreSQL y tiene un motor columnar que acelera la analítica en la misma base.",
+    "why": {
+     "A": "Cambia el motor a MySQL.",
+     "C": "Bigtable no es relacional ni PostgreSQL.",
+     "D": "Firestore no es relacional."
+    }
+   }
+  },
+  {
+   "n": 73,
+   "text": "A mobile app needs a serverless document database with real-time listeners and offline synchronization on devices. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Bigtable."
+    },
+    {
+     "key": "B",
+     "text": "Firestore in Native mode."
+    },
+    {
+     "key": "C",
+     "text": "Cloud SQL."
+    },
+    {
+     "key": "D",
+     "text": "Memorystore for Redis."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Otras bases de datos",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Firestore en modo nativo es una base de documentos serverless con escucha en tiempo real y sincronización offline para móviles.",
+    "why": {
+     "A": "Bigtable no tiene sincronización con dispositivos ni modelo de documentos.",
+     "C": "Cloud SQL es relacional y no sincroniza con móviles.",
+     "D": "Memorystore es una caché en memoria, no una base de documentos duradera."
+    }
+   }
+  },
+  {
+   "n": 74,
+   "text": "A web application repeatedly runs the same expensive database queries. You want sub-millisecond reads for frequently accessed data and less load on the database. What should you add?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A BigQuery materialized view."
+    },
+    {
+     "key": "B",
+     "text": "A Cloud Storage bucket."
+    },
+    {
+     "key": "C",
+     "text": "Memorystore for Redis as a cache."
+    },
+    {
+     "key": "D",
+     "text": "A Bigtable replica."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Otras bases de datos",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Memorystore (Redis) guarda en memoria los resultados más usados y responde en menos de un milisegundo.",
+    "why": {
+     "A": "BigQuery es analítico y no da latencias de milisegundo para una web.",
+     "B": "Cloud Storage no es una caché de baja latencia.",
+     "D": "Bigtable no es una caché y tendría que mantenerse sincronizado."
+    }
+   }
+  },
+  {
+   "n": 75,
+   "text": "A Firestore query filters on two fields and orders by a third. The query fails with an error asking for an index. What should you do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Create the composite index Firestore suggests."
+    },
+    {
+     "key": "B",
+     "text": "Switch to Datastore mode."
+    },
+    {
+     "key": "C",
+     "text": "Add a single-field index on each field only."
+    },
+    {
+     "key": "D",
+     "text": "Split the query into three separate queries."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Otras bases de datos",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Las consultas con varios campos necesitan un índice compuesto, que hay que crear; Firestore indica cuál en el propio error.",
+    "why": {
+     "B": "Cambiar de modo no evita necesitar el índice.",
+     "C": "Los índices de un campo ya existen y no bastan para esta consulta.",
+     "D": "Partir la consulta complica el código y es menos eficiente."
+    }
+   }
+  },
+  {
+   "n": 76,
+   "text": "You need a fully managed, in-memory store for session data with high availability and automatic failover. What should you configure?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Memorystore for Redis Basic tier."
+    },
+    {
+     "key": "B",
+     "text": "A Redis server on a single Compute Engine VM."
+    },
+    {
+     "key": "C",
+     "text": "Firestore with offline persistence."
+    },
+    {
+     "key": "D",
+     "text": "Memorystore for Redis Standard tier (or Redis Cluster)."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "Otras bases de datos",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "El nivel Standard (o Redis Cluster) tiene réplica y failover automático; el Basic no.",
+    "why": {
+     "A": "El nivel Basic no tiene réplica ni failover.",
+     "B": "Una VM propia no es gestionada y es un punto único de fallo.",
+     "C": "Firestore no es un almacén en memoria."
+    }
+   }
+  },
+  {
+   "n": 77,
+   "text": "Which statement about choosing between Bigtable and Firestore is correct?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Firestore is better for petabyte-scale time-series ingestion."
+    },
+    {
+     "key": "B",
+     "text": "Bigtable fits very high-throughput key-based access at large scale; Firestore fits app data with flexible documents and rich queries."
+    },
+    {
+     "key": "C",
+     "text": "Both support SQL joins."
+    },
+    {
+     "key": "D",
+     "text": "Bigtable supports offline mobile synchronization."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Otras bases de datos",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Bigtable está hecho para muchísimo volumen por clave; Firestore para datos de aplicación con documentos flexibles y consultas por campos.",
+    "why": {
+     "A": "Para series temporales masivas encaja Bigtable, no Firestore.",
+     "C": "Ninguno hace joins SQL.",
+     "D": "La sincronización offline es de Firestore."
+    }
+   }
+  },
+  {
+   "n": 78,
+   "text": "You need to replicate changes from an operational MySQL database to BigQuery continuously, with minimal setup and no infrastructure to manage. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A nightly mysqldump to Cloud Storage."
+    },
+    {
+     "key": "B",
+     "text": "A custom Debezium and Kafka deployment."
+    },
+    {
+     "key": "C",
+     "text": "Datastream with BigQuery as the destination."
+    },
+    {
+     "key": "D",
+     "text": "Federated queries every hour."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Otras bases de datos",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Datastream replica los cambios (CDC) de MySQL a BigQuery de forma continua y gestionada.",
+    "why": {
+     "A": "Un volcado nocturno no es continuo.",
+     "B": "Kafka y Debezium hay que montarlos y gestionarlos.",
+     "D": "Las consultas federadas cargan la base origen y no replican."
+    }
+   }
+  },
+  {
+   "n": 79,
+   "text": "An application currently uses MongoDB and you want a managed Google Cloud service with the least changes to the data model. What should you choose?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Firestore (document database, with MongoDB compatibility where available)."
+    },
+    {
+     "key": "B",
+     "text": "Cloud SQL for MySQL."
+    },
+    {
+     "key": "C",
+     "text": "BigQuery."
+    },
+    {
+     "key": "D",
+     "text": "Bigtable."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Otras bases de datos",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Firestore es una base de documentos gestionada; el modelo de MongoDB encaja casi sin cambios.",
+    "why": {
+     "B": "Cloud SQL es relacional y obliga a rediseñar.",
+     "C": "BigQuery es analítico.",
+     "D": "Bigtable es clave-valor de columnas anchas, no de documentos."
+    }
+   }
+  },
+  {
+   "n": 80,
+   "text": "In Firestore in Datastore mode, what is the equivalent of a row in a relational table?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A kind."
+    },
+    {
+     "key": "B",
+     "text": "An index."
+    },
+    {
+     "key": "C",
+     "text": "A namespace."
+    },
+    {
+     "key": "D",
+     "text": "An entity."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "Otras bases de datos",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "En el modelo de Datastore una entidad equivale a una fila, y un kind a una tabla.",
+    "why": {
+     "A": "Un kind equivale a una tabla.",
+     "B": "Un índice acelera consultas; no es una fila.",
+     "C": "Un namespace separa grupos de datos, como un esquema."
+    }
+   }
+  },
+  {
+   "n": 81,
+   "text": "Your organization has data in BigQuery and Cloud Storage across many projects, and users cannot find datasets. You want automatic metadata discovery and search with minimal effort. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A spreadsheet maintained by the data team."
+    },
+    {
+     "key": "B",
+     "text": "Cloud Logging queries."
+    },
+    {
+     "key": "C",
+     "text": "Dataplex Universal Catalog (formerly Data Catalog) search."
+    },
+    {
+     "key": "D",
+     "text": "A custom metadata table in BigQuery."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Gobierno de datos",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Dataplex Universal Catalog recoge solo los metadatos de BigQuery, Cloud Storage y otros servicios y permite buscarlos.",
+    "why": {
+     "A": "Una hoja de cálculo se queda desactualizada.",
+     "B": "Los logs no son un catálogo para buscar datos.",
+     "D": "Una tabla propia hay que construirla y mantenerla."
+    }
+   }
+  },
+  {
+   "n": 82,
+   "text": "Several business domains want to own and manage their data while still applying central governance (a data mesh). What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Dataplex lakes per domain, with zones for raw and curated data, owned by each domain."
+    },
+    {
+     "key": "B",
+     "text": "A single central dataset managed only by IT."
+    },
+    {
+     "key": "C",
+     "text": "One project for all data with folder-based names."
+    },
+    {
+     "key": "D",
+     "text": "Copies of each domain's data in a shared bucket."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Gobierno de datos",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "En Dataplex cada dominio tiene su lake con zonas, lo gestiona él mismo y el gobierno se aplica de forma central.",
+    "why": {
+     "B": "Un dataset central gestionado por IT es lo contrario de una data mesh.",
+     "C": "Un único proyecto centraliza todo y no da propiedad a los dominios.",
+     "D": "Copiar datos duplica coste y pierde el control del dominio."
+    }
+   }
+  },
+  {
+   "n": 83,
+   "text": "You need to share a BigQuery dataset with other companies so they always see current data, without copying it and with minimal maintenance. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Weekly exports to Cloud Storage."
+    },
+    {
+     "key": "B",
+     "text": "Scheduled queries that copy the data into their projects."
+    },
+    {
+     "key": "C",
+     "text": "Authorized views and manually managed IAM for each partner."
+    },
+    {
+     "key": "D",
+     "text": "Analytics Hub (BigQuery sharing): publish a listing they subscribe to."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "Gobierno de datos",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Analytics Hub comparte el dataset sin copiarlo; los suscriptores ven siempre los datos actuales.",
+    "why": {
+     "A": "Exportar deja los datos desfasados y cuesta más.",
+     "B": "Copiar duplica datos y hay que mantenerlo.",
+     "C": "Funciona, pero da más trabajo de gestión que Analytics Hub."
+    }
+   }
+  },
+  {
+   "n": 84,
+   "text": "An auditor asks which upstream tables feed a critical BigQuery report table and which jobs created it. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Cloud Monitoring dashboards."
+    },
+    {
+     "key": "B",
+     "text": "Data lineage in Dataplex."
+    },
+    {
+     "key": "C",
+     "text": "VPC Flow Logs."
+    },
+    {
+     "key": "D",
+     "text": "Table snapshots."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Gobierno de datos",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "El linaje de datos de Dataplex muestra de qué tablas y trabajos sale cada tabla.",
+    "why": {
+     "A": "Monitoring da métricas, no el origen de los datos.",
+     "C": "Los flow logs registran tráfico de red.",
+     "D": "Un snapshot es una copia; no muestra el origen."
+    }
+   }
+  },
+  {
+   "n": 85,
+   "text": "You want to classify sensitive columns (like emails and IDs) across thousands of BigQuery tables automatically. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Manual review of each table schema."
+    },
+    {
+     "key": "B",
+     "text": "BigQuery INFORMATION_SCHEMA queries."
+    },
+    {
+     "key": "C",
+     "text": "Sensitive Data Protection discovery (DLP data profiling)."
+    },
+    {
+     "key": "D",
+     "text": "Cloud Logging alerts."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Gobierno de datos",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "La detección de Sensitive Data Protection perfila las tablas y marca solas las columnas con datos sensibles.",
+    "why": {
+     "A": "Revisar a mano miles de tablas no escala.",
+     "B": "INFORMATION_SCHEMA da el esquema, no detecta datos sensibles.",
+     "D": "Las alertas de logs no clasifican datos."
+    }
+   }
+  },
+  {
+   "n": 86,
+   "text": "Different users must see different subsets of rows in a BigQuery sales table depending on their region, without creating separate tables. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Row-level access policies."
+    },
+    {
+     "key": "B",
+     "text": "Column-level policy tags."
+    },
+    {
+     "key": "C",
+     "text": "Separate datasets per region."
+    },
+    {
+     "key": "D",
+     "text": "A DLP masking job."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Gobierno de datos",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Las políticas de acceso por filas filtran qué filas ve cada usuario o grupo sobre la misma tabla.",
+    "why": {
+     "B": "Las policy tags controlan columnas, no filas.",
+     "C": "Datasets por región duplican datos.",
+     "D": "DLP enmascara valores; no filtra filas por usuario."
+    }
+   }
+  },
+  {
+   "n": 87,
+   "text": "Analysts should see a masked version of the phone number column, while a support group sees the real value. You do not want to create separate tables. What should you configure?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A view that removes the column."
+    },
+    {
+     "key": "B",
+     "text": "Separate tables for each group."
+    },
+    {
+     "key": "C",
+     "text": "A row-level access policy."
+    },
+    {
+     "key": "D",
+     "text": "BigQuery dynamic data masking with a data policy on the column's policy tag."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "Gobierno de datos",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "El enmascaramiento dinámico muestra el valor enmascarado a unos usuarios y el real a otros, sobre la misma tabla.",
+    "why": {
+     "A": "Quitar la columna la elimina para todos.",
+     "B": "Tablas separadas duplican datos.",
+     "C": "Las políticas de filas no enmascaran columnas."
+    }
+   }
+  },
+  {
+   "n": 88,
+   "text": "You need to keep metadata tags (for example, data owner and sensitivity) on BigQuery tables in a consistent structure. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Table descriptions in free text."
+    },
+    {
+     "key": "B",
+     "text": "Aspect types (tag templates) in Dataplex Universal Catalog."
+    },
+    {
+     "key": "C",
+     "text": "Labels on the project."
+    },
+    {
+     "key": "D",
+     "text": "Comments in the SQL that creates the table."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Gobierno de datos",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Los aspect types (antes tag templates) definen campos fijos de metadatos para aplicar a cada tabla de forma uniforme.",
+    "why": {
+     "A": "El texto libre no tiene estructura.",
+     "C": "Las etiquetas del proyecto no describen cada tabla.",
+     "D": "Los comentarios en SQL no se pueden buscar ni gobernar."
+    }
+   }
+  },
+  {
+   "n": 89,
+   "text": "Business analysts with no coding skills need to clean and standardize CSV files visually and schedule the transformations. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Dataprep (by Trifacta / Alteryx)."
+    },
+    {
+     "key": "B",
+     "text": "Dataflow with the Java SDK."
+    },
+    {
+     "key": "C",
+     "text": "Spark on Dataproc."
+    },
+    {
+     "key": "D",
+     "text": "Python scripts on Compute Engine."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Calidad y preparación de datos",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Dataprep es una herramienta visual para limpiar datos sin programar y permite programar las recetas.",
+    "why": {
+     "B": "Dataflow exige programar.",
+     "C": "Spark exige programar.",
+     "D": "Los scripts exigen programar."
+    }
+   }
+  },
+  {
+   "n": 90,
+   "text": "You want to run automatic data quality checks (null counts, value ranges, uniqueness) on BigQuery tables and get alerts when rules fail. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A manual review every week."
+    },
+    {
+     "key": "B",
+     "text": "Cloud Monitoring uptime checks."
+    },
+    {
+     "key": "C",
+     "text": "Dataplex data quality scans (auto data quality)."
+    },
+    {
+     "key": "D",
+     "text": "Table snapshots."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Calidad y preparación de datos",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Los escaneos de calidad de Dataplex comprueban reglas sobre las tablas y avisan cuando fallan.",
+    "why": {
+     "A": "Revisar a mano no es automático.",
+     "B": "Las uptime checks miden si un servicio responde, no la calidad de los datos.",
+     "D": "Un snapshot es una copia; no valida nada."
+    }
+   }
+  },
+  {
+   "n": 91,
+   "text": "Your team builds SQL transformations in BigQuery with Dataform and wants to fail the pipeline when a key column contains nulls or duplicates. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A Cloud Function that checks tables after the run."
+    },
+    {
+     "key": "B",
+     "text": "Dataform assertions (for example, uniqueKey and nonNull)."
+    },
+    {
+     "key": "C",
+     "text": "BigQuery reservations."
+    },
+    {
+     "key": "D",
+     "text": "Policy tags."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Calidad y preparación de datos",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Las assertions de Dataform comprueban nulos y duplicados dentro del propio pipeline y lo paran si fallan.",
+    "why": {
+     "A": "Una función aparte comprueba tarde y hay que mantenerla.",
+     "C": "Las reservas son capacidad de cómputo.",
+     "D": "Las policy tags controlan acceso, no calidad."
+    }
+   }
+  },
+  {
+   "n": 92,
+   "text": "Before writing ETL code for a new source, you want to understand the distribution of values, null percentages and cardinality of each column. What should you do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Load the data directly into production tables."
+    },
+    {
+     "key": "B",
+     "text": "Ask source owners to certify the data."
+    },
+    {
+     "key": "C",
+     "text": "Write the ETL first and fix problems later."
+    },
+    {
+     "key": "D",
+     "text": "Run data profiling (for example, a Dataplex data profile scan) on the source data."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "Calidad y preparación de datos",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Un perfilado de datos muestra distribuciones, nulos y cardinalidad antes de escribir el ETL.",
+    "why": {
+     "A": "Cargar sin revisar mete datos malos en producción.",
+     "B": "Depender de otros no da una visión objetiva.",
+     "C": "Arreglar después es más caro."
+    }
+   }
+  },
+  {
+   "n": 93,
+   "text": "CSV files contain a column with mixed formats for dates (\"2024-01-05\", \"05/01/2024\"). You need consistent dates in BigQuery. What is the best approach?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Load into a staging table as STRING, then parse with SAFE.PARSE_DATE / COALESCE into the final table."
+    },
+    {
+     "key": "B",
+     "text": "Load directly into a DATE column and ignore errors."
+    },
+    {
+     "key": "C",
+     "text": "Delete rows with unexpected formats."
+    },
+    {
+     "key": "D",
+     "text": "Store dates as strings forever."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Calidad y preparación de datos",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Cargar como texto en staging y convertir con funciones seguras permite tratar cada formato sin perder filas.",
+    "why": {
+     "B": "Ignorar errores pierde filas.",
+     "C": "Borrar filas pierde datos válidos.",
+     "D": "Guardarlas como texto impide trabajar con fechas."
+    }
+   }
+  },
+  {
+   "n": 94,
+   "text": "A streaming pipeline must reject records with invalid values but keep them for later review, without stopping the pipeline. What design should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Stop the pipeline when an invalid record arrives."
+    },
+    {
+     "key": "B",
+     "text": "Silently drop invalid records."
+    },
+    {
+     "key": "C",
+     "text": "Validate in the pipeline and route invalid records to a dead-letter table or bucket."
+    },
+    {
+     "key": "D",
+     "text": "Fix records by hand in the source system."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Calidad y preparación de datos",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Validar en el pipeline y mandar los registros malos a una tabla o bucket aparte deja el pipeline funcionando y guarda los fallos.",
+    "why": {
+     "A": "Parar el pipeline detiene todos los datos buenos.",
+     "B": "Tirarlos en silencio impide revisarlos.",
+     "D": "Arreglar a mano no escala."
+    }
+   }
+  },
+  {
+   "n": 95,
+   "text": "Duplicate rows appear in a BigQuery table because an upstream system resends events. Each event has a unique event_id. How do you produce a clean table?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Use SELECT DISTINCT * on every query."
+    },
+    {
+     "key": "B",
+     "text": "Use a MERGE or a query with ROW_NUMBER() OVER (PARTITION BY event_id) to keep one row per event_id."
+    },
+    {
+     "key": "C",
+     "text": "Delete the whole table and reload."
+    },
+    {
+     "key": "D",
+     "text": "Add clustering on event_id."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Calidad y preparación de datos",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Quedarse con una fila por event_id (con MERGE o ROW_NUMBER) elimina los duplicados aunque otros campos difieran.",
+    "why": {
+     "A": "DISTINCT * falla si los duplicados tienen campos distintos, como la hora de llegada.",
+     "C": "Recargar no evita que vuelvan a llegar duplicados.",
+     "D": "El clustering no elimina duplicados."
+    }
+   }
+  },
+  {
+   "n": 96,
+   "text": "You need to remove personally identifiable information from free-text support tickets before using them for analytics. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A regular expression for email addresses only."
+    },
+    {
+     "key": "B",
+     "text": "BigQuery column-level security."
+    },
+    {
+     "key": "C",
+     "text": "Manual review of each ticket."
+    },
+    {
+     "key": "D",
+     "text": "Sensitive Data Protection (Cloud DLP) de-identification with infoTypes."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "Calidad y preparación de datos",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "DLP detecta muchos tipos de PII en texto libre (nombres, teléfonos, emails...) y los des-identifica.",
+    "why": {
+     "A": "Una expresión regular solo encuentra emails.",
+     "B": "La seguridad por columnas no limpia el texto de dentro.",
+     "C": "Revisar a mano no escala."
+    }
+   }
+  },
+  {
+   "n": 97,
+   "text": "A daily workflow must run a Dataproc job, then two BigQuery transformations in parallel, then a final export, with retries and email alerts on failure. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Cloud Scheduler with three independent jobs."
+    },
+    {
+     "key": "B",
+     "text": "A Cloud Composer (Airflow) DAG."
+    },
+    {
+     "key": "C",
+     "text": "A cron job on a Compute Engine VM."
+    },
+    {
+     "key": "D",
+     "text": "Pub/Sub topics chaining Cloud Functions."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Orquestación y ETL",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Composer orquesta pasos con dependencias, en paralelo y en secuencia, con reintentos y avisos por email.",
+    "why": {
+     "A": "Scheduler lanza tareas sueltas; no gestiona dependencias ni reintentos por paso.",
+     "C": "Un cron en una VM no es gestionado ni maneja dependencias.",
+     "D": "Encadenar funciones es frágil y difícil de seguir."
+    }
+   }
+  },
+  {
+   "n": 98,
+   "text": "Files arrive in a bucket at unpredictable times, and a Composer DAG must process each file as soon as it arrives. What is the best trigger?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Schedule the DAG every minute."
+    },
+    {
+     "key": "B",
+     "text": "Run the DAG once a day."
+    },
+    {
+     "key": "C",
+     "text": "Use a Cloud Storage event (Eventarc or a Cloud Function) that triggers the DAG through the Airflow REST API."
+    },
+    {
+     "key": "D",
+     "text": "Ask users to start the DAG manually."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Orquestación y ETL",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Un evento de Cloud Storage dispara el DAG en cuanto llega el fichero, sin esperas ni ejecuciones vacías.",
+    "why": {
+     "A": "Lanzarlo cada minuto desperdicia recursos.",
+     "B": "Una vez al día no procesa al momento.",
+     "D": "Lanzarlo a mano no escala."
+    }
+   }
+  },
+  {
+   "n": 99,
+   "text": "Your team wants to manage BigQuery SQL transformations as code, with dependencies between tables, version control and tests. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Dataform."
+    },
+    {
+     "key": "B",
+     "text": "BigQuery scheduled queries only."
+    },
+    {
+     "key": "C",
+     "text": "Cloud Data Fusion."
+    },
+    {
+     "key": "D",
+     "text": "Dataproc."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Orquestación y ETL",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Dataform gestiona SQL como código: dependencias entre tablas, control de versiones y assertions.",
+    "why": {
+     "B": "Las consultas programadas no gestionan dependencias ni pruebas.",
+     "C": "Data Fusion es ETL visual, no SQL como código.",
+     "D": "Dataproc es para Spark y Hadoop."
+    }
+   }
+  },
+  {
+   "n": 100,
+   "text": "An integration team wants to build ETL pipelines visually with prebuilt connectors to many sources, without writing code. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Dataflow with the Python SDK."
+    },
+    {
+     "key": "B",
+     "text": "Dataform."
+    },
+    {
+     "key": "C",
+     "text": "BigQuery stored procedures."
+    },
+    {
+     "key": "D",
+     "text": "Cloud Data Fusion."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "Orquestación y ETL",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Data Fusion es una herramienta visual de integración con muchos conectores, sin programar.",
+    "why": {
+     "A": "Dataflow exige programar.",
+     "B": "Dataform usa SQL como código.",
+     "C": "Los procedimientos almacenados exigen escribir SQL."
+    }
+   }
+  },
+  {
+   "n": 101,
+   "text": "A simple sequence of three serverless steps (call an API, run a BigQuery query, send a notification) must run on demand with minimal cost and no always-on environment. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Cloud Composer."
+    },
+    {
+     "key": "B",
+     "text": "Workflows."
+    },
+    {
+     "key": "C",
+     "text": "A Dataproc cluster."
+    },
+    {
+     "key": "D",
+     "text": "A Compute Engine VM with Airflow."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Orquestación y ETL",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Workflows orquesta pasos sencillos y serverless pagando solo por ejecución, sin un entorno siempre encendido como Composer.",
+    "why": {
+     "A": "Composer funciona, pero tiene un entorno siempre encendido y cuesta más para algo tan simple.",
+     "C": "Dataproc no es un orquestador.",
+     "D": "Gestionar Airflow en una VM es mucho trabajo."
+    }
+   }
+  },
+  {
+   "n": 102,
+   "text": "DAG tasks in Cloud Composer 2 are failing and workers are being evicted because of high memory usage. What should you do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Increase the DAG parsing interval."
+    },
+    {
+     "key": "B",
+     "text": "Increase the web server size."
+    },
+    {
+     "key": "C",
+     "text": "Increase worker memory and reduce worker concurrency."
+    },
+    {
+     "key": "D",
+     "text": "Add more triggerers."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Orquestación y ETL",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Las expulsiones por memoria se arreglan dando más memoria a los workers y ejecutando menos tareas a la vez en cada uno.",
+    "why": {
+     "A": "El parseo de DAGs no causa la memoria de las tareas.",
+     "B": "El servidor web no ejecuta tareas.",
+     "D": "El triggerer no ejecuta las tareas que fallan."
+    }
+   }
+  },
+  {
+   "n": 103,
+   "text": "You need a recurring ELT job: load files from Cloud Storage into BigQuery staging tables and then MERGE into final tables every night. Which approach is the simplest and fully managed?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Batch load jobs plus a scheduled query (or Dataform) that runs the MERGE."
+    },
+    {
+     "key": "B",
+     "text": "A permanent Dataproc cluster running Spark."
+    },
+    {
+     "key": "C",
+     "text": "A streaming Dataflow pipeline."
+    },
+    {
+     "key": "D",
+     "text": "A Compute Engine VM with cron scripts."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Orquestación y ETL",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Cargar en staging con trabajos de carga y hacer el MERGE con una consulta programada o Dataform es ELT sencillo y gestionado.",
+    "why": {
+     "B": "Un clúster permanente cuesta más y hay que gestionarlo.",
+     "C": "Streaming no hace falta para un proceso nocturno.",
+     "D": "Una VM con cron no es gestionada."
+    }
+   }
+  },
+  {
+   "n": 104,
+   "text": "DAG code for Cloud Composer is stored in Git. You want new DAG versions deployed automatically after tests pass. What should you do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Edit DAGs directly in the Composer bucket."
+    },
+    {
+     "key": "B",
+     "text": "Email DAG files to the operations team."
+    },
+    {
+     "key": "C",
+     "text": "Build a container image for each DAG."
+    },
+    {
+     "key": "D",
+     "text": "Use Cloud Build triggered by Git to test the DAGs and copy them to the Composer environment's bucket."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "Orquestación y ETL",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Cloud Build, lanzado desde Git, prueba los DAGs y los copia al bucket de Composer: es el despliegue continuo recomendado.",
+    "why": {
+     "A": "Editar en el bucket se salta el control de versiones y las pruebas.",
+     "B": "Enviarlos por email no es automático.",
+     "C": "Los DAGs no necesitan contenedores; se despliegan copiándolos al bucket."
+    }
+   }
+  },
+  {
+   "n": 105,
+   "text": "You must move 1 PB from an on-premises data center to Cloud Storage. Network bandwidth is 100 Mbps and the deadline is 3 weeks. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "gsutil -m cp over the internet."
+    },
+    {
+     "key": "B",
+     "text": "Storage Transfer Service over the existing connection."
+    },
+    {
+     "key": "C",
+     "text": "Transfer Appliance."
+    },
+    {
+     "key": "D",
+     "text": "A Cloud VPN."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Migración",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "A 100 Mbps, 1 PB tardaría años; Transfer Appliance envía los datos en un dispositivo físico en días.",
+    "why": {
+     "A": "Por la red tardaría años.",
+     "B": "El servicio sigue limitado por esos 100 Mbps.",
+     "D": "Una VPN no aumenta el ancho de banda."
+    }
+   }
+  },
+  {
+   "n": 106,
+   "text": "You must copy 50 TB from an on-premises NFS share to Cloud Storage and keep it in sync weekly. You have a 10 Gbps Interconnect. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Transfer Appliance."
+    },
+    {
+     "key": "B",
+     "text": "Storage Transfer Service for on-premises data with agents installed in your data center."
+    },
+    {
+     "key": "C",
+     "text": "BigQuery Data Transfer Service."
+    },
+    {
+     "key": "D",
+     "text": "Email the data on hard drives."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Migración",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Con buen ancho de banda, Storage Transfer Service con agentes en tu centro de datos copia desde NFS y se programa cada semana.",
+    "why": {
+     "A": "Con 10 Gbps la red basta, y el Appliance no sirve para sincronizar cada semana.",
+     "C": "El Data Transfer Service de BigQuery carga en BigQuery, no copia ficheros.",
+     "D": "No es una opción gestionada ni segura."
+    }
+   }
+  },
+  {
+   "n": 107,
+   "text": "You are migrating a Teradata warehouse to BigQuery and want to translate thousands of SQL scripts to GoogleSQL automatically. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "The BigQuery Migration Service SQL translator."
+    },
+    {
+     "key": "B",
+     "text": "Rewrite every script by hand."
+    },
+    {
+     "key": "C",
+     "text": "Dataflow templates."
+    },
+    {
+     "key": "D",
+     "text": "Cloud Data Fusion."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Migración",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "El traductor de SQL del BigQuery Migration Service convierte por lotes el SQL de Teradata a GoogleSQL.",
+    "why": {
+     "B": "Reescribir a mano miles de scripts es lento y caro.",
+     "C": "Dataflow procesa datos; no traduce SQL.",
+     "D": "Data Fusion es ETL; no traduce SQL."
+    }
+   }
+  },
+  {
+   "n": 108,
+   "text": "You want to load data from Amazon Redshift and Teradata into BigQuery with a managed, scheduled service and minimal code. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "gsutil."
+    },
+    {
+     "key": "B",
+     "text": "A custom Python program on Compute Engine."
+    },
+    {
+     "key": "C",
+     "text": "Datastream."
+    },
+    {
+     "key": "D",
+     "text": "BigQuery Data Transfer Service."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "Migración",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "El Data Transfer Service de BigQuery tiene conectores gestionados para Redshift y Teradata y se programa sin código.",
+    "why": {
+     "A": "gsutil copia ficheros; no extrae de Redshift ni Teradata.",
+     "B": "Un programa propio hay que mantenerlo.",
+     "C": "Datastream hace CDC de bases operacionales (MySQL, PostgreSQL, Oracle), no de almacenes como Redshift o Teradata."
+    }
+   }
+  },
+  {
+   "n": 109,
+   "text": "A company migrates a 2 TB on-premises PostgreSQL database to Cloud SQL and needs minimal downtime. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Export a SQL dump and import it during a maintenance window of several days."
+    },
+    {
+     "key": "B",
+     "text": "Copy the data files to Cloud Storage."
+    },
+    {
+     "key": "C",
+     "text": "Database Migration Service with continuous replication, then cut over."
+    },
+    {
+     "key": "D",
+     "text": "Storage Transfer Service."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Migración",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Database Migration Service replica de forma continua y permite cambiar a Cloud SQL con muy poca parada.",
+    "why": {
+     "A": "Un volcado e importación obliga a una parada larga.",
+     "B": "Copiar ficheros de datos no sirve para Cloud SQL.",
+     "D": "Storage Transfer Service copia ficheros, no bases de datos."
+    }
+   }
+  },
+  {
+   "n": 110,
+   "text": "You are moving on-premises Hadoop to Google Cloud in two months and later plan to modernize. What is the best first step?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Rewrite all jobs in Dataflow before migrating."
+    },
+    {
+     "key": "B",
+     "text": "Lift and shift to Dataproc, replacing HDFS with Cloud Storage."
+    },
+    {
+     "key": "C",
+     "text": "Keep HDFS on persistent disks on a permanent Dataproc cluster."
+    },
+    {
+     "key": "D",
+     "text": "Move everything to Bigtable."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Migración",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Con poco tiempo, mover tal cual a Dataproc con los datos en Cloud Storage es rápido y ya permite clústeres efímeros; se moderniza después.",
+    "why": {
+     "A": "Reescribir todo no cabe en dos meses.",
+     "C": "HDFS en disco obliga a tener el clúster siempre encendido.",
+     "D": "Bigtable no ejecuta trabajos de Hadoop."
+    }
+   }
+  },
+  {
+   "n": 111,
+   "text": "You must move an on-premises Kafka-based streaming pipeline to Google Cloud and want a fully managed messaging service with minimal operations. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Pub/Sub (or Google Cloud Managed Service for Apache Kafka if Kafka APIs must be kept)."
+    },
+    {
+     "key": "B",
+     "text": "Kafka on self-managed Compute Engine VMs."
+    },
+    {
+     "key": "C",
+     "text": "Cloud Storage."
+    },
+    {
+     "key": "D",
+     "text": "Cloud SQL."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Migración",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Pub/Sub es mensajería gestionada sin operaciones; si hay que mantener la API de Kafka, existe el servicio gestionado de Kafka.",
+    "why": {
+     "B": "Kafka en VMs propias exige mucha gestión.",
+     "C": "Cloud Storage no es un sistema de mensajería.",
+     "D": "Cloud SQL no es un sistema de mensajería."
+    }
+   }
+  },
+  {
+   "n": 112,
+   "text": "During a large data migration you must verify that files arrived intact in Cloud Storage. What should you check?",
+   "options": [
+    {
+     "key": "A",
+     "text": "The file names only."
+    },
+    {
+     "key": "B",
+     "text": "The upload timestamps."
+    },
+    {
+     "key": "C",
+     "text": "The bucket storage class."
+    },
+    {
+     "key": "D",
+     "text": "The MD5 or CRC32C checksums against the source."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "Migración",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Comparar los checksums (MD5 o CRC32C) con los de origen demuestra que los ficheros llegaron intactos.",
+    "why": {
+     "A": "Los nombres no dicen nada del contenido.",
+     "B": "La hora de subida no comprueba la integridad.",
+     "C": "La clase de almacenamiento no tiene que ver."
+    }
+   }
+  },
+  {
+   "n": 113,
+   "text": "You need an alert when a Pub/Sub subscriber falls behind and messages pile up. Which metric should you monitor?",
+   "options": [
+    {
+     "key": "A",
+     "text": "topic/send_request_count."
+    },
+    {
+     "key": "B",
+     "text": "instance/cpu/utilization."
+    },
+    {
+     "key": "C",
+     "text": "subscription/num_undelivered_messages (or oldest_unacked_message_age)."
+    },
+    {
+     "key": "D",
+     "text": "storage/object_count."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Arquitectura y operaciones",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "El número de mensajes sin entregar y la antigüedad del más viejo suben cuando el suscriptor no da abasto.",
+    "why": {
+     "A": "Mide lo que se publica, no si se consume.",
+     "B": "La CPU de una VM no dice si se acumulan mensajes.",
+     "D": "Es una métrica de Cloud Storage."
+    }
+   }
+  },
+  {
+   "n": 114,
+   "text": "You must monitor pipelines in BigQuery, Dataflow and Dataproc across several projects and get notified of failures using managed features. What should you do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Use Cloud Monitoring with a metrics scope covering the projects and alerting policies."
+    },
+    {
+     "key": "B",
+     "text": "Write a custom App Engine app that reads logs and sends emails."
+    },
+    {
+     "key": "C",
+     "text": "Run a VM that polls each service API every minute."
+    },
+    {
+     "key": "D",
+     "text": "Check each console manually every morning."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Arquitectura y operaciones",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Cloud Monitoring reúne las métricas de varios proyectos y las alertas avisan de los fallos sin construir nada.",
+    "why": {
+     "B": "Una aplicación propia reinventa las alertas.",
+     "C": "Una VM sondeando es infraestructura propia.",
+     "D": "Revisar a mano no es fiable."
+    }
+   }
+  },
+  {
+   "n": 115,
+   "text": "A BigQuery table receives streaming data and is used for real-time dashboards. Analysts complain about the cost of dashboard queries that repeatedly read recent data. What should you do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Move the data to Cloud SQL."
+    },
+    {
+     "key": "B",
+     "text": "Use BI Engine (and/or a materialized view) to accelerate and reduce repeated reads."
+    },
+    {
+     "key": "C",
+     "text": "Turn off streaming and load once a week."
+    },
+    {
+     "key": "D",
+     "text": "Add more columns to the table."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Arquitectura y operaciones",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "BI Engine acelera en memoria las consultas repetidas de los paneles, y una vista materializada reduce lo que se recalcula.",
+    "why": {
+     "A": "Cloud SQL no está pensado para analítica a esta escala.",
+     "C": "Cargar una vez por semana rompe el tiempo real.",
+     "D": "Más columnas no reducen el coste."
+    }
+   }
+  },
+  {
+   "n": 116,
+   "text": "A batch pipeline has an RPO of 24 hours for a BigQuery dataset in case of a regional outage, at the lowest cost. What should you do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Replicate the dataset synchronously to three regions."
+    },
+    {
+     "key": "B",
+     "text": "Use table snapshots in the same region."
+    },
+    {
+     "key": "C",
+     "text": "Run the pipeline twice in two regions all the time."
+    },
+    {
+     "key": "D",
+     "text": "Export the tables daily to a dual-region or multi-region Cloud Storage bucket (or use cross-region dataset replication if you need faster recovery)."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "Arquitectura y operaciones",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Una exportación diaria a un bucket dual o multirregión cumple un RPO de 24 horas a bajo coste.",
+    "why": {
+     "A": "La replicación síncrona a tres regiones es cara y excesiva.",
+     "B": "Un snapshot en la misma región se pierde con la región.",
+     "C": "Ejecutar todo dos veces duplica el coste."
+    }
+   }
+  },
+  {
+   "n": 117,
+   "text": "You must design a pipeline that ingests events from millions of devices, processes them in real time and stores them for SQL analytics. Which architecture fits best?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Devices write directly to Cloud SQL, then nightly export."
+    },
+    {
+     "key": "B",
+     "text": "Devices upload CSV files hourly to Compute Engine."
+    },
+    {
+     "key": "C",
+     "text": "Pub/Sub for ingestion, Dataflow for streaming processing, BigQuery for analytics."
+    },
+    {
+     "key": "D",
+     "text": "Bigtable for ingestion and Dataproc for SQL dashboards."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Arquitectura y operaciones",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Pub/Sub absorbe la ingesta masiva, Dataflow procesa en tiempo real y BigQuery da la analítica SQL; es la arquitectura de referencia.",
+    "why": {
+     "A": "Cloud SQL no aguanta millones de dispositivos escribiendo, y la exportación nocturna no es tiempo real.",
+     "B": "Ficheros cada hora a una VM no es tiempo real ni escala.",
+     "D": "Bigtable no es una cola de ingesta y Dataproc no es lo indicado para paneles SQL."
+    }
+   }
+  },
+  {
+   "n": 118,
+   "text": "Your team wants infrastructure for data pipelines (buckets, datasets, Pub/Sub topics) to be reproducible across dev and prod environments. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Terraform (infrastructure as code) applied by a CI/CD pipeline."
+    },
+    {
+     "key": "B",
+     "text": "Manual creation in the console with a checklist."
+    },
+    {
+     "key": "C",
+     "text": "gcloud commands typed by each engineer."
+    },
+    {
+     "key": "D",
+     "text": "Copying resources between projects with scripts written ad hoc."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Arquitectura y operaciones",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Terraform describe la infraestructura como código y la aplica igual en cada entorno desde CI/CD.",
+    "why": {
+     "B": "Crear a mano en la consola no es reproducible.",
+     "C": "Los comandos sueltos dependen de cada persona.",
+     "D": "Los scripts improvisados son frágiles."
+    }
+   }
+  },
+  {
+   "n": 119,
+   "text": "A Dataflow job in a subnet without external IPs fails to reach BigQuery and Cloud Storage. What should you enable?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A public IP on each worker."
+    },
+    {
+     "key": "B",
+     "text": "Private Google Access on the subnet."
+    },
+    {
+     "key": "C",
+     "text": "VPC Network Peering with Google."
+    },
+    {
+     "key": "D",
+     "text": "Cloud NAT to the internet only for BigQuery."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Arquitectura y operaciones",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Private Google Access deja que las VMs sin IP pública lleguen a las APIs de Google como BigQuery y Cloud Storage.",
+    "why": {
+     "A": "Dar IP pública va contra el requisito de seguridad.",
+     "C": "No hace falta peering para llegar a las APIs de Google.",
+     "D": "Cloud NAT da salida a internet; para las APIs de Google basta Private Google Access."
+    }
+   }
+  },
+  {
+   "n": 120,
+   "text": "You want to keep BigQuery costs under control and know which teams generate them. What should you do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Give every user the BigQuery Admin role."
+    },
+    {
+     "key": "B",
+     "text": "Disable all scheduled queries."
+    },
+    {
+     "key": "C",
+     "text": "Use one project for everyone."
+    },
+    {
+     "key": "D",
+     "text": "Use labels on jobs and datasets, export Cloud Billing data to BigQuery, and set budgets with alerts."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "Arquitectura y operaciones",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Las etiquetas atribuyen el gasto, la exportación de facturación a BigQuery permite analizarlo y los presupuestos avisan a tiempo.",
+    "why": {
+     "A": "Dar Admin a todos aumenta el riesgo y no controla costes.",
+     "B": "Desactivar consultas rompe procesos y no dice quién gasta.",
+     "C": "Un solo proyecto dificulta saber qué equipo gasta."
+    }
+   }
+  }
+ ]
+}
