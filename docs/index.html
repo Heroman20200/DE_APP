@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Práctica Data Engineer</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#0f3b4c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -90,9 +89,9 @@ main{padding-block:20px 120px;display:flex;flex-direction:column;gap:20px}
 .fb{border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:12px;border:1px solid var(--line);background:var(--surface)}
 .fb .verdict{font-family:var(--f-display);font-weight:700;font-size:1.15rem}
 .fb.ok .verdict{color:var(--ok)}.fb.bad .verdict{color:var(--bad)}
-.claude{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:6px}
-.claude .who{font-size:.78rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.claude p{margin:0}
+.expl{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:6px}
+.expl .who{font-size:.78rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.expl p{margin:0}
 .actions{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
 .actions .wrap{display:flex;gap:10px;padding-block:10px}
 .btn{border:1.5px solid var(--line);background:var(--surface);padding:12px 16px;border-radius:10px;font-weight:600}
@@ -261,20 +260,20 @@ async function renderExam(id){
 
   let opts = q.options.map(o => {
     let cls = 'opt' + (multi?' multi':'');
-    if(checked){ cls += ' locked'; if(q.correct.includes(o.key)) cls+=' right'; else if(sel.includes(o.key)) cls+=' wrong'; if(q.claude && q.claude.agrees===false && (q.claude.answer||[]).includes(o.key) && !q.correct.includes(o.key)) cls+=' cpick'; }
+    if(checked){ cls += ' locked'; if(q.correct.includes(o.key)) cls+=' right'; else if(sel.includes(o.key)) cls+=' wrong'; if(q.nota && q.nota.agrees===false && (q.nota.answer||[]).includes(o.key) && !q.correct.includes(o.key)) cls+=' cpick'; }
     else if(sel.includes(o.key)) cls += ' sel';
     return `<label class="${cls}"><input type="${multi?'checkbox':'radio'}" name="opt" value="${esc(o.key)}" ${sel.includes(o.key)?'checked':''} ${checked?'disabled':''}><span class="k">${esc(o.key)}</span><span>${esc(o.text)}${cls.includes('cpick')?' <span class="chip prog">Según Claude</span>':''}</span></label>`;
   }).join('');
 
   let fb = '';
   if(checked){
-    const c = q.claude || {};
+    const c = q.nota || {};
     const agrees = c.agrees !== false;
     fb = `<div class="fb ${isOk?'ok':'bad'}" id="fb">
       <div class="verdict">${isOk?'Correcto':'Incorrecto'}</div>
       <div>Respuesta del banco: <b class="mono">${q.correct.map(esc).join(', ')}</b>${sel.length?` · tu respuesta: <span class="mono">${sel.map(esc).join(', ')}</span>`:''}</div>
-      <div class="claude"><div class="who">Nota de Claude ${agrees?'<span class="chip done">Coincide con el banco</span>':`<span class="chip prog">Cree que es ${esc((c.answer||[]).join(', '))}</span>`}</div>
-      <p>${esc(c.note || 'Sin nota todavía.')}</p></div></div>`;
+      <div class="expl"><div class="who">Explicación de Claude ${agrees?'<span class="chip done">Coincide con el banco</span>':`<span class="chip prog">Claude cree que es ${esc((c.answer||[]).join(', '))}</span>`}</div>
+      <p>${esc(c.note || 'Sin explicación todavía.')}</p></div></div>`;
   }
 
   $app.innerHTML = `<header class="bar"><div class="wrap">
@@ -388,7 +387,7 @@ $app.addEventListener('click', e => { if(e.target.classList?.contains('sheet')){
   await Promise.all(Object.keys(store.exams).filter(id=>entry(+id)).map(id=>getExam(+id).catch(()=>null)));
   if(!location.hash && store.last) location.replace('#'+store.last);
   render();
-  if('serviceWorker' in navigator && location.protocol==='https:' && !/claude|claudeusercontent/.test(location.hostname)){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
+  if('serviceWorker' in navigator && location.protocol==='https:'){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
 })();
 })();
 </script>
