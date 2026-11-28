@@ -34,10 +34,10 @@
     "answer": [
      "A"
     ],
-    "note": "Si el código nuevo es incompatible no se puede usar --update; se hace drain del pipeline actual (termina lo que tiene en vuelo) y se lanza el nuevo con la misma suscripción, sin perder datos.",
+    "note": "La A es la buena: el flag de drain hace que el pipeline actual deje de leer y termine todo lo que tiene en vuelo, así no se pierde nada. Después se lanza el pipeline nuevo, que lee de la misma suscripción. Lo que falla en la C no es la suscripción, es cancelar: cancel corta de golpe y pierde lo que estaba en proceso.",
     "why": {
      "B": "El mapeo de transformaciones sirve para cambios compatibles, no para uno incompatible.",
-     "C": "Cancelar el pipeline antiguo descarta los datos que estaba procesando.",
+     "C": "Usa la misma suscripción, pero cancelar corta de golpe y pierde lo que estaba en proceso; hay que drenar.",
      "D": "Una suscripción nueva no recibe los mensajes anteriores, así que se pierden datos."
     }
    }
