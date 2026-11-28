@@ -573,9 +573,13 @@ async function pullRemote(){
 async function initSync(){
   const cfg = window.FIREBASE_CONFIG; if(!cfg || !cfg.apiKey) return;
   const B='https://www.gstatic.com/firebasejs/10.12.2/';
-  try{ await loadScript(B+'firebase-app-compat.js'); await loadScript(B+'firebase-firestore-compat.js'); }
-  catch(e){ return; }
+  try{
+    await loadScript(B+'firebase-app-compat.js'); await loadScript(B+'firebase-firestore-compat.js');
+    if(window.APPCHECK_SITE_KEY) await loadScript(B+'firebase-app-check-compat.js');
+  }catch(e){ return; }
   firebase.initializeApp(cfg);
+  // App Check: solo esta web puede hablar con Firestore.
+  if(window.APPCHECK_SITE_KEY){ try{ firebase.appCheck().activate(window.APPCHECK_SITE_KEY, true); }catch(e){} }
   sync.db = firebase.firestore(); sync.enabled = true;
   let u=null; try{ u=localStorage.getItem(UKEY); }catch(e){}
   if(u && validUser(u)){ sync.user=u; sync.status='Sincronizando…'; render(); await pullRemote(); }
