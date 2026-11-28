@@ -40,7 +40,7 @@
      "D",
      "E"
     ],
-    "note": "Correcto. Los cambios se insertan en una tabla staging y se aplican con un MERGE periódico, mucho más eficiente que un DML por registro."
+    "note": "Los cambios se insertan en una tabla staging y se aplican con un MERGE periódico, mucho más eficiente que un DML por registro."
    }
   },
   {
@@ -74,7 +74,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Media móvil de 1 hora recalculada cada 5 min: ventana deslizante en Dataflow con KafkaIO."
+    "note": "Media móvil de 1 hora recalculada cada 5 min: ventana deslizante en Dataflow con KafkaIO."
    }
   },
   {
@@ -108,7 +108,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Publicar directamente en Pub/Sub evita las líneas alquiladas poco fiables y es barato."
+    "note": "Publicar directamente en Pub/Sub evita las líneas alquiladas poco fiables y es barato."
    }
   },
   {
@@ -142,7 +142,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. El cifrado con preservación de formato de DLP es reversible para quien esté autorizado; un hash no."
+    "note": "El cifrado con preservación de formato de DLP es reversible para quien esté autorizado; un hash no."
    }
   },
   {
@@ -176,7 +176,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. 2 PB con 20 Mb/s no llegan por red en 6 meses: Transfer Appliance."
+    "note": "2 PB con 20 Mb/s no llegan por red en 6 meses: Transfer Appliance."
    }
   },
   {
@@ -216,7 +216,7 @@
      "B",
      "E"
     ],
-    "note": "Correcto. Desnormalizar y añadir los cambios de estado (append) en vez de UPDATE."
+    "note": "Desnormalizar y añadir los cambios de estado (append) en vez de UPDATE."
    }
   },
   {
@@ -250,7 +250,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Cloud SQL con alta disponibilidad hace failover automático."
+    "note": "Cloud SQL con alta disponibilidad hace failover automático."
    }
   },
   {
@@ -284,7 +284,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Recrear la tabla particionada por fecha."
+    "note": "Recrear la tabla particionada por fecha."
    }
   },
   {
@@ -318,7 +318,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. CSEK guardada en un proyecto aparte al que solo accede el equipo de seguridad."
+    "note": "CSEK guardada en un proyecto aparte al que solo accede el equipo de seguridad."
    }
   },
   {
@@ -352,7 +352,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. gsutil rsync con conexión saliente; solo copia lo nuevo."
+    "note": "Gsutil rsync con conexión saliente; solo copia lo nuevo."
    }
   },
   {
@@ -386,7 +386,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. El cuello de botella es la red del centro de datos hacia GCP."
+    "note": "El cuello de botella es la red del centro de datos hacia GCP."
    }
   },
   {
@@ -420,7 +420,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. En 2 meses: lift-and-shift a Dataproc con Cloud Storage (más barato que HDFS) y modernizar después."
+    "note": "En 2 meses: lift-and-shift a Dataproc con Cloud Storage (más barato que HDFS) y modernizar después."
    }
   },
   {
@@ -454,7 +454,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. Jobs programados en secuencia y en paralelo: un DAG en Cloud Composer."
+    "note": "Jobs programados en secuencia y en paralelo: un DAG en Cloud Composer."
    }
   },
   {
@@ -488,7 +488,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Ya particionada por fecha de ingesta; clusterizar por el id del paquete."
+    "note": "Ya particionada por fecha de ingesta; clusterizar por el id del paquete."
    }
   },
   {
@@ -522,7 +522,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Analytics Hub comparte datasets con terceros sin copiarlos, siempre actualizados y con control y auditoría del acceso."
+    "note": "Analytics Hub comparte datasets con terceros sin copiarlos, siempre actualizados y con control y auditoría del acceso."
    }
   },
   {
@@ -562,7 +562,7 @@
      "C",
      "E"
     ],
-    "note": "Correcto según la respuesta clásica: jerarquía de recursos para heredar políticas y acceso a cada bucket o dataset para quien lo necesite."
+    "note": "Según la respuesta clásica: jerarquía de recursos para heredar políticas y acceso a cada bucket o dataset para quien lo necesite."
    }
   },
   {
@@ -596,7 +596,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto según la respuesta clásica: mover a producción y vaciar staging cada 3 horas."
+    "note": "Según la respuesta clásica: mover a producción y vaciar staging cada 3 horas."
    }
   },
   {
@@ -630,7 +630,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto según el banco: Bigtable con tabla estrecha y row key equipo + tiempo. Otras fuentes dan la tabla ancha por minuto; ambas usan Bigtable."
+    "note": "Según el banco: Bigtable con tabla estrecha y row key equipo + tiempo. Otras fuentes dan la tabla ancha por minuto; ambas usan Bigtable."
    }
   },
   {
@@ -664,7 +664,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Partición por fecha y clustering de lo general a lo concreto: estado, ciudad, tienda."
+    "note": "Partición por fecha y clustering de lo general a lo concreto: estado, ciudad, tienda."
    }
   },
   {
@@ -698,7 +698,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. BigQuery para el análisis y una copia comprimida en Cloud Storage para las otras nubes."
+    "note": "BigQuery para el análisis y una copia comprimida en Cloud Storage para las otras nubes."
    }
   },
   {
@@ -732,7 +732,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. One-hot encoding con SQL en BigQuery (el enunciado dice «state» por error; se refiere a ciudad)."
+    "note": "One-hot encoding con SQL en BigQuery (el enunciado dice «state» por error; se refiere a ciudad)."
    }
   },
   {
@@ -766,7 +766,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. --update con el mismo jobName conserva el estado y no pierde datos."
+    "note": "--update con el mismo jobName conserva el estado y no pierde datos."
    }
   },
   {
@@ -796,7 +796,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto entre las opciones que hay: un segundo clúster con app profiles separados aísla las cargas. Lo ideal es que cada app profile use enrutamiento a un solo clúster, pero esa opción no aparece aquí."
+    "note": "Entre las opciones que hay: un segundo clúster con app profiles separados aísla las cargas. Lo ideal es que cada app profile use enrutamiento a un solo clúster, pero esa opción no aparece aquí."
    }
   },
   {
@@ -932,7 +932,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Particionar por fecha para leer solo los últimos 30 días, sin coste extra de almacenamiento."
+    "note": "Particionar por fecha para leer solo los últimos 30 días, sin coste extra de almacenamiento."
    }
   },
   {
@@ -966,7 +966,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto como respuesta del banco (Spanner para escalar datos transaccionales). Matiz: Cloud SQL admite hasta 64 TB, así que sin requisitos de escala horizontal también sería defendible."
+    "note": "Como respuesta del banco (Spanner para escalar datos transaccionales). Matiz: Cloud SQL admite hasta 64 TB, así que sin requisitos de escala horizontal también sería defendible."
    }
   },
   {
@@ -1006,7 +1006,7 @@
      "B",
      "E"
     ],
-    "note": "Correcto. Escalar cuando el almacenamiento pasa del 70% o la latencia de escritura sube de forma sostenida."
+    "note": "Escalar cuando el almacenamiento pasa del 70% o la latencia de escritura sube de forma sostenida."
    }
   },
   {
@@ -1040,7 +1040,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. BigQuery serverless con SQL y tablas de destino para guardar resultados grandes."
+    "note": "BigQuery serverless con SQL y tablas de destino para guardar resultados grandes."
    }
   },
   {
@@ -1074,7 +1074,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Dataproc ejecuta Spark ML sin reescribir y lee de BigQuery con el conector."
+    "note": "Dataproc ejecuta Spark ML sin reescribir y lee de BigQuery con el conector."
    }
   },
   {
@@ -1108,7 +1108,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Pub/Sub para el stream, BigQuery para SQL y Cloud Storage para exportaciones."
+    "note": "Pub/Sub para el stream, BigQuery para SQL y Cloud Storage para exportaciones."
    }
   },
   {
@@ -1142,7 +1142,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Agentes de Storage Transfer Service on-premises con un job semanal."
+    "note": "Agentes de Storage Transfer Service on-premises con un job semanal."
    }
   },
   {
@@ -1176,7 +1176,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Token con preservación de formato: determinista, mantiene la integridad referencial."
+    "note": "Token con preservación de formato: determinista, mantiene la integridad referencial."
    }
   },
   {
@@ -1210,7 +1210,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. Pub/Sub desacopla generadores y ejecutores sin tocar las aplicaciones."
+    "note": "Pub/Sub desacopla generadores y ejecutores sin tocar las aplicaciones."
    }
   },
   {
@@ -1244,7 +1244,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. Patrón dead-letter con side output."
+    "note": "Patrón dead-letter con side output."
    }
   },
   {
@@ -1278,7 +1278,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Serverless con SQL: cargar en BigQuery y transformar con SQL."
+    "note": "Serverless con SQL: cargar en BigQuery y transformar con SQL."
    }
   },
   {
@@ -1312,7 +1312,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Copia RDB a Cloud Storage e importación en Memorystore."
+    "note": "Copia RDB a Cloud Storage e importación en Memorystore."
    }
   },
   {
@@ -1346,7 +1346,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. Raw en Cloud Storage y datos extraídos en BigQuery."
+    "note": "Raw en Cloud Storage y datos extraídos en BigQuery."
    }
   },
   {
@@ -1380,7 +1380,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. Dataprep: gráfico, sin programar y programable."
+    "note": "Dataprep: gráfico, sin programar y programable."
    }
   },
   {
@@ -1414,7 +1414,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Composer con Shared VPC: el entorno en el proyecto de servicio usando la red del host."
+    "note": "Composer con Shared VPC: el entorno en el proyecto de servicio usando la red del host."
    }
   },
   {
@@ -1448,7 +1448,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Streaming con PubSubIO, side input con los datos de referencia y BigQueryIO para escribir."
+    "note": "Streaming con PubSubIO, side input con los datos de referencia y BigQueryIO para escribir."
    }
   },
   {
@@ -1482,7 +1482,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Primero los pocos intents que cubren la mayoría de las peticiones."
+    "note": "Primero los pocos intents que cubren la mayoría de las peticiones."
    }
   },
   {
@@ -1516,7 +1516,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Streaming de movimientos y una vista que calcula el saldo."
+    "note": "Streaming de movimientos y una vista que calcula el saldo."
    }
   },
   {
@@ -1550,7 +1550,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Ordenar y calcular un hash de cada tabla completa."
+    "note": "Ordenar y calcular un hash de cada tabla completa."
    }
   },
   {
@@ -1584,7 +1584,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Cloud Storage multirregional, accesible desde todas las herramientas."
+    "note": "Cloud Storage multirregional, accesible desde todas las herramientas."
    }
   },
   {
@@ -1618,7 +1618,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Campos anidados para el autor dentro del libro, sin joins."
+    "note": "Campos anidados para el autor dentro del libro, sin joins."
    }
   },
   {
@@ -1652,7 +1652,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Snapshot antes del despliegue y Seek para volver a recibir mensajes."
+    "note": "Snapshot antes del despliegue y Seek para volver a recibir mensajes."
    }
   },
   {
@@ -1686,7 +1686,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Exportar los logs a BigQuery y crear vistas filtradas."
+    "note": "Exportar los logs a BigQuery y crear vistas filtradas."
    }
   },
   {
@@ -1720,7 +1720,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. Cargar el CSV en una tabla y hacer un único MERGE."
+    "note": "Cargar el CSV en una tabla y hacer un único MERGE."
    }
   },
   {
@@ -1754,7 +1754,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Cloud Function con DLP antes de que los datos lleguen a analítica."
+    "note": "Cloud Function con DLP antes de que los datos lleguen a analítica."
    }
   },
   {
@@ -1788,7 +1788,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto según el banco: Interconnect y Storage Transfer Service."
+    "note": "Según el banco: Interconnect y Storage Transfer Service."
    }
   },
   {
@@ -1822,7 +1822,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. Un modelo AutoML propio para detectar daños, expuesto como API."
+    "note": "Un modelo AutoML propio para detectar daños, expuesto como API."
    }
   },
   {
@@ -1856,7 +1856,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. TRANSFORM guarda el preprocesado en el modelo y lo aplica solo al predecir."
+    "note": "TRANSFORM guarda el preprocesado en el modelo y lo aplica solo al predecir."
    }
   },
   {
@@ -1890,7 +1890,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. BigQuery tiene GIS y BigQuery ML nativos."
+    "note": "BigQuery tiene GIS y BigQuery ML nativos."
    }
   },
   {
@@ -1924,7 +1924,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. Orden por clave, buscar un offset y cientos de topics: Kafka."
+    "note": "Orden por clave, buscar un offset y cientos de topics: Kafka."
    }
   }
  ]

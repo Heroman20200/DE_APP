@@ -68,7 +68,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Una sola tabla particionada por fecha sustituye a miles de tablas fragmentadas y evita el límite de 1.000 tablas por consulta."
+    "note": "Una sola tabla particionada por fecha sustituye a miles de tablas fragmentadas y evita el límite de 1.000 tablas por consulta."
    }
   },
   {
@@ -114,7 +114,7 @@
      "D",
      "F"
     ],
-    "note": "Correcto. Un dataset por cliente, restringido a sus usuarios aprobados, con los roles de IAM adecuados."
+    "note": "Un dataset por cliente, restringido a sus usuarios aprobados, con los roles de IAM adecuados."
    }
   },
   {
@@ -148,7 +148,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto según la respuesta clásica: Datastore (hoy Firestore) es serverless, escala solo y admite transacciones ACID. Cloud SQL obliga a gestionar el escalado."
+    "note": "Según la respuesta clásica: Datastore (hoy Firestore) es serverless, escala solo y admite transacciones ACID. Cloud SQL obliga a gestionar el escalado."
    }
   },
   {
@@ -182,7 +182,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Datos en Cloud Storage para varios motores y tablas externas permanentes en BigQuery compartidas por todos los usuarios."
+    "note": "Datos en Cloud Storage para varios motores y tablas externas permanentes en BigQuery compartidas por todos los usuarios."
    }
   },
   {
@@ -216,7 +216,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Cruce de lat/long bucketizado y L1 para anular las muchas combinaciones irrelevantes."
+    "note": "Cruce de lat/long bucketizado y L1 para anular las muchas combinaciones irrelevantes."
    }
   },
   {
@@ -286,7 +286,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. Agrupar un PCollection sin límites con la ventana global y el trigger por defecto da error al crear el pipeline; hace falta una ventana no global."
+    "note": "Agrupar un PCollection sin límites con la ventana global y el trigger por defecto da error al crear el pipeline; hace falta una ventana no global."
    }
   },
   {
@@ -320,7 +320,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto en la versión clásica: no hay carga directa desde Cloud SQL (se exporta primero o se usan consultas federadas). Las otras sí son fuentes de carga."
+    "note": "En la versión clásica: no hay carga directa desde Cloud SQL (se exporta primero o se usan consultas federadas). Las otras sí son fuentes de carga."
    }
   },
   {
@@ -354,7 +354,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Predecir un precio es regresión, y la regresión lineal es ligera para una sola máquina limitada."
+    "note": "Predecir un precio es regresión, y la regresión lineal es ligera para una sola máquina limitada."
    }
   },
   {
@@ -388,7 +388,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Combinar features muy dependientes entre sí reduce dimensiones casi sin perder información. Quitar las correlacionadas con la etiqueta quitaría las más útiles."
+    "note": "Combinar features muy dependientes entre sí reduce dimensiones casi sin perder información. Quitar las correlacionadas con la etiqueta quitaría las más útiles."
    }
   },
   {
@@ -422,7 +422,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Para filtrar por un campo dentro de un campo repetido hay que aplanarlo con UNNEST(person)."
+    "note": "Para filtrar por un campo dentro de un campo repetido hay que aplanarlo con UNNEST(person)."
    }
   },
   {
@@ -456,7 +456,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. BigQuery cobra almacenamiento, consultas e inserciones en streaming. Cargar y exportar con el pool compartido es gratis."
+    "note": "BigQuery cobra almacenamiento, consultas e inserciones en streaming. Cargar y exportar con el pool compartido es gratis."
    }
   },
   {
@@ -490,7 +490,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Una cuenta de servicio con acceso al dataset; la aplicación se autentica con ella y los usuarios no necesitan acceso."
+    "note": "Una cuenta de servicio con acceso al dataset; la aplicación se autentica con ella y los usuarios no necesitan acceso."
    }
   },
   {
@@ -530,7 +530,7 @@
      "A",
      "C"
     ],
-    "note": "Correcto. El cuello de botella es la latencia por fichero, no el ancho de banda: comprimir y subir en paralelo con gsutil -m."
+    "note": "El cuello de botella es la latencia por fichero, no el ancho de banda: comprimir y subir en paralelo con gsutil -m."
    }
   },
   {
@@ -564,7 +564,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Tablas mensuales exportadas y comprimidas en Cloud Storage. El time travel solo cubre 7 días y los errores tardan hasta 2 semanas en verse."
+    "note": "Tablas mensuales exportadas y comprimidas en Cloud Storage. El time travel solo cubre 7 días y los errores tardan hasta 2 semanas en verse."
    }
   },
   {
@@ -598,7 +598,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Avro comprimido admite carga paralela y guardarlo en BigQuery da el mejor rendimiento SQL. (En el examen 1 el banco da la B, con tablas externas; las dos son defendibles, pero en el examen real elegiría la A.)"
+    "note": "Avro comprimido admite carga paralela y guardarlo en BigQuery da el mejor rendimiento SQL. (En el examen 1 el banco da la B, con tablas externas; las dos son defendibles, pero en el examen real elegiría la A.)"
    }
   },
   {
@@ -632,7 +632,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. 20 TB transaccionales de una empresa mediana caben en Cloud SQL (hasta 64 TB) y es más barato. (En el examen 3 el banco da Spanner en una versión parecida.)"
+    "note": "20 TB transaccionales de una empresa mediana caben en Cloud SQL (hasta 64 TB) y es más barato. (En el examen 3 el banco da Spanner en una versión parecida.)"
    }
   },
   {
@@ -666,7 +666,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Sin clave, se ordena y se calcula un hash de cada tabla completa; si coinciden, son idénticas."
+    "note": "Sin clave, se ordena y se calcula un hash de cada tabla completa; si coinciden, son idénticas."
    }
   },
   {
@@ -706,7 +706,7 @@
      "C",
      "E"
     ],
-    "note": "Correcto. Si los errores en tiempo de ejecución se tragan sin log o no se hace ack, Pub/Sub reenvía los mensajes y la tasa se dispara sin errores visibles. (En el examen 4 el banco da D y E; D también es plausible.)"
+    "note": "Si los errores en tiempo de ejecución se tragan sin log o no se hace ack, Pub/Sub reenvía los mensajes y la tasa se dispara sin errores visibles. (En el examen 4 el banco da D y E; D también es plausible.)"
    }
   },
   {
@@ -778,7 +778,7 @@
     "answer": [
      "E"
     ],
-    "note": "Correcto. Una consulta que castea a TIMESTAMP y escribe en una tabla nueva es poco esfuerzo y evita castear en cada consulta futura (lo que haría la vista)."
+    "note": "Una consulta que castea a TIMESTAMP y escribe en una tabla nueva es poco esfuerzo y evita castear en cada consulta futura (lo que haría la vista)."
    }
   },
   {
@@ -812,7 +812,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. Año de nacimiento e ingresos son continuos y país es categórico."
+    "note": "Año de nacimiento e ingresos son continuos y país es categórico."
    }
   },
   {
@@ -846,7 +846,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. Pub/Sub recoge los eventos de todos los servidores y Dataflow los procesa por marca de tiempo para saber quién pujó primero."
+    "note": "Pub/Sub recoge los eventos de todos los servidores y Dataflow los procesa por marca de tiempo para saber quién pujó primero."
    }
   },
   {
@@ -910,7 +910,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. 2 PB con 20 Mb/s es inviable por red en 6 meses: Transfer Appliance."
+    "note": "2 PB con 20 Mb/s es inviable por red en 6 meses: Transfer Appliance."
    }
   },
   {
@@ -944,7 +944,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. La cuenta de servicio de los workers necesita roles/dataflow.worker."
+    "note": "La cuenta de servicio de los workers necesita roles/dataflow.worker."
    }
   },
   {
@@ -984,7 +984,7 @@
      "C",
      "D"
     ],
-    "note": "Correcto. Vista en SQL estándar sobre la tabla (no sobre la vista legacy) y cuenta de servicio para el ODBC."
+    "note": "Vista en SQL estándar sobre la tabla (no sobre la vista legacy) y cuenta de servicio para el ODBC."
    }
   },
   {
@@ -1018,7 +1018,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. Pub/Sub desacopla, Dataflow transforma a Avro, Cloud Storage guarda el raw barato y BigQuery da SQL casi en tiempo real."
+    "note": "Pub/Sub desacopla, Dataflow transforma a Avro, Cloud Storage guarda el raw barato y BigQuery da SQL casi en tiempo real."
    }
   },
   {
@@ -1052,7 +1052,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Normalizar en tablas de pacientes y visitas elimina los self-joins costosos que no escalan."
+    "note": "Normalizar en tablas de pacientes y visitas elimina los self-joins costosos que no escalan."
    }
   },
   {
@@ -1098,7 +1098,7 @@
      "D",
      "E"
     ],
-    "note": "Correcto. HBase, MongoDB y Cassandra: NoSQL escalables, alta disponibilidad y baja latencia."
+    "note": "HBase, MongoDB y Cassandra: NoSQL escalables, alta disponibilidad y baja latencia."
    }
   },
   {
@@ -1132,7 +1132,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Es falsa: los pipelines de Beam se ejecutan también en otros runners (Spark, Flink...)."
+    "note": "Es falsa: los pipelines de Beam se ejecutan también en otros runners (Spark, Flink...)."
    }
   },
   {
@@ -1166,7 +1166,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Reintentos con backoff exponencial con un tope evitan saturar la base de datos con millones de usuarios."
+    "note": "Reintentos con backoff exponencial con un tope evitan saturar la base de datos con millones de usuarios."
    }
   },
   {
@@ -1200,7 +1200,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. Cloud Storage multirregional: lo leen todas las herramientas, guarda cualquier formato y maximiza la disponibilidad."
+    "note": "Cloud Storage multirregional: lo leen todas las herramientas, guarda cualquier formato y maximiza la disponibilidad."
    }
   },
   {
@@ -1234,7 +1234,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Vista autorizada con los agregados: sin copiar datos, y cada proyecto paga sus propias consultas."
+    "note": "Vista autorizada con los agregados: sin copiar datos, y cada proyecto paga sus propias consultas."
    }
   },
   {
@@ -1268,7 +1268,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. «Sin interacción durante 1 hora» es exactamente una ventana de sesión con hueco de 60 minutos."
+    "note": "«Sin interacción durante 1 hora» es exactamente una ventana de sesión con hueco de 60 minutos."
    }
   },
   {
@@ -1302,7 +1302,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. ParDo procesa cada elemento por separado y sirve para extraer el nombre de cada línea."
+    "note": "ParDo procesa cada elemento por separado y sirve para extraer el nombre de cada línea."
    }
   },
   {
@@ -1336,7 +1336,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Desnormalizar acelera y simplifica las consultas (sin joins), aunque ocupe más almacenamiento."
+    "note": "Desnormalizar acelera y simplifica las consultas (sin joins), aunque ocupe más almacenamiento."
    }
   },
   {
@@ -1370,7 +1370,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. El cuello de botella está en la salida del centro de datos hacia GCP."
+    "note": "El cuello de botella está en la salida del centro de datos hacia GCP."
    }
   },
   {
@@ -1404,7 +1404,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Spark trabaja en memoria y es mucho más rápido que MapReduce con el mismo clúster."
+    "note": "Spark trabaja en memoria y es mucho más rápido que MapReduce con el mismo clúster."
    }
   },
   {
@@ -1438,7 +1438,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. «Según cuándo entró al pipeline» es tiempo de procesamiento: un trigger de processing time."
+    "note": "«Según cuándo entró al pipeline» es tiempo de procesamiento: un trigger de processing time."
    }
   },
   {
@@ -1472,7 +1472,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. Pasos dependientes, programados, con reintentos y de varios tipos: Cloud Composer."
+    "note": "Pasos dependientes, programados, con reintentos y de varios tipos: Cloud Composer."
    }
   },
   {
@@ -1506,7 +1506,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Sin internet, las dependencias se dejan en un bucket accesible desde la VPC."
+    "note": "Sin internet, las dependencias se dejan en un bucket accesible desde la VPC."
    }
   },
   {
@@ -1540,7 +1540,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Los triggers son por tiempo, por número de elementos o compuestos; no hay triggers por tamaño en bytes."
+    "note": "Los triggers son por tiempo, por número de elementos o compuestos; no hay triggers por tamaño en bytes."
    }
   },
   {
@@ -1574,7 +1574,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Una vista autorizada siempre muestra los datos actuales y no duplica almacenamiento."
+    "note": "Una vista autorizada siempre muestra los datos actuales y no duplica almacenamiento."
    }
   },
   {
@@ -1608,7 +1608,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Alta disponibilidad ante la caída de una zona: réplica de failover (hoy configuración HA regional) en otra zona de la misma región."
+    "note": "Alta disponibilidad ante la caída de una zona: réplica de failover (hoy configuración HA regional) en otra zona de la misma región."
    }
   },
   {
@@ -1642,7 +1642,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Las TPU no admiten ops personalizadas en C++; con GPU sí, implementando su kernel."
+    "note": "Las TPU no admiten ops personalizadas en C++; con GPU sí, implementando su kernel."
    }
   },
   {
@@ -1676,7 +1676,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Raw archivado barato en Cloud Storage y datos extraídos en BigQuery para los dashboards."
+    "note": "Raw archivado barato en Cloud Storage y datos extraídos en BigQuery para los dashboards."
    }
   },
   {
@@ -1710,7 +1710,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Si el CSV no está en UTF-8 (la codificación por defecto), BigQuery lo convierte y los bytes ya no coinciden."
+    "note": "Si el CSV no está en UTF-8 (la codificación por defecto), BigQuery lo convierte y los bytes ya no coinciden."
    }
   }
  ]
