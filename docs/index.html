@@ -85,6 +85,7 @@ main{padding-block:20px 120px;display:flex;flex-direction:column;gap:20px}
 .opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
 .opt.wrong .k{background:var(--bad);border-color:var(--bad);color:var(--surface)}
 .opt.locked{cursor:default}
+.opt.cpick{border-style:dashed;border-color:var(--warn)}
 .fb{border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:12px;border:1px solid var(--line);background:var(--surface)}
 .fb .verdict{font-family:var(--f-display);font-weight:700;font-size:1.15rem}
 .fb.ok .verdict{color:var(--ok)}.fb.bad .verdict{color:var(--bad)}
@@ -259,9 +260,9 @@ async function renderExam(id){
 
   let opts = q.options.map(o => {
     let cls = 'opt' + (multi?' multi':'');
-    if(checked){ cls += ' locked'; if(q.correct.includes(o.key)) cls+=' right'; else if(sel.includes(o.key)) cls+=' wrong'; }
+    if(checked){ cls += ' locked'; if(q.correct.includes(o.key)) cls+=' right'; else if(sel.includes(o.key)) cls+=' wrong'; if(q.claude && q.claude.agrees===false && (q.claude.answer||[]).includes(o.key) && !q.correct.includes(o.key)) cls+=' cpick'; }
     else if(sel.includes(o.key)) cls += ' sel';
-    return `<label class="${cls}"><input type="${multi?'checkbox':'radio'}" name="opt" value="${esc(o.key)}" ${sel.includes(o.key)?'checked':''} ${checked?'disabled':''}><span class="k">${esc(o.key)}</span><span>${esc(o.text)}</span></label>`;
+    return `<label class="${cls}"><input type="${multi?'checkbox':'radio'}" name="opt" value="${esc(o.key)}" ${sel.includes(o.key)?'checked':''} ${checked?'disabled':''}><span class="k">${esc(o.key)}</span><span>${esc(o.text)}${cls.includes('cpick')?' <span class="chip prog">Según Claude</span>':''}</span></label>`;
   }).join('');
 
   let fb = '';
