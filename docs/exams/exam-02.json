@@ -34,7 +34,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Datos que casi nunca se leen y se guardan 7 años: Archive es la clase más barata (mínimo 365 días)."
+    "note": "Datos que casi nunca se leen y se guardan 7 años: Archive es la clase más barata (mínimo 365 días)."
    }
   },
   {
@@ -68,7 +68,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Análisis en streaming con ventanas de la última hora en un servicio gestionado: Dataflow."
+    "note": "Análisis en streaming con ventanas de la última hora en un servicio gestionado: Dataflow."
    }
   },
   {
@@ -102,7 +102,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Los DAG de Airflow se escriben en Python y Cloud Composer es Airflow gestionado. Cloud Workflows no ejecuta DAG de Airflow."
+    "note": "Los DAG de Airflow se escriben en Python y Cloud Composer es Airflow gestionado. Cloud Workflows no ejecuta DAG de Airflow."
    }
   },
   {
@@ -136,7 +136,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Con dos clústeres (replicación) y app profiles separados, las escrituras y los batch no compiten por los mismos nodos."
+    "note": "Con dos clústeres (replicación) y app profiles separados, las escrituras y los batch no compiten por los mismos nodos."
    }
   },
   {
@@ -170,7 +170,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Analistas que saben SQL y datos relacionales: BigQuery ML entrena modelos con SQL."
+    "note": "Analistas que saben SQL y datos relacionales: BigQuery ML entrena modelos con SQL."
    }
   },
   {
@@ -204,7 +204,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Una réplica de lectura descarga las lecturas del primario sin cambiar casi nada en la aplicación."
+    "note": "Una réplica de lectura descarga las lecturas del primario sin cambiar casi nada en la aplicación."
    }
   },
   {
@@ -238,7 +238,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Predecir una cantidad numérica (unidades vendidas) es regresión; clasificación predice categorías."
+    "note": "Predecir una cantidad numérica (unidades vendidas) es regresión; clasificación predice categorías."
    }
   },
   {
@@ -272,7 +272,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. La retropropagación calcula los gradientes y el descenso de gradiente actualiza los pesos con ellos."
+    "note": "La retropropagación calcula los gradientes y el descenso de gradiente actualiza los pesos con ellos."
    }
   },
   {
@@ -312,7 +312,7 @@
      "B",
      "C"
     ],
-    "note": "Correcto. Usar Cloud Storage en lugar de HDFS y no pasar de ~30% de VMs preemptibles (secundarias) son buenas prácticas clásicas de Dataproc."
+    "note": "Usar Cloud Storage en lugar de HDFS y no pasar de ~30% de VMs preemptibles (secundarias) son buenas prácticas clásicas de Dataproc."
    }
   },
   {
@@ -346,7 +346,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Bigtable recomienda no pasar de unas 100 column families por tabla; 200 degrada el rendimiento."
+    "note": "Bigtable recomienda no pasar de unas 100 column families por tabla; 200 degrada el rendimiento."
    }
   },
   {
@@ -380,7 +380,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Desde otra nube (S3) y por red, Storage Transfer Service es gestionado, reintenta y verifica. Transfer Appliance es para datos on-premises."
+    "note": "Desde otra nube (S3) y por red, Storage Transfer Service es gestionado, reintenta y verifica. Transfer Appliance es para datos on-premises."
    }
   },
   {
@@ -414,7 +414,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Un proyecto por iniciativa dentro de una carpeta, y las políticas en la carpeta se heredan a todos los proyectos."
+    "note": "Un proyecto por iniciativa dentro de una carpeta, y las políticas en la carpeta se heredan a todos los proyectos."
    }
   },
   {
@@ -448,7 +448,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. rsync compara origen y destino, así que relanzar el mismo comando solo copia lo que falta."
+    "note": "Rsync compara origen y destino, así que relanzar el mismo comando solo copia lo que falta."
    }
   },
   {
@@ -482,7 +482,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Buena práctica: roles a grupos, no a usuarios, y un grupo por función para no dar a los analistas permisos de ingeniero."
+    "note": "Buena práctica: roles a grupos, no a usuarios, y un grupo por función para no dar a los analistas permisos de ingeniero."
    }
   },
   {
@@ -516,7 +516,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Los managed instance groups escalan VMs automáticamente según la CPU."
+    "note": "Los managed instance groups escalan VMs automáticamente según la CPU."
    }
   },
   {
@@ -550,7 +550,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Bigtable es un mapa disperso multidimensional y es gestionado. Cassandra sería la alternativa open source, pero el CIO prefiere gestionado."
+    "note": "Bigtable es un mapa disperso multidimensional y es gestionado. Cassandra sería la alternativa open source, pero el CIO prefiere gestionado."
    }
   },
   {
@@ -584,7 +584,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. roles/dataproc.editor permite parar clústeres e instanciar plantillas de flujo sin dar permisos de admin (que además gestiona IAM)."
+    "note": "Roles/dataproc.editor permite parar clústeres e instanciar plantillas de flujo sin dar permisos de admin (que además gestiona IAM)."
    }
   },
   {
@@ -624,7 +624,7 @@
      "A",
      "C"
     ],
-    "note": "Correcto. Para repartir claves en Spanner: hash de la clave o secuencias con bits invertidos. Autoincrementales y timestamps concentran las escrituras."
+    "note": "Para repartir claves en Spanner: hash de la clave o secuencias con bits invertidos. Autoincrementales y timestamps concentran las escrituras."
    }
   },
   {
@@ -664,7 +664,7 @@
      "C",
      "D"
     ],
-    "note": "Correcto. GDPR por tratar datos personales de residentes en la UE y PCI DSS porque un minorista procesa pagos con tarjeta. HIPAA y SOX no aplican."
+    "note": "GDPR por tratar datos personales de residentes en la UE y PCI DSS porque un minorista procesa pagos con tarjeta. HIPAA y SOX no aplican."
    }
   },
   {
@@ -698,7 +698,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Kubeflow ejecuta pipelines de ML sobre Kubernetes, aprovechando lo que ya saben."
+    "note": "Kubeflow ejecuta pipelines de ML sobre Kubernetes, aprovechando lo que ya saben."
    }
   },
   {
@@ -732,7 +732,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto como respuesta del examen, con un matiz: esa restricción bloquea crear claves; la que impide crear cuentas de servicio es iam.disableServiceAccountCreation. Aun así, una política de organización es la causa más probable."
+    "note": "Como respuesta del examen, con un matiz: esa restricción bloquea crear claves; la que impide crear cuentas de servicio es iam.disableServiceAccountCreation. Aun así, una política de organización es la causa más probable."
    }
   },
   {
@@ -766,7 +766,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Acceso aproximadamente mensual = Nearline (mínimo 30 días). Coldline es para trimestral."
+    "note": "Acceso aproximadamente mensual = Nearline (mínimo 30 días). Coldline es para trimestral."
    }
   },
   {
@@ -800,7 +800,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. job/system_lag mide el tiempo máximo que un elemento lleva esperando en el pipeline. data_watermark_age mide el retraso del watermark."
+    "note": "Job/system_lag mide el tiempo máximo que un elemento lleva esperando en el pipeline. data_watermark_age mide el retraso del watermark."
    }
   },
   {
@@ -840,7 +840,7 @@
      "A",
      "E"
     ],
-    "note": "Correcto en la idea: evitar SELECT * y estimar bytes antes de lanzar. Ojo: el comando real es bq query --dry_run; --estimate-bytes no existe."
+    "note": "En la idea: evitar SELECT * y estimar bytes antes de lanzar. Ojo: el comando real es bq query --dry_run; --estimate-bytes no existe."
    }
   },
   {
@@ -942,7 +942,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Telemetría con escrituras de baja latencia y escalado a petabytes: Bigtable, aunque haya que cambiar la aplicación."
+    "note": "Telemetría con escrituras de baja latencia y escalado a petabytes: Bigtable, aunque haya que cambiar la aplicación."
    }
   },
   {
@@ -982,7 +982,7 @@
      "A",
      "B"
     ],
-    "note": "Correcto. Kafka se sustituye por Pub/Sub (mensajería) y Flink por Dataflow (procesamiento en streaming)."
+    "note": "Kafka se sustituye por Pub/Sub (mensajería) y Flink por Dataflow (procesamiento en streaming)."
    }
   },
   {
@@ -1016,7 +1016,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. Un sink del Log Router a Cloud Storage guarda los logs para herramientas de terceros y la lifecycle policy los borra a los 60 días."
+    "note": "Un sink del Log Router a Cloud Storage guarda los logs para herramientas de terceros y la lifecycle policy los borra a los 60 días."
    }
   },
   {
@@ -1050,7 +1050,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. La propiedad de clúster dataproc:dataproc.scheduler.max-concurrent-jobs se fija al crear el clúster."
+    "note": "La propiedad de clúster dataproc:dataproc.scheduler.max-concurrent-jobs se fija al crear el clúster."
    }
   },
   {
@@ -1090,7 +1090,7 @@
      "C",
      "D"
     ],
-    "note": "Correcto. Sin drivers la GPU no se usa: instálalos o usa una Deep Learning VM, que ya los trae."
+    "note": "Sin drivers la GPU no se usa: instálalos o usa una Deep Learning VM, que ya los trae."
    }
   },
   {
@@ -1124,7 +1124,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. FlexRS abarata los batch usando VMs preemptibles a cambio de que el job pueda tardar más en empezar."
+    "note": "FlexRS abarata los batch usando VMs preemptibles a cambio de que el job pueda tardar más en empezar."
    }
   },
   {
@@ -1158,7 +1158,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Buena práctica: clústeres efímeros por trabajo y datos en Cloud Storage, no en HDFS."
+    "note": "Buena práctica: clústeres efímeros por trabajo y datos en Cloud Storage, no en HDFS."
    }
   },
   {
@@ -1192,7 +1192,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Pub/Sub actúa de búfer: guarda los mensajes hasta que la aplicación puede procesarlos, así no se pierden."
+    "note": "Pub/Sub actúa de búfer: guarda los mensajes hasta que la aplicación puede procesarlos, así no se pierden."
    }
   },
   {
@@ -1226,7 +1226,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. kubectl scale deployment <nombre> --replicas=4."
+    "note": "Kubectl scale deployment <nombre> --replicas=4."
    }
   },
   {
@@ -1260,7 +1260,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Las aplicaciones y pipelines se autentican con cuentas de servicio."
+    "note": "Las aplicaciones y pipelines se autentican con cuentas de servicio."
    }
   },
   {
@@ -1294,7 +1294,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Google cifra los datos en reposo con AES-256."
+    "note": "Google cifra los datos en reposo con AES-256."
    }
   },
   {
@@ -1328,7 +1328,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. MongoDB es de documentos y Firestore es la base de datos de documentos gestionada de Google."
+    "note": "MongoDB es de documentos y Firestore es la base de datos de documentos gestionada de Google."
    }
   },
   {
@@ -1362,7 +1362,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. El F-score (F1) combina precisión y recall en una sola métrica. RMSE y MSE son para regresión."
+    "note": "El F-score (F1) combina precisión y recall en una sola métrica. RMSE y MSE son para regresión."
    }
   },
   {
@@ -1396,7 +1396,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. El número de nodos master (1 o 3 en alta disponibilidad) se elige al crear el clúster y no se puede cambiar después."
+    "note": "El número de nodos master (1 o 3 en alta disponibilidad) se elige al crear el clúster y no se puede cambiar después."
    }
   },
   {
@@ -1430,7 +1430,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. Cada suscripción recibe su copia del mensaje; solo se borra cuando un suscriptor de cada suscripción lo ha confirmado (ack)."
+    "note": "Cada suscripción recibe su copia del mensaje; solo se borra cuando un suscriptor de cada suscripción lo ha confirmado (ack)."
    }
   },
   {
@@ -1470,7 +1470,7 @@
      "B",
      "E"
     ],
-    "note": "Correcto. Los esquemas de Pub/Sub admiten Protocol Buffers y Avro."
+    "note": "Los esquemas de Pub/Sub admiten Protocol Buffers y Avro."
    }
   },
   {
@@ -1504,7 +1504,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Consistencia fuerte, SQL y alcance global: Spanner."
+    "note": "Consistencia fuerte, SQL y alcance global: Spanner."
    }
   },
   {
@@ -1538,7 +1538,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. Cloud EKM usa claves guardadas en un gestor de claves externo a Google Cloud, y BigQuery lo admite como CMEK."
+    "note": "Cloud EKM usa claves guardadas en un gestor de claves externo a Google Cloud, y BigQuery lo admite como CMEK."
    }
   },
   {
@@ -1572,7 +1572,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Transacciones con consistencia fuerte, modelo normalizado y expansión a varios continentes: Spanner."
+    "note": "Transacciones con consistencia fuerte, modelo normalizado y expansión a varios continentes: Spanner."
    }
   },
   {
@@ -1606,7 +1606,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Dataproc admite nodos de único inquilino: creas un grupo de nodos sole-tenant y lo indicas al crear el clúster."
+    "note": "Dataproc admite nodos de único inquilino: creas un grupo de nodos sole-tenant y lo indicas al crear el clúster."
    }
   },
   {
@@ -1640,7 +1640,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. Dialogflow es el servicio para crear chatbots conversacionales."
+    "note": "Dialogflow es el servicio para crear chatbots conversacionales."
    }
   },
   {
@@ -1674,7 +1674,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Con pocas features y subajuste, los feature crosses añaden combinaciones no lineales que dan más capacidad al modelo."
+    "note": "Con pocas features y subajuste, los feature crosses añaden combinaciones no lineales que dan más capacidad al modelo."
    }
   },
   {
@@ -1708,7 +1708,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Acceso mensual y coste mínimo: Nearline. Los discos persistentes son mucho más caros para 200 TB."
+    "note": "Acceso mensual y coste mínimo: Nearline. Los discos persistentes son mucho más caros para 200 TB."
    }
   },
   {
@@ -1742,7 +1742,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. La política de organización Resource Location Restriction se aplica a los topics de Pub/Sub y limita en qué regiones se guardan los mensajes."
+    "note": "La política de organización Resource Location Restriction se aplica a los topics de Pub/Sub y limita en qué regiones se guardan los mensajes."
    }
   },
   {
@@ -1776,7 +1776,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. La regularización L2 penaliza los pesos grandes y reduce el sobreajuste."
+    "note": "La regularización L2 penaliza los pesos grandes y reduce el sobreajuste."
    }
   },
   {
@@ -1810,7 +1810,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Key Visualizer muestra mapas de calor de acceso por rango de row keys y deja ver los hotspots."
+    "note": "Key Visualizer muestra mapas de calor de acceso por rango de row keys y deja ver los hotspots."
    }
   },
   {
@@ -1844,7 +1844,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Los datos de un pipeline de Beam son PCollections, que pueden ser de pares clave-valor (KV)."
+    "note": "Los datos de un pipeline de Beam son PCollections, que pueden ser de pares clave-valor (KV)."
    }
   },
   {
@@ -1878,7 +1878,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Data Fusion crea clústeres de Dataproc actuando como una cuenta de servicio, así que su agente necesita el rol Service Account User."
+    "note": "Data Fusion crea clústeres de Dataproc actuando como una cuenta de servicio, así que su agente necesita el rol Service Account User."
    }
   }
  ]
