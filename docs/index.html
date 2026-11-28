@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#0f3b4c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&family=Space+Grotesk:wght@500;700&display=swap">
@@ -185,7 +186,7 @@ function renderHome(tab){
   const inProgress = Object.entries(store.exams)
     .filter(([id,p]) => entry(+id) && p.updated && stats(+id).done < (entry(+id).count||0))
     .sort((a,b)=>b[1].updated-a[1].updated)[0];
-  let html = `<header class="bar"><div class="wrap"><h1>Práctica Data Engineer</h1><span class="mono muted">GCP PDE</span></div></header>
+  let html = `<header class="bar"><div class="wrap"><img src="icon.svg" alt="" width="34" height="34" style="border-radius:8px;box-shadow:0 0 0 1px var(--line)"><h1>Práctica Data Engineer</h1><span class="mono muted">GCP PDE</span></div></header>
   <main class="wrap">
     <div class="tabs" role="tablist">
       <button role="tab" aria-selected="${tab==='exams'}" data-go="home">Exámenes</button>
