@@ -9,5 +9,5 @@ window.FIREBASE_CONFIG = {
   appId: "1:348246241030:web:7b6efd477706e9213e7887"
 };
 
-// Clave pública de reCAPTCHA v3 para App Check (vacía = desactivado).
-window.APPCHECK_SITE_KEY = "6LccWjcuAAAAAMoL6m8iM4_0AmNW-tCRppcy_o3h";
+// Clave pública de Fraud Defense (reCAPTCHA Enterprise) para App Check (vacía = desactivado).
+window.APPCHECK_SITE_KEY = "6LdxUjcuAAAAAPJEbZAPW6e_kfnI5yGLeWmWhF7i";
