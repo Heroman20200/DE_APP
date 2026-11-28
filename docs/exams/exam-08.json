@@ -34,7 +34,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Si el código nuevo es incompatible no se puede usar --update; se hace drain del pipeline actual (termina lo que tiene en vuelo) y se lanza el nuevo con la misma suscripción, sin perder datos."
+    "note": "Si el código nuevo es incompatible no se puede usar --update; se hace drain del pipeline actual (termina lo que tiene en vuelo) y se lanza el nuevo con la misma suscripción, sin perder datos."
    }
   },
   {
@@ -68,7 +68,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Para servir en menos de 100 ms por usuario se precalculan las predicciones y se guardan en Bigtable."
+    "note": "Para servir en menos de 100 ms por usuario se precalculan las predicciones y se guardan en Bigtable."
    }
   },
   {
@@ -102,7 +102,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. Un ParDo que descarta los elementos corruptos."
+    "note": "Un ParDo que descarta los elementos corruptos."
    }
   },
   {
@@ -136,7 +136,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Una vista con solo las columnas útiles simplifica los informes y reduce lo escaneado sin duplicar datos."
+    "note": "Una vista con solo las columnas útiles simplifica los informes y reduce lo escaneado sin duplicar datos."
    }
   },
   {
@@ -170,7 +170,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. Terraform define la infraestructura y Cloud Build despliega con las imágenes más recientes."
+    "note": "Terraform define la infraestructura y Cloud Build despliega con las imágenes más recientes."
    }
   },
   {
@@ -204,7 +204,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Cruce de lat/long bucketizado con L1 para anular las combinaciones irrelevantes."
+    "note": "Cruce de lat/long bucketizado con L1 para anular las combinaciones irrelevantes."
    }
   },
   {
@@ -238,7 +238,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. Transfer Service para datos on-premises usa agentes locales con conexión saliente, sin exponer el entorno."
+    "note": "Transfer Service para datos on-premises usa agentes locales con conexión saliente, sin exponer el entorno."
    }
   },
   {
@@ -272,7 +272,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. El job de Dataprep como plantilla de Dataflow, lanzado por Composer al terminar la carga."
+    "note": "El job de Dataprep como plantilla de Dataflow, lanzado por Composer al terminar la carga."
    }
   },
   {
@@ -306,7 +306,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Dataset por departamento; WRITER para los responsables y READER para los analistas."
+    "note": "Dataset por departamento; WRITER para los responsables y READER para los analistas."
    }
   },
   {
@@ -340,7 +340,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Pub/Sub + Dataflow: gestionados, autoescalables, al menos una vez y ventanas por tiempo de evento."
+    "note": "Pub/Sub + Dataflow: gestionados, autoescalables, al menos una vez y ventanas por tiempo de evento."
    }
   },
   {
@@ -374,7 +374,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Con ops personalizadas en CPU, la GPU acelera el resto; la TPU no las admite."
+    "note": "Con ops personalizadas en CPU, la GPU acelera el resto; la TPU no las admite."
    }
   },
   {
@@ -408,7 +408,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. Vistas autorizadas en un dataset por equipo, cada equipo con acceso solo al suyo."
+    "note": "Vistas autorizadas en un dataset por equipo, cada equipo con acceso solo al suyo."
    }
   },
   {
@@ -442,7 +442,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. La row key debe empezar por el símbolo, no por la fecha, para repartir la carga."
+    "note": "La row key debe empezar por el símbolo, no por la fecha, para repartir la carga."
    }
   },
   {
@@ -482,7 +482,7 @@
      "D",
      "E"
     ],
-    "note": "Correcto. Exportación gestionada a Nearline/Coldline o importación en otro proyecto."
+    "note": "Exportación gestionada a Nearline/Coldline o importación en otro proyecto."
    }
   },
   {
@@ -522,7 +522,7 @@
      "C",
      "D"
     ],
-    "note": "Correcto. Se escala cuando la latencia de escritura sube de forma sostenida o el almacenamiento pasa del 70%."
+    "note": "Se escala cuando la latencia de escritura sube de forma sostenida o el almacenamiento pasa del 70%."
    }
   },
   {
@@ -556,7 +556,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Pub/Sub absorbe los picos globales y Dataflow procesa escalando solo."
+    "note": "Pub/Sub absorbe los picos globales y Dataflow procesa escalando solo."
    }
   },
   {
@@ -590,7 +590,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto según la respuesta clásica: agrupar las llamadas al servicio en lotes reduce peticiones y contrapresión."
+    "note": "Según la respuesta clásica: agrupar las llamadas al servicio en lotes reduce peticiones y contrapresión."
    }
   },
   {
@@ -624,7 +624,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. No se puede convertir una tabla normal en particionada cambiando su tipo; hay que crearla particionada."
+    "note": "No se puede convertir una tabla normal en particionada cambiando su tipo; hay que crearla particionada."
    }
   },
   {
@@ -692,7 +692,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Dataflow en streaming con ventanas fijas de 1 hora."
+    "note": "Dataflow en streaming con ventanas fijas de 1 hora."
    }
   },
   {
@@ -726,7 +726,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. UUID v4 aleatorio para repartir las escrituras en Spanner."
+    "note": "UUID v4 aleatorio para repartir las escrituras en Spanner."
    }
   },
   {
@@ -760,7 +760,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Streaming a BigQuery con Dataflow para tenerlo en menos de 1 minuto."
+    "note": "Streaming a BigQuery con Dataflow para tenerlo en menos de 1 minuto."
    }
   },
   {
@@ -794,7 +794,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Contra el sobreajuste: más datos de entrenamiento y menos features."
+    "note": "Contra el sobreajuste: más datos de entrenamiento y menos features."
    }
   },
   {
@@ -828,7 +828,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Recrear la tabla particionada por fecha para que las consultas de 30-90 días no lean todo."
+    "note": "Recrear la tabla particionada por fecha para que las consultas de 30-90 días no lean todo."
    }
   },
   {
@@ -862,7 +862,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Ficheros de al menos 1 GB rinden mejor en Cloud Storage y no añaden coste."
+    "note": "Ficheros de al menos 1 GB rinden mejor en Cloud Storage y no añaden coste."
    }
   },
   {
@@ -902,7 +902,7 @@
      "B",
      "C"
     ],
-    "note": "Correcto. Errores mal gestionados o mensajes sin ack hacen que Pub/Sub los reenvíe sin que aparezcan errores en los logs."
+    "note": "Errores mal gestionados o mensajes sin ack hacen que Pub/Sub los reenvíe sin que aparezcan errores en los logs."
    }
   },
   {
@@ -936,7 +936,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. Ficheros parquet de al menos 1 GB: mejor rendimiento en Cloud Storage sin coste extra."
+    "note": "Ficheros parquet de al menos 1 GB: mejor rendimiento en Cloud Storage sin coste extra."
    }
   },
   {
@@ -970,7 +970,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. Dataproc gestionado, disco estándar, workers preemptibles y datos en Cloud Storage."
+    "note": "Dataproc gestionado, disco estándar, workers preemptibles y datos en Cloud Storage."
    }
   },
   {
@@ -1004,7 +1004,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Video Intelligence API genera las etiquetas sin entrenar nada, y Bigtable filtra varios TB con latencia muy baja."
+    "note": "Video Intelligence API genera las etiquetas sin entrenar nada, y Bigtable filtra varios TB con latencia muy baja."
    }
   },
   {
@@ -1038,7 +1038,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Transacciones que escalan horizontalmente: Spanner, con índices secundarios para los rangos."
+    "note": "Transacciones que escalan horizontalmente: Spanner, con índices secundarios para los rangos."
    }
   },
   {
@@ -1072,7 +1072,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Predecir un precio (valor continuo) es un problema de regresión."
+    "note": "Predecir un precio (valor continuo) es un problema de regresión."
    }
   },
   {
@@ -1106,7 +1106,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. gsutil rsync desde dentro (conexión saliente) y solo copia lo nuevo."
+    "note": "Gsutil rsync desde dentro (conexión saliente) y solo copia lo nuevo."
    }
   },
   {
@@ -1140,7 +1140,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. En local, el pipeline usa tus credenciales de gcloud; si no tienen acceso a BigQuery, da permiso denegado."
+    "note": "En local, el pipeline usa tus credenciales de gcloud; si no tienen acceso a BigQuery, da permiso denegado."
    }
   },
   {
@@ -1174,7 +1174,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. El conector de Dataflow para Bigtable (BigtableIO) permite leer y escribir Bigtable desde un pipeline."
+    "note": "El conector de Dataflow para Bigtable (BigtableIO) permite leer y escribir Bigtable desde un pipeline."
    }
   },
   {
@@ -1208,7 +1208,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Un esquema que reparte lecturas y escrituras por todo el espacio de claves evita hotspots sin aumentar coste."
+    "note": "Un esquema que reparte lecturas y escrituras por todo el espacio de claves evita hotspots sin aumentar coste."
    }
   },
   {
@@ -1242,7 +1242,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Mirroring a un Kafka en GCE, sin plugins de Kafka Connect."
+    "note": "Mirroring a un Kafka en GCE, sin plugins de Kafka Connect."
    }
   },
   {
@@ -1276,7 +1276,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Jobs de Dataproc y Dataflow con dependencias, diarios: Cloud Composer."
+    "note": "Jobs de Dataproc y Dataflow con dependencias, diarios: Cloud Composer."
    }
   },
   {
@@ -1310,7 +1310,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. Para jobs con mucho I/O, datos intermedios en HDFS sobre disco persistente."
+    "note": "Para jobs con mucho I/O, datos intermedios en HDFS sobre disco persistente."
    }
   },
   {
@@ -1344,7 +1344,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Spanner con transacciones de lectura-escritura con bloqueo: ACID y SQL."
+    "note": "Spanner con transacciones de lectura-escritura con bloqueo: ACID y SQL."
    }
   },
   {
@@ -1378,7 +1378,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Procesó elementos y falló en un DoFn: error en el código de los workers."
+    "note": "Procesó elementos y falló en un DoFn: error en el código de los workers."
    }
   },
   {
@@ -1412,7 +1412,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. gsutil para pocos ficheros grandes y Pub/Sub + Dataflow para el tiempo real."
+    "note": "Gsutil para pocos ficheros grandes y Pub/Sub + Dataflow para el tiempo real."
    }
   },
   {
@@ -1446,7 +1446,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Desnormalizar es unir tablas en una o usar campos anidados y repetidos."
+    "note": "Desnormalizar es unir tablas en una o usar campos anidados y repetidos."
    }
   },
   {
@@ -1480,7 +1480,7 @@
     "answer": [
      "A"
     ],
-    "note": "Correcto. Partición y clustering reducen lo escaneado sin tocar las consultas."
+    "note": "Partición y clustering reducen lo escaneado sin tocar las consultas."
    }
   },
   {
@@ -1514,7 +1514,7 @@
     "answer": [
      "D"
     ],
-    "note": "Correcto. Dialogflow: low-code, texto y voz, intents a partir de las consultas más comunes."
+    "note": "Dialogflow: low-code, texto y voz, intents a partir de las consultas más comunes."
    }
   },
   {
@@ -1548,7 +1548,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Dependencias en un bucket accesible desde la VPC, sin internet."
+    "note": "Dependencias en un bucket accesible desde la VPC, sin internet."
    }
   },
   {
@@ -1582,7 +1582,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Pub/Sub, Dataflow a Avro, Cloud Storage para el raw y BigQuery para SQL."
+    "note": "Pub/Sub, Dataflow a Avro, Cloud Storage para el raw y BigQuery para SQL."
    }
   },
   {
@@ -1616,7 +1616,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Ventana deslizante de 30 s con periodo de 5 s."
+    "note": "Ventana deslizante de 30 s con periodo de 5 s."
    }
   },
   {
@@ -1650,7 +1650,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Tablas mensuales exportadas y comprimidas en Cloud Storage; el time travel no llega a 2 semanas."
+    "note": "Tablas mensuales exportadas y comprimidas en Cloud Storage; el time travel no llega a 2 semanas."
    }
   },
   {
@@ -1690,7 +1690,7 @@
      "B",
      "D"
     ],
-    "note": "Correcto. Workers al 100%: más workers o workers más grandes."
+    "note": "Workers al 100%: más workers o workers más grandes."
    }
   },
   {
@@ -1724,7 +1724,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Push de Pub/Sub a una Cloud Function: serverless y sin recursos ociosos."
+    "note": "Push de Pub/Sub a una Cloud Function: serverless y sin recursos ociosos."
    }
   },
   {
@@ -1758,7 +1758,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto. Composer orquesta pipelines híbridos y multicloud."
+    "note": "Composer orquesta pipelines híbridos y multicloud."
    }
   },
   {
@@ -1792,7 +1792,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. Réplica de failover (HA) en otra zona de la misma región."
+    "note": "Réplica de failover (HA) en otra zona de la misma región."
    }
   },
   {
@@ -1826,7 +1826,7 @@
     "answer": [
      "B"
     ],
-    "note": "Correcto. IoT global en tiempo real: Pub/Sub, Dataflow y BigQuery."
+    "note": "IoT global en tiempo real: Pub/Sub, Dataflow y BigQuery."
    }
   },
   {
@@ -1860,7 +1860,7 @@
     "answer": [
      "C"
     ],
-    "note": "Correcto según la respuesta clásica: varias cuentas de servicio asociadas a grupos dan acceso granular a la PII."
+    "note": "Según la respuesta clásica: varias cuentas de servicio asociadas a grupos dan acceso granular a la PII."
    }
   }
  ]
