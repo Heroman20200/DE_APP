@@ -160,7 +160,7 @@ const KEY = 'gcpde-progress-v1';
 const $app = document.getElementById('app');
 let index = [];            // entries from exams/index.json
 const cache = {};          // id -> exam json
-let ui = { sheet:false, confirmReset:false, confirmRestart:false }; let keepUi=false;
+let ui = { sheet:false, confirmReset:false, confirmRestart:false, confirmFinish:false }; let keepUi=false;
 
 /* ---------- storage ---------- */
 function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {exams:{}, last:null}; }catch(e){ return {exams:{}, last:null}; } }
@@ -168,7 +168,8 @@ let store = load();
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} schedulePush(); }
 // marca cuándo cambió cada pregunta, para fusionar bien el progreso de varios dispositivos
 function touch(p, n){ (p.t ||= {})[n] = Date.now(); }
-const blankProgress = () => ({answers:{}, checked:{}, flagged:{}, current:1, updated:Date.now(), reset:Date.now()});
+const blankProgress = (old) => ({answers:{}, checked:{}, flagged:{}, current:1, updated:Date.now(), reset:Date.now(), attempts:(old&&old.attempts)||[]});
+const attemptsOf = p => (p && p.attempts) || [];
 function prog(id){ return store.exams[id] || (store.exams[id] = {answers:{}, checked:{}, flagged:{}, current:1, updated:0}); }
 
 /* ---------- helpers ---------- */
@@ -201,7 +202,7 @@ window.addEventListener('hashchange', render);
 async function render(){
   const h = location.hash.slice(1);
   let m;
-  ui.sheet=false; ui.confirmReset=false; if(!keepUi) ui.confirmRestart=false; keepUi=false;
+  ui.sheet=false; ui.confirmReset=false; if(!keepUi){ ui.confirmRestart=false; ui.confirmFinish=false; } keepUi=false;
   if((m = h.match(/^exam-(\d+)$/))) return renderExam(+m[1]);
   if((m = h.match(/^result-(\d+)$/))) return renderResult(+m[1]);
   if(h==='repaso') return renderHome('repaso');
@@ -213,7 +214,7 @@ async function render(){
 function renderHome(tab){
   if(store.last){ store.last = null; save(); }
   const inProgress = Object.entries(store.exams)
-    .filter(([id,p]) => entry(+id) && p.updated && stats(+id).done < (entry(+id).count||0))
+    .filter(([id,p]) => entry(+id) && p.updated && !p.finished && stats(+id).done < (entry(+id).count||0))
     .sort((a,b)=>b[1].updated-a[1].updated)[0];
   let html = `<header class="bar"><div class="wrap"><img src="icon.svg" alt="" width="34" height="34" style="border-radius:8px;box-shadow:0 0 0 1px var(--line)"><h1>Práctica Data Engineer</h1><span class="mono muted">GCP PDE</span></div></header>
   <main class="wrap">
@@ -232,10 +233,10 @@ function renderHome(tab){
     for(let id=1; id<=TOTAL_EXAMS; id++){
       const e = entry(id);
       if(!e){ html += `<button class="row" disabled><span class="num">${id}</span><span class="t"><strong>Examen ${id}</strong><span class="muted" style="font-size:.85rem">Aún no extraído del banco</span></span><span class="chip na">Pendiente</span></button>`; continue; }
-      const s = stats(id); const pct = s.total? s.done/s.total*100 : 0;
-      const chip = s.done===0 ? '<span class="chip new">Nuevo</span>' : s.done<s.total ? `<span class="chip prog">${s.done}/${s.total}</span>` : `<span class="chip done">${Math.round(s.ok/s.total*100)}%</span>`;
-      html += `<button class="row" data-go="${s.done===s.total&&s.total? 'result-'+id : 'exam-'+id}"><span class="num">${id}</span><span class="t"><strong>${esc(e.title)} ${e.sample?'<span class="chip sample">Ejemplo</span>':''}</strong>
-        <span class="mono muted">${s.total} preguntas${s.done? ` · ${s.ok} bien · ${s.bad} mal`:''}</span>
+      const s = stats(id); const pe = store.exams[id]; const att = attemptsOf(pe); const fin = !!(pe && pe.finished);
+      const chip = fin ? `<span class="chip done">${att.slice(-1)[0]?.pct ?? Math.round(s.ok/s.total*100)}%</span>` : s.done===0 ? (att.length?`<span class="chip new">Intento ${att.length+1}</span>`:'<span class="chip new">Nuevo</span>') : s.done<s.total ? `<span class="chip prog">${s.done}/${s.total}</span>` : `<span class="chip done">${Math.round(s.ok/s.total*100)}%</span>`;
+      html += `<button class="row" data-go="${fin || (s.done===s.total&&s.total)? 'result-'+id : 'exam-'+id}"><span class="num">${id}</span><span class="t"><strong>${esc(e.title)} ${e.sample?'<span class="chip sample">Ejemplo</span>':''}</strong>
+        <span class="mono muted">${s.total} preguntas${s.done? ` · ${s.ok} bien · ${s.bad} mal`:''}${att.length? ` · hecho ${att.length} ${att.length===1?'vez':'veces'}`:''}</span>
         <span class="meter"><i class="g" style="width:${s.total?s.ok/s.total*100:0}%"></i><i class="r" style="width:${s.total?s.bad/s.total*100:0}%"></i></span></span>${chip}</button>`;
     }
     html += `</div>`;
@@ -282,6 +283,8 @@ function results(){
   for(const id in store.exams){
     if(+id===REPASO_ID || !cache[id]) continue;
     const p=store.exams[id];
+    const last = attemptsOf(p).slice(-1)[0];
+    if(last && last.res) for(const n in last.res) out[id+':'+n] = last.res[n];
     for(const n in p.checked) out[id+':'+n] = p.checked[n];
   }
   Object.assign(out, store.repasoHist||{});
@@ -350,6 +353,15 @@ async function buildRepasoExam(){
     return {...q, n:i+1, src:ref, from: k==='x' ? 'Pregunta nueva' : `Examen ${k} · P${n}`}; }).filter(Boolean);
   return cache[REPASO_ID] = {id:REPASO_ID, title:'Repaso · '+def.area, questions};
 }
+// termina el examen: corrige lo respondido y guarda la nota como un intento
+function finishExam(id){
+  const ex = cache[id]; const p = prog(id); if(!ex || p.finished) return;
+  for(const q of ex.questions){ if(!p.checked[q.n] && (p.answers[q.n]||[]).length) markChecked(id, q, p); }
+  const s = stats(id, ex); const N = ex.questions.length; const now = Date.now();
+  (p.attempts ||= []).push({at:now, ok:s.ok, total:N, pct:Math.round(s.ok/N*100), res:{...p.checked}});
+  p.finished = now; p.updated = now; save();
+  toast('Examen terminado: intento '+p.attempts.length); renderResult(id);
+}
 function markChecked(id, q, p){
   const r = same(p.answers[q.n]||[], q.correct)?'ok':'bad';
   p.checked[q.n] = r; touch(p, q.n);
@@ -390,6 +402,7 @@ async function renderExam(id){
   const q = exam.questions[p.current-1];
   const sel = p.answers[q.n] || [];
   const checked = !!p.checked[q.n];
+  const locked = checked || !!p.finished;
   const isOk = checked && same(sel, q.correct);
   const s = stats(id, exam);
   const multi = q.multi || q.correct.length>1;
@@ -399,8 +412,9 @@ async function renderExam(id){
   let opts = q.options.map(o => {
     let cls = 'opt' + (multi?' multi':'');
     if(checked){ cls += ' locked'; if(q.correct.includes(o.key)) cls+=' right'; else if(sel.includes(o.key)) cls+=' wrong'; if(q.nota && q.nota.agrees===false && (q.nota.answer||[]).includes(o.key) && !q.correct.includes(o.key)) cls+=' cpick'; }
+    else if(p.finished){ cls += ' locked'; if(sel.includes(o.key)) cls += ' sel'; }
     else if(sel.includes(o.key)) cls += ' sel';
-    return `<label class="${cls}"><input type="${multi?'checkbox':'radio'}" name="opt" value="${esc(o.key)}" ${sel.includes(o.key)?'checked':''} ${checked?'disabled':''}><span class="k">${esc(o.key)}</span><span>${esc(o.text)}${cls.includes('cpick')?' <span class="chip prog">Según Claude</span>':''}${whyFor(o.key)}</span></label>`;
+    return `<label class="${cls}"><input type="${multi?'checkbox':'radio'}" name="opt" value="${esc(o.key)}" ${sel.includes(o.key)?'checked':''} ${locked?'disabled':''}><span class="k">${esc(o.key)}</span><span>${esc(o.text)}${cls.includes('cpick')?' <span class="chip prog">Según Claude</span>':''}${whyFor(o.key)}</span></label>`;
   }).join('');
 
   let fb = '';
@@ -431,10 +445,10 @@ async function renderExam(id){
     </main>
     <nav class="actions"><div class="wrap">
       <button class="btn" data-act="prev" ${p.current===1?'disabled':''} aria-label="Pregunta anterior">‹</button>
-      ${checked
+      ${locked
         ? (p.current<N ? `<button class="btn primary" data-act="next">Siguiente</button>` : `<button class="btn primary" data-go="result-${id}">Ver resultado</button>`)
         : `<button class="btn primary" data-act="check" ${sel.length?'':'disabled'}>Comprobar</button>`}
-      ${checked ? `<button class="btn" data-act="next" ${p.current===N?'disabled':''} aria-label="Pregunta siguiente">›</button>`
+      ${locked ? `<button class="btn" data-act="next" ${p.current===N?'disabled':''} aria-label="Pregunta siguiente">›</button>`
         : (p.current<N ? `<button class="btn" data-act="next">Siguiente ›</button>` : `<button class="btn" data-go="result-${id}">Terminar</button>`)}
     </div></nav>
     ${ui.sheet ? sheetView(id, exam) : ''}`;
@@ -453,7 +467,7 @@ function sheetView(id, exam){
     <div style="display:flex;align-items:center"><h2 style="flex:1">${esc(exam.title)}</h2><button class="iconbtn" data-act="close">Cerrar</button></div>
     <div class="legend"><span style="--c:var(--ok)">Bien</span><span style="--c:var(--bad)">Mal</span><span style="--c:var(--accent)">Sin comprobar</span><span style="--c:var(--warn)">Marcada</span></div>
     <div class="grid">${cells}</div>
-    <div class="confirm"><button class="btn" data-go="result-${id}">Ver resultado</button>
+    <div class="confirm"><button class="btn" data-go="result-${id}">${p.finished||id===REPASO_ID?'Ver resultado':'Terminar examen'}</button>
     ${ui.confirmReset ? `<span>¿Borrar todas las respuestas de este examen?</span><button class="btn danger" data-act="reset-yes">Sí, empezar de cero</button><button class="btn" data-act="reset-no">Cancelar</button>` : `<button class="btn danger" data-act="reset">Empezar de cero</button>`}</div>
   </div></div>`;
 }
@@ -469,15 +483,23 @@ async function renderResult(id){
   const unchecked = exam.questions.filter(q => !p.checked[q.n] && (p.answers[q.n]||[]).length);
   const flagged = exam.questions.filter(q=>p.flagged[q.n]);
   const pct = Math.round(s.ok/N*100);
+  const isRep = id===REPASO_ID; const att = attemptsOf(p); const fin = !isRep && !!p.finished;
+  const cur = fin ? att.slice(-1)[0] : null;
+  const fecha = ts => new Date(ts).toLocaleDateString('es-ES',{day:'numeric',month:'short'});
+  const hist = !isRep && att.length ? `<section><h2>Intentos</h2><div class="list">${att.map((a,i)=>`<div class="row" style="cursor:default"><span class="num">${i+1}</span><span class="t"><strong>Intento ${i+1}</strong><span class="mono muted">${fecha(a.at)} · ${a.ok} de ${a.total} bien</span></span><span class="chip ${a.pct>=70?'done':'prog'}">${a.pct}%</span></div>`).reverse().join('')}</div></section>` : '';
   const list = (qs) => `<div class="list">${qs.map(q=>`<button class="row" data-jump-exam="${id}:${q.n}"><span class="num">${q.n}</span><span class="t"><span style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(q.text)}</span><span class="mono muted">${esc(q.topic||'')}</span></span><span class="iconbtn" aria-hidden="true">›</span></button>`).join('')}</div>`;
   $app.innerHTML = `<header class="bar"><div class="wrap"><button class="iconbtn" data-go="${id===REPASO_ID?'repaso':'home'}">‹ ${id===REPASO_ID?'Repaso':'Exámenes'}</button><h1>${esc(exam.title)} · resultado</h1></div></header>
   <main class="wrap">
+    ${isRep?'':`<p class="mono muted" style="margin:0">${fin?`Intento ${att.length} terminado`:`Intento ${att.length+1} en curso`}</p>`}
     <div class="score"><b style="color:${pct>=70?'var(--ok)':'var(--bad)'}">${pct}%</b><span class="muted">${s.ok} de ${N} bien${pending?` · ${pending-unchecked.length} sin responder${unchecked.length?` · ${unchecked.length} sin corregir`:''}`:''}</span></div>
     <p class="muted" style="margin:0;font-size:.9rem">Google no publica la nota de corte; como referencia orientativa se suele apuntar a un 70% o más en práctica.</p>
-    ${unchecked.length?`<button class="btn primary" data-act="check-all" data-id="${id}">Corregir las ${unchecked.length} respondidas sin comprobar</button>`:''}
-    ${pending?`<button class="btn${unchecked.length?'':' primary'}" data-go="exam-${id}">Seguir con el examen</button>`:''}
+    ${fin ? `<button class="btn primary" data-act="repeat" data-id="${id}">Repetir examen (intento ${att.length+1})</button><button class="btn" data-go="exam-${id}">Revisar respuestas</button>` : `
+    ${!isRep ? `<div class="confirm">${ui.confirmFinish ? `<span>${pending-unchecked.length?`Las ${pending-unchecked.length} preguntas sin responder contarán como falladas. `:''}¿Terminar el examen?</span><button class="btn primary" data-act="finish-yes" data-id="${id}">Sí, terminar</button><button class="btn" data-act="finish-no" data-id="${id}">Cancelar</button>` : `<button class="btn primary" data-act="finish" data-id="${id}">Terminar examen y guardar nota</button>`}</div>` : ''}
+    ${unchecked.length?`<button class="btn${isRep?' primary':''}" data-act="check-all" data-id="${id}">Corregir las ${unchecked.length} respondidas sin comprobar</button>`:''}
+    ${pending?`<button class="btn" data-go="exam-${id}">Seguir con el examen</button>`:''}`}
     ${id===REPASO_ID && store.repasoDef?`<button class="btn primary" data-act="practice" data-area="${esc(store.repasoDef.area)}">Otra tanda de ${esc(store.repasoDef.area)}</button>`:''}
-    <div class="confirm" id="restart-box">${ui.confirmRestart ? `<span>¿Borrar todas tus respuestas de este examen y empezar de cero?</span><button class="btn danger" data-act="restart-yes" data-id="${id}">Sí, empezar de cero</button><button class="btn" data-act="restart-no" data-id="${id}">Cancelar</button>` : `<button class="btn danger" data-act="restart" data-id="${id}">Empezar de cero</button>`}</div>
+    ${hist}
+    ${fin?'':`<div class="confirm" id="restart-box">${ui.confirmRestart ? `<span>¿Borrar todas tus respuestas de este examen y empezar de cero?</span><button class="btn danger" data-act="restart-yes" data-id="${id}">Sí, empezar de cero</button><button class="btn" data-act="restart-no" data-id="${id}">Cancelar</button>` : `<button class="btn danger" data-act="restart" data-id="${id}">Empezar de cero</button>`}</div>`}
     ${wrong.length?`<section><h2>Falladas (${wrong.length})</h2>${list(wrong)}</section>`:''}
     ${flagged.length?`<section><h2>Marcadas (${flagged.length})</h2>${list(flagged)}</section>`:''}
   </main>`;
@@ -489,6 +511,7 @@ function errorView(msg){ return `<main class="wrap"><div class="note-box"><b>No 
 $app.addEventListener('change', e => {
   if(e.target.name!=='opt') return;
   const id = +$app.dataset.exam; const exam = cache[id]; const p = prog(id); const q = exam.questions[p.current-1];
+  if(p.finished){ renderExam(id); return; }
   p.answers[q.n] = [...document.querySelectorAll('#opts input:checked')].map(i=>i.value); touch(p, q.n);
   p.updated = Date.now(); save(); renderExam(id);
 });
@@ -512,12 +535,16 @@ $app.addEventListener('click', async e => {
     case 'check-all': { const cid=+t.dataset.id; const ex=cache[cid]; const pp=prog(cid); for(const q of ex.questions){ if(!pp.checked[q.n] && (pp.answers[q.n]||[]).length) markChecked(cid, q, pp); } pp.updated=Date.now(); save(); renderResult(cid); toast('Respuestas corregidas'); break; }
     case 'logout': logout(); break;
     case 'practice': startPractice(t.dataset.area); break;
+    case 'finish': ui.confirmFinish=true; renderResult(+t.dataset.id); break;
+    case 'finish-no': ui.confirmFinish=false; renderResult(+t.dataset.id); break;
+    case 'finish-yes': { const fid=+t.dataset.id; ui.confirmFinish=false; finishExam(fid); break; }
+    case 'repeat': { const rid=+t.dataset.id; store.exams[rid]=blankProgress(store.exams[rid]); save(); toast('Intento '+(attemptsOf(store.exams[rid]).length+1)); go('exam-'+rid); break; }
     case 'restart': ui.confirmRestart=true; renderResult(+t.dataset.id); break;
     case 'restart-no': ui.confirmRestart=false; renderResult(+t.dataset.id); break;
-    case 'restart-yes': { const rid=+t.dataset.id; store.exams[rid]=blankProgress(); save(); ui.confirmRestart=false; toast('Examen reiniciado'); go('exam-'+rid); break; }
+    case 'restart-yes': { const rid=+t.dataset.id; store.exams[rid]=blankProgress(store.exams[rid]); save(); ui.confirmRestart=false; toast('Examen reiniciado'); go('exam-'+rid); break; }
     case 'reset': ui.sheet=true; ui.confirmReset=true; renderExam(id); break;
     case 'reset-no': ui.sheet=true; ui.confirmReset=false; renderExam(id); break;
-    case 'reset-yes': store.exams[id]=blankProgress(); save(); ui.sheet=false; renderExam(id); toast('Examen reiniciado'); break;
+    case 'reset-yes': store.exams[id]=blankProgress(store.exams[id]); save(); ui.sheet=false; renderExam(id); toast('Examen reiniciado'); break;
     case 'export': {
       const code = btoa(unescape(encodeURIComponent(JSON.stringify(store))));
       const box = document.getElementById('import-box');
@@ -580,6 +607,10 @@ function mergeExam(a, b){
     if(w.flagged && n in w.flagged) out.flagged[n] = w.flagged[n];
     out.t[n] = tw;
   }
+  // intentos terminados: se juntan los de los dos dispositivos (cada uno tiene su hora)
+  const seen = new Map(); for(const x of [...(a.attempts||[]), ...(b.attempts||[])]) seen.set(x.at, x);
+  out.attempts = [...seen.values()].sort((x,y)=>x.at-y.at);
+  const fin = Math.max(a.finished||0, b.finished||0); if(fin && fin >= R) out.finished = fin;
   return out;
 }
 function mergeExams(a, b){
