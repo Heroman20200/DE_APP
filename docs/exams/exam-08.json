@@ -1,0 +1,1867 @@
+{
+ "id": 8,
+ "title": "Examen 8",
+ "source": "https://skillcertpro.com/google-professional-data-engineer-practice-test/8/",
+ "questions": [
+  {
+   "n": 1,
+   "text": "You have Google Cloud Dataflow streaming pipeline running with a Google Cloud Pub/Sub subscription as the source. You need to make an update to the code that will make the new Cloud Dataflow pipeline incompatible with the current version. You do not want to lose any data when making this update. What should you do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Update the current pipeline and use the drain flag."
+    },
+    {
+     "key": "B",
+     "text": "Update the current pipeline and provide the transform mapping JSON object."
+    },
+    {
+     "key": "C",
+     "text": "Create a new pipeline that has the same Cloud Pub/Sub subscription and cancel the old pipeline."
+    },
+    {
+     "key": "D",
+     "text": "Create a new pipeline that has a new Cloud Pub/Sub subscription and cancel the old pipeline."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Dataflow",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Correcto. Si el código nuevo es incompatible no se puede usar --update; se hace drain del pipeline actual (termina lo que tiene en vuelo) y se lanza el nuevo con la misma suscripción, sin perder datos."
+   }
+  },
+  {
+   "n": 2,
+   "text": "A data scientist has created a BigQuery ML model and wants you to build an ML pipeline to serve predictions to a REST API application. The API needs to serve predictions for individual user IDs with a latency of under 100 milliseconds. The following query generates predictions: SELECT predicted_label, user_id FROM ML.PREDICT (MODEL ‘dataset.model‘, table user_features). Which approach should you take to build the ML pipeline?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Add a WHERE clause to the query, and grant the BigQuery Data Viewer role to the application service account."
+    },
+    {
+     "key": "B",
+     "text": "Create a Dataflow pipeline using BigQueryIO to read results from the query. Grant the Dataflow Worker role to the application service account."
+    },
+    {
+     "key": "C",
+     "text": "Create a Dataflow pipeline using BigQueryIO to read predictions for all users from the query. Write the results to Bigtable using BigtableIO. Grant the Bigtable Reader role to the application service account so that the application can read predictions for individual users from Bigtable"
+    },
+    {
+     "key": "D",
+     "text": "Create an Authorized View with the provided query. Share the dataset that contains the view with the application service account."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Bigtable",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Correcto. Para servir en menos de 100 ms por usuario se precalculan las predicciones y se guardan en Bigtable."
+   }
+  },
+  {
+   "n": 3,
+   "text": "You are working on a new Google Cloud pipeline to stream IoT data from Cloud Pub/Sub to BigQuery via Cloud Dataflow. While previewing the data, you noticed that approximately 2% of the data is corrupt. To filter out this corrupt data, what modification should you make to the Cloud Dataflow pipeline (Consider the following options)?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Incorporate a SideInput that returns a Boolean value for corrupt elements."
+    },
+    {
+     "key": "B",
+     "text": "Implement a Partition transform in Cloud Dataflow to separate corrupt data from valid data"
+    },
+    {
+     "key": "C",
+     "text": "Add a GroupByKey transform to Cloud Dataflow to group valid data together and discard corrupt data."
+    },
+    {
+     "key": "D",
+     "text": "Add a ParDo transform within the Cloud Dataflow to discard corrupt elements."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "Dataflow",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Correcto. Un ParDo que descarta los elementos corruptos."
+   }
+  },
+  {
+   "n": 4,
+   "text": "Flowlogistic’s CEO wants rapid insight into their customer base using BigQuery reports. The sales team is overwhelmed by too much data in the tables and is spending a lot of money on queries trying to find what they need.\nWhat should you do to solve this problem in the most cost-effective way?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Export the data into a Google Sheet for virtualization."
+    },
+    {
+     "key": "B",
+     "text": "Create an additional table with only the necessary columns."
+    },
+    {
+     "key": "C",
+     "text": "Create a view on the table to present to the virtualization tool."
+    },
+    {
+     "key": "D",
+     "text": "Create identity and access management (IAM) roles on the appropriate columns, so only they appear in a query."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "BigQuery",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Correcto. Una vista con solo las columnas útiles simplifica los informes y reduce lo escaneado sin duplicar datos."
+   }
+  },
+  {
+   "n": 5,
+   "text": "How can you efficiently deploy a data processing application on Google Kubernetes Engine (GKE), ensuring that containers are launched with the latest available configurations from a container registry, while also ensuring that your GKE nodes have GPUs, local SSDs, and 8 Gbps bandwidth, and you can manage the deployment process?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Use gcloud commands to provision the infrastructure and enable autoscaling of containers on GKE"
+    },
+    {
+     "key": "B",
+     "text": "Use gcloud commands and Compute Engine startup scripts to pull container images and provision the infrastructure"
+    },
+    {
+     "key": "C",
+     "text": "Use Cloud Scheduler and Dataflow to provision the data pipeline and run the job."
+    },
+    {
+     "key": "D",
+     "text": "Use Cloud Build with Terraform build to provision the infrastructure and launch containers with the latest available configurations from the container registry"
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "Infraestructura",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Correcto. Terraform define la infraestructura y Cloud Build despliega con las imágenes más recientes."
+   }
+  },
+  {
+   "n": 6,
+   "text": "Given a dataset of real estate properties and their associated features, including latitude and longitude, and the goal of training a neural network to predict housing prices, what approach should be taken to incorporate the physical dependency of location on price. Which of the following options would be most appropriate for this task?",
+   "options": [
+    {
+     "key": "A",
+     "text": "providing latitude and longitude as input vectors to the neural net"
+    },
+    {
+     "key": "B",
+     "text": "creating a feature cross of latitude and longitude and bucketizing it at the minute level while using L1 regularization during optimization."
+    },
+    {
+     "key": "C",
+     "text": "creating a numeric column from a feature cross of latitude and longitude"
+    },
+    {
+     "key": "D",
+     "text": "creating a feature cross of latitude and longitude and bucketizing it at the minute level while using L2 regularization during optimization?"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "ML",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Correcto. Cruce de lat/long bucketizado con L1 para anular las combinaciones irrelevantes."
+   }
+  },
+  {
+   "n": 7,
+   "text": "You have a platform on your on‑premises environment that generates millions of structured JSON text files totaling 100 GB daily. However, the on‑premises environment cannot be accessed from the public internet. You want to explore and query the platform data using Google Cloud products. What is the recommended solution?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Use the BigQuery Data Transfer Service dataset copy feature to directly transfer all data into BigQuery."
+    },
+    {
+     "key": "B",
+     "text": "Use Cloud Scheduler to transfer the data daily to Cloud Storage, then import the data into BigQuery using the BigQuery Data Transfer Service."
+    },
+    {
+     "key": "C",
+     "text": "Use a Transfer Appliance to transfer the data to Cloud Storage, then import the data into BigQuery using the BigQuery Data Transfer Service."
+    },
+    {
+     "key": "D",
+     "text": "Use Transfer Service for on-premises data to transfer the data to Cloud Storage, then import the data into BigQuery using the BigQuery Data Transfer Service."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "Storage",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Correcto. Transfer Service para datos on-premises usa agentes locales con conexión saliente, sin exponer el entorno."
+   }
+  },
+  {
+   "n": 8,
+   "text": "You have a Dataprep recipe that was created on a sample of data in a BigQuery table. How can you reuse this recipe on a daily basis for new data with the same schema, after a variable load job has completed?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Export the recipe as a Dataprep template, and schedule a job using Cloud Scheduler"
+    },
+    {
+     "key": "B",
+     "text": "Export the Dataprep job as a Dataflow template, and incorporate it into a Cloud Composer job."
+    },
+    {
+     "key": "C",
+     "text": "Use an App Engine cron job to schedule the execution of the Dataprep job"
+    },
+    {
+     "key": "D",
+     "text": "Schedule a Dataprep job using a cron schedule"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Composer",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Correcto. El job de Dataprep como plantilla de Dataflow, lanzado por Composer al terminar la carga."
+   }
+  },
+  {
+   "n": 9,
+   "text": "How can you set up access to BigQuery data for different departments in your company while adhering to the following requirements. 1.Each department should only have access to their data. 2.Each department has one or more leads who should be able to create and update tables for their team. 3.Each department has data analysts who should be able to query but not modify data.?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Create a dataset for each department. Assign the department leads the OWNER role, and assign the data analysts the WRITER role on their dataset."
+    },
+    {
+     "key": "B",
+     "text": "Create a table for each department. Assign the department leads the Owner role, and assign the data analysts the Editor role on the project the table is in."
+    },
+    {
+     "key": "C",
+     "text": "Create a dataset for each department. Assign the department leads the WRITER role, and assign the data analysts the READER role on their dataset."
+    },
+    {
+     "key": "D",
+     "text": "Create a table for each department. Assign the department leads the Editor role, and assign the data analysts the Viewer role on the project the table is in"
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "BigQuery",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Correcto. Dataset por departamento; WRITER para los responsables y READER para los analistas."
+   }
+  },
+  {
+   "n": 10,
+   "text": "How would you design a data processing pipeline that can automatically scale as the load increases, processes messages at least once, and maintains message order within 1-hour windows?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Utilize Apache Kafka to ingest messages and Cloud Dataproc for streaming analysis."
+    },
+    {
+     "key": "B",
+     "text": "Use Apache Kafka for message ingestion and use Cloud Dataflow for streaming analysis."
+    },
+    {
+     "key": "C",
+     "text": "Use Cloud Pub/Sub for message ingestion and Cloud Dataflow for streaming analysis"
+    },
+    {
+     "key": "D",
+     "text": "Use Cloud Pub/Sub for message ingestion and Cloud Dataproc for streaming analysis"
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Dataflow",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Correcto. Pub/Sub + Dataflow: gestionados, autoescalables, al menos una vez y ventanas por tiempo de evento."
+   }
+  },
+  {
+   "n": 11,
+   "text": "You have a TensorFlow machine learning model that is trained on Compute Engine virtual machines (n2‑standard‑32), which takes two days to complete. The model requires custom TensorFlow operations that must run partially on a CPU. What can you do to reduce the training time in a cost‑effective manner?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Upgrade the VM type to e2-standard-32"
+    },
+    {
+     "key": "B",
+     "text": "Use a VM with a GPU hardware accelerator to train the model."
+    },
+    {
+     "key": "C",
+     "text": "Use a VM with a TPU hardware accelerator to train the model."
+    },
+    {
+     "key": "D",
+     "text": "Upgrade the VM type to n2-highmem-32"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "ML",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Correcto. Con ops personalizadas en CPU, la GPU acelera el resto; la TPU no las admite."
+   }
+  },
+  {
+   "n": 12,
+   "text": "How should you manage user permissions for a BigQuery data warehouse with multiple users where each team should only see certain tables based on their team membership?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Create SQL views for each team in the same dataset as the data and grant data viewer access to the SQL views for the users/groups."
+    },
+    {
+     "key": "B",
+     "text": "Create authorized views for each team in the same dataset as the data and grant data viewer access to the authorized views for the users/groups."
+    },
+    {
+     "key": "C",
+     "text": "Grant data viewer access to the users/groups at the table level for each table."
+    },
+    {
+     "key": "D",
+     "text": "Create authorized views for each team in datasets created for each team."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "BigQuery",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Correcto. Vistas autorizadas en un dataset por equipo, cada equipo con acceso solo al suyo."
+   }
+  },
+  {
+   "n": 13,
+   "text": "You are operating a stock trading database and application that retrieves average stock prices for a given company over an adjustable window of time. The database is stored in Cloud Bigtable, with the datetime of the stock trade as the beginning of the row key. The application is experiencing degraded performance as more stocks are added and concurrent users increase. What should you do to improve the performance of the application?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Change the Cloud Bigtable row key syntax to begin with the stock symbol"
+    },
+    {
+     "key": "B",
+     "text": "Change the Cloud Bigtable row key syntax to begin with a random number per second"
+    },
+    {
+     "key": "C",
+     "text": "Use Cloud Dataflow to summarize daily stock trades and store them in an Avro file on Cloud Storage. Update the application to read from both Cloud Storage and Cloud Bigtable to compute the responses"
+    },
+    {
+     "key": "D",
+     "text": "Change the data pipeline to use BigQuery for storing stock trades and update the application"
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Bigtable",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Correcto. La row key debe empezar por el símbolo, no por la fecha, para repartir la carga."
+   }
+  },
+  {
+   "n": 14,
+   "text": "You are tasked with building a storage system to ingest vehicle telemetry data in real-time using Cloud Datastore, while also ensuring the system accounts for long-term data growth and is cost-effective. Additionally, you need to create snapshots of the data periodically to enable point-in-time recovery or cloning a copy of the data to a different environment. You want to archive these snapshots for an extended period. Which two methods can achieve this (Choose two of the following options)?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Develop an application that leverages Cloud Datastore client libraries to read all the entities, treating each entity as a BigQuery table row via BigQuery streaming insert. Assign an export timestamp for each export and attach it as an extra column for each row. Ensure that the BigQuery table is partitioned using the export timestamp column"
+    },
+    {
+     "key": "B",
+     "text": "Use managed export to export the data from Cloud Datastore and import it into a BigQuery table created solely for the export, and then delete the temporary export files"
+    },
+    {
+     "key": "C",
+     "text": "Develop an application that uses Cloud Datastore client libraries to read all the entities and format the exported data into a JSON file. Apply compression before storing the data in Cloud Source Repositories"
+    },
+    {
+     "key": "D",
+     "text": "Use managed export to export the data from Cloud Datastore and store it in a Cloud Storage bucket with Nearline or Coldline storage class"
+    },
+    {
+     "key": "E",
+     "text": "Use managed export to export the data from Cloud Datastore and import it to Cloud Datastore in a separate project under a unique namespace reserved for the export"
+    }
+   ],
+   "correct": [
+    "D",
+    "E"
+   ],
+   "multi": true,
+   "topic": "Firestore/Datastore",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D",
+     "E"
+    ],
+    "note": "Correcto. Exportación gestionada a Nearline/Coldline o importación en otro proyecto."
+   }
+  },
+  {
+   "n": 15,
+   "text": "You have a data pipeline that writes data to Cloud Bigtable using well-designed row keys. You want to monitor your pipeline to determine when to increase the size of you Cloud Bigtable cluster. Which two actions can you take to accomplish this? (Choose two.)",
+   "options": [
+    {
+     "key": "A",
+     "text": "Review Key Visualizer metrics. Increase the size of the Cloud Bigtable cluster when the Read pressure index is above 100."
+    },
+    {
+     "key": "B",
+     "text": "Review Key Visualizer metrics. Increase the size of the Cloud Bigtable cluster when the Write pressure index is above 100."
+    },
+    {
+     "key": "C",
+     "text": "Monitor the latency of write operations. Increase the size of the Cloud Bigtable cluster when there is a sustained increase in write latency."
+    },
+    {
+     "key": "D",
+     "text": "Monitor storage utilization. Increase the size of the Cloud Bigtable cluster when utilization increases above 70% of max capacity."
+    },
+    {
+     "key": "E",
+     "text": "Monitor latency of read operations. Increase the size of the Cloud Bigtable cluster of read operations take longer than 100 ms."
+    }
+   ],
+   "correct": [
+    "C",
+    "D"
+   ],
+   "multi": true,
+   "topic": "Bigtable",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C",
+     "D"
+    ],
+    "note": "Correcto. Se escala cuando la latencia de escritura sube de forma sostenida o el almacenamiento pasa del 70%."
+   }
+  },
+  {
+   "n": 16,
+   "text": "You are in charge of a system that ingests messages from IoT devices globally. Currently, all messages are ingested by a single on‑premises Kafka cluster located in the us‑east region. Due to sporadic spikes in message volume caused by batched messages, it has become difficult and expensive to manage. Which Google Cloud architecture would be recommended for this scenario?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Connect an IoT gateway to Cloud Pub/Sub and use Cloud Dataflow to process the messages."
+    },
+    {
+     "key": "B",
+     "text": "Virtualize a Kafka cluster on Compute Engine in us-east and use Cloud Load Balancing to connect with IoT devices globally"
+    },
+    {
+     "key": "C",
+     "text": "Connect Cloud Dataflow to the Kafka cluster to scale message processing."
+    },
+    {
+     "key": "D",
+     "text": "Use Edge TPUs as sensor devices for storing and transmitting messages."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Pub/Sub",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Correcto. Pub/Sub absorbe los picos globales y Dataflow procesa escalando solo."
+   }
+  },
+  {
+   "n": 17,
+   "text": "What is the most effective way to design a pipeline that generates a globally unique identifier (GUID) for new website users using a service that receives data points and returns a GUID. The pipeline should handle tens of thousands of messages per second and should be multi-threaded to minimize backpressure on the system?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Use HTTP calls to call the service."
+    },
+    {
+     "key": "B",
+     "text": "Batch the job into ten-second increments."
+    },
+    {
+     "key": "C",
+     "text": "Create a new object in the startBundle method of DoFn"
+    },
+    {
+     "key": "D",
+     "text": "Create a static pipeline in the class definition"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Dataflow",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Correcto según la respuesta clásica: agrupar las llamadas al servicio en lotes reduce peticiones y contrapresión."
+   }
+  },
+  {
+   "n": 18,
+   "text": "Which of these is not a supported method of putting data into a partitioned table?",
+   "options": [
+    {
+     "key": "A",
+     "text": "If you have existing data in a separate file for each day, then create a partitioned table and upload each file into the appropriate partition."
+    },
+    {
+     "key": "B",
+     "text": "Run a query to get the records for a specific day from an existing table and for the destination table, specify a partitioned table ending with the day in the format “$YYYYMMDD“."
+    },
+    {
+     "key": "C",
+     "text": "Create a partitioned table and stream new records to it every day."
+    },
+    {
+     "key": "D",
+     "text": "Use ORDER BY to put a table‘s rows into chronological order and then change the table‘s type to “Partitioned“."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "BigQuery",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Correcto. No se puede convertir una tabla normal en particionada cambiando su tipo; hay que crearla particionada."
+   }
+  },
+  {
+   "n": 19,
+   "text": "You work for a bank. You have a labelled dataset that contains information on already granted loan application and whether these applications have been defaulted. You have been asked to train a model to predict default rates for credit applicants.What should you do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Increase the size of the dataset by collecting additional data."
+    },
+    {
+     "key": "B",
+     "text": "Train a linear regression to predict a credit default risk score."
+    },
+    {
+     "key": "C",
+     "text": "Remove the bias from the data and collect applications that have been declined loans."
+    },
+    {
+     "key": "D",
+     "text": "Match loan applicants with their social profiles to enable feature engineering."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "ML",
+   "nota": {
+    "agrees": false,
+    "answer": [
+     "C"
+    ],
+    "note": "Creo que es la C. Solo tienes préstamos ya concedidos, así que el modelo estaría sesgado: nunca ha visto a quien se rechazó. Hay que corregir el sesgo y conseguir datos de solicitudes rechazadas. (En el examen 4 el banco da la C en esta pregunta.)"
+   }
+  },
+  {
+   "n": 20,
+   "text": "How can you efficiently process and load application events published to a Pub/Sub topic into BigQuery, ensuring scalability for large volumes of events, and aggregating them across hourly intervals?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Use a Cloud Function triggered by Pub/Sub to perform data processing every time a new message is published."
+    },
+    {
+     "key": "B",
+     "text": "Schedule a batch Dataflow job to run hourly, pulling available messages from the Pub/Sub topic and performing the necessary aggregations"
+    },
+    {
+     "key": "C",
+     "text": "Use a streaming Dataflow job that reads continuously from the Pub/Sub topic and performs the necessary aggregations using tumbling windows."
+    },
+    {
+     "key": "D",
+     "text": "Schedule a Cloud Function to run hourly, pulling available messages from the Pub/Sub topic and performing the necessary aggregations"
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Dataflow",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Correcto. Dataflow en streaming con ventanas fijas de 1 hora."
+   }
+  },
+  {
+   "n": 21,
+   "text": "What is the best primary key strategy for a new transaction table in Cloud Spanner that stores product sales data, considering performance?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Use the original order identification number from the sales system, which is a monotonically increasing integer, as the primary key."
+    },
+    {
+     "key": "B",
+     "text": "Use the current epoch time as the primary key"
+    },
+    {
+     "key": "C",
+     "text": "Concatenate the product name and the current epoch time as the primary key."
+    },
+    {
+     "key": "D",
+     "text": "Generate a random universally unique identifier number (version 4 UUID) as the primary key"
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "Cloud SQL/Spanner",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Correcto. UUID v4 aleatorio para repartir las escrituras en Spanner."
+   }
+  },
+  {
+   "n": 22,
+   "text": "Imagine you have a requirement to insert data with minute-level resolution from 100,000 different sensors into a BigQuery table. In order to meet real-time analysis needs for aggregated trends, you need the data to be available within 1 minute of ingestion. With the expectation of significant growth in data volume, which of the following options should you choose?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Insert batches of data using the INSERT statement every 60 seconds."
+    },
+    {
+     "key": "B",
+     "text": "Stream sensor data into the BigQuery table using a Cloud Dataflow pipeline"
+    },
+    {
+     "key": "C",
+     "text": "Apply updates to existing data with the MERGE statement every 60 seconds."
+    },
+    {
+     "key": "D",
+     "text": "Load a batch of sensor data using bq load every 60 seconds"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Dataflow",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Correcto. Streaming a BigQuery con Dataflow para tenerlo en menos de 1 minuto."
+   }
+  },
+  {
+   "n": 23,
+   "text": "You‘re working on a deep learning model to predict customer buying behavior on your ecommerce site. Your evaluation shows that the model is overfitting, and you want to improve its accuracy with new data. Which of the following actions should you take?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Increase the size of the training dataset and remove some input features"
+    },
+    {
+     "key": "B",
+     "text": "Increase the size of the training dataset and add more input features"
+    },
+    {
+     "key": "C",
+     "text": "Decrease the size of the training dataset and add more input features"
+    },
+    {
+     "key": "D",
+     "text": "Decrease the size of the training dataset and remove some input features."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "ML",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Correcto. Contra el sobreajuste: más datos de entrenamiento y menos features."
+   }
+  },
+  {
+   "n": 24,
+   "text": "You have historical data covering the last three years in BigQuery and a data pipeline that delivers new data to BigQuery daily. You have noticed that when theData Science team runs a query filtered on a date column and limited to 30““90 days of data, the query scans the entire table. You also noticed that your bill is increasing more quickly than you expected. You want to resolve the issue as cost-effectively as possible while maintaining the ability to conduct SQL queries.What should you do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Re-create the tables using DDL. Partition the tables by a column containing a TIMESTAMP or DATE Type."
+    },
+    {
+     "key": "B",
+     "text": "Recommend that the Data Science team export the table to a CSV file on Cloud Storage and use Cloud Datalab to explore the data by reading the files directly."
+    },
+    {
+     "key": "C",
+     "text": "Modify your pipeline to maintain the last 30““90 days of data in one table and the longer history in a different table to minimize full table scans over the entire history."
+    },
+    {
+     "key": "D",
+     "text": "Write an Apache Beam pipeline that creates a BigQuery table per day. Recommend that the Data Science team use wildcards on the table name suffixes to select the data they need."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "BigQuery",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Correcto. Recrear la tabla particionada por fecha para que las consultas de 30-90 días no lean todo."
+   }
+  },
+  {
+   "n": 25,
+   "text": "You’ve migrated a Hadoop job from an on‑prem cluster to Dataproc and GCS. Your Spark job is a complicated analytical workload that consists of many shuffling operations and initial data are parquet files (on average 200–400 MB size each). You see some degradation in performance after the migration to Dataproc, so you’d like to optimize for it. You need to keep in mind that your organization is very cost‑sensitive, so you’d like to continue using Dataproc on preemptibles (with 2 non‑preemptible workers only) for this workload. What should you do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Increase the size of your parquet files to ensure them to be 1 GB minimum."
+    },
+    {
+     "key": "B",
+     "text": "Switch to TFRecords formats (appr. 200MB per file) instead of parquet files."
+    },
+    {
+     "key": "C",
+     "text": "Switch from HDDs to SSDs, copy initial data from GCS to HDFS, run the Spark job and copy results back to GCS."
+    },
+    {
+     "key": "D",
+     "text": "Switch from HDDs to SSDs, override the preemptible VMs configuration to increase the boot disk size."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Dataproc",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Correcto. Ficheros de al menos 1 GB rinden mejor en Cloud Storage y no añaden coste."
+   }
+  },
+  {
+   "n": 26,
+   "text": "Your Cloud Functions written in Node.js retrieve messages from Cloud Pub/Sub and forward the data to BigQuery. You notice that the message processing rate on the Pub/Sub topic is much higher than expected, and no errors are reported in Cloud Logging.\nWhich two of the following are the most likely causes of this issue? (Choose two.)",
+   "options": [
+    {
+     "key": "A",
+     "text": "The total number of outstanding messages exceeds the 10 MB limit"
+    },
+    {
+     "key": "B",
+     "text": "The subscriber code does not handle runtime errors properly"
+    },
+    {
+     "key": "C",
+     "text": "The subscriber code does not acknowledge the messages it pulls."
+    },
+    {
+     "key": "D",
+     "text": "The publisher throughput quota is too small"
+    },
+    {
+     "key": "E",
+     "text": "The subscriber code is unable to keep up with the message volume."
+    }
+   ],
+   "correct": [
+    "B",
+    "C"
+   ],
+   "multi": true,
+   "topic": "Pub/Sub",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B",
+     "C"
+    ],
+    "note": "Correcto. Errores mal gestionados o mensajes sin ack hacen que Pub/Sub los reenvíe sin que aparezcan errores en los logs."
+   }
+  },
+  {
+   "n": 27,
+   "text": "How can you optimize the performance of a complicated analytical Spark job with shuffling operations and initial data in parquet format (average size 200–400 MB each) after migrating it from an on‑prem Hadoop cluster to Dataproc on GCS, while keeping in mind cost sensitivity?\n\nSpark job currently runs on preemptible VMs with only two non‑preemptible workers.",
+   "options": [
+    {
+     "key": "A",
+     "text": "Change from using HDDs to SSDs, copy initial data from GCS to HDFS, run the Spark job, and copy the results back to GCS."
+    },
+    {
+     "key": "B",
+     "text": "Change from using HDDs to SSDs and modify the configuration of preemptible VMs to increase the boot disk size."
+    },
+    {
+     "key": "C",
+     "text": "Switch from using parquet files to TFRecords formats, which are approximately 200 MB per file."
+    },
+    {
+     "key": "D",
+     "text": "Ensure that the parquet files are at least 1 GB in size."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "Dataproc",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Correcto. Ficheros parquet de al menos 1 GB: mejor rendimiento en Cloud Storage sin coste extra."
+   }
+  },
+  {
+   "n": 28,
+   "text": "What is the most fault-tolerant and cost-effective managed service for migrating an on-premises Apache Hadoop deployment to the cloud for long-running batch jobs?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Install Hadoop and Spark on a 10-node Compute Engine instance group with standard instances. Install the Cloud Storage connector, and store the data in Cloud Storage. Change references in scripts from hdfs:// to gs://"
+    },
+    {
+     "key": "B",
+     "text": "Deploy a Dataproc cluster. Use an SSD persistent disk and 50% preemptible workers. Store data in Cloud Storage, and change references in scripts from hdfs:// to gs://"
+    },
+    {
+     "key": "C",
+     "text": "Install Hadoop and Spark on a 10-node Compute Engine instance group with preemptible instances. Store data in HDFS. Change references in scripts from hdfs:// to gs://"
+    },
+    {
+     "key": "D",
+     "text": "Deploy a Dataproc cluster. Use a standard persistent disk and 50% preemptible workers. Store data in Cloud Storage, and change references in scripts from hdfs:// to gs://"
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "Dataproc",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Correcto. Dataproc gestionado, disco estándar, workers preemptibles y datos en Cloud Storage."
+   }
+  },
+  {
+   "n": 29,
+   "text": "You are developing an application that uses a recommendation engine on Google Cloud. Your solution should display new videos to customers based on past views. Your solution needs to generate labels for the entities in videos that the customer has viewed. Your design must be able to provide very fast filtering suggestions based on data from other customer preferences on several TB of data. What should you do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Build and train a complex classification model with Spark MLlib to generate labels and filter the results. Deploy the models using Cloud Dataproc. Call the model from your application."
+    },
+    {
+     "key": "B",
+     "text": "Build and train a classification model with Spark MLlib to generate labels. Build and train a second classification model with Spark MLlib to filter results to match customer preferences. Deploy the models using Cloud Dataproc. Call the models from your application."
+    },
+    {
+     "key": "C",
+     "text": "Build an application that calls the Cloud Video Intelligence API to generate labels. Store data in Cloud Bigtable, and filter the predicted labels to match the user‘s viewing history to generate preferences."
+    },
+    {
+     "key": "D",
+     "text": "Build an application that calls the Cloud Video Intelligence API to generate labels. Store data in Cloud SQL, and join and filter the predicted labels to match the user‘s viewing history to generate preferences."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "ML",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Correcto. Video Intelligence API genera las etiquetas sin entrenar nada, y Bigtable filtra varios TB con latencia muy baja."
+   }
+  },
+  {
+   "n": 30,
+   "text": "You are designing storage for two relational tables that are part of a 10-TB database on Google Cloud. You want to support transactions that scale horizontally.You also want to optimize data for range queries on non-key columns. What should you do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Use Cloud SQL for storage. Add secondary indexes to support query patterns."
+    },
+    {
+     "key": "B",
+     "text": "Use Cloud SQL for storage. Use Cloud Dataflow to transform data to support query patterns."
+    },
+    {
+     "key": "C",
+     "text": "Use Cloud Spanner for storage. Add secondary indexes to support query patterns."
+    },
+    {
+     "key": "D",
+     "text": "Use Cloud Spanner for storage. Use Cloud Dataflow to transform data to support query patterns."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Cloud SQL/Spanner",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Correcto. Transacciones que escalan horizontalmente: Spanner, con índices secundarios para los rangos."
+   }
+  },
+  {
+   "n": 31,
+   "text": "If you want to create a machine learning model that predicts the price of a particular stock based on its recent price history, what type of estimator should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Unsupervised learning"
+    },
+    {
+     "key": "B",
+     "text": "Regressor"
+    },
+    {
+     "key": "C",
+     "text": "Classifier"
+    },
+    {
+     "key": "D",
+     "text": "Clustering estimator"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "ML",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Correcto. Predecir un precio (valor continuo) es un problema de regresión."
+   }
+  },
+  {
+   "n": 32,
+   "text": "Your company needs to upload their historic data to Cloud Storage. The security rules don‘t allow access from external IPs to their on-premises resources. After an initial upload, they will add new data from existing on-premises applications every day. What should they do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Execute gsutil rsync from the on-premises servers."
+    },
+    {
+     "key": "B",
+     "text": "Use Cloud Dataflow and write the data to Cloud Storage."
+    },
+    {
+     "key": "C",
+     "text": "Write a job template in Cloud Dataproc to perform the data transfer."
+    },
+    {
+     "key": "D",
+     "text": "Install an FTP server on a Compute Engine VM to receive the files and move them to Cloud Storage."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Storage",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Correcto. gsutil rsync desde dentro (conexión saliente) y solo copia lo nuevo."
+   }
+  },
+  {
+   "n": 33,
+   "text": "When running a pipeline that has a BigQuery source, on your local machine, you continue to get permission denied errors. What could be the reason for that?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Your gcloud does not have access to the BigQuery resources"
+    },
+    {
+     "key": "B",
+     "text": "BigQuery cannot be accessed from local machines"
+    },
+    {
+     "key": "C",
+     "text": "You are missing gcloud on your machine"
+    },
+    {
+     "key": "D",
+     "text": "Pipelines cannot be run locally"
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "IAM/Seguridad",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Correcto. En local, el pipeline usa tus credenciales de gcloud; si no tienen acceso a BigQuery, da permiso denegado."
+   }
+  },
+  {
+   "n": 34,
+   "text": "The _________ for Cloud Bigtable makes it possible to use Cloud Bigtable in a Cloud Dataflow pipeline.",
+   "options": [
+    {
+     "key": "A",
+     "text": "Cloud Dataflow connector"
+    },
+    {
+     "key": "B",
+     "text": "DataFlow SDK"
+    },
+    {
+     "key": "C",
+     "text": "BiqQuery API"
+    },
+    {
+     "key": "D",
+     "text": "BigQuery Data Transfer Service"
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Bigtable",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Correcto. El conector de Dataflow para Bigtable (BigtableIO) permite leer y escribir Bigtable desde un pipeline."
+   }
+  },
+  {
+   "n": 35,
+   "text": "Your company is running their first dynamic campaign, serving different offers by analyzing real-time data during the holiday season. The data scientists are collecting terabytes of data that rapidly grows every hour during their 30-day campaign. They are using Google Cloud Dataflow to preprocess the data and collect the feature (signals) data that is needed for the machine learning model in Google Cloud Bigtable. The team is observing suboptimal performance with reads and writes of their initial load of 10 TB of data. They want to improve this performance while minimizing cost. What should they do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Redefine the schema by evenly distributing reads and writes across the row space of the table."
+    },
+    {
+     "key": "B",
+     "text": "The performance issue should be resolved over time as the site of the BigDate cluster is increased."
+    },
+    {
+     "key": "C",
+     "text": "Redesign the schema to use a single row key to identify values that need to be updated frequently in the cluster."
+    },
+    {
+     "key": "D",
+     "text": "Redesign the schema to use row keys based on numeric IDs that increase sequentially per user viewing the offers."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Bigtable",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Correcto. Un esquema que reparte lecturas y escrituras por todo el espacio de claves evita hotspots sin aumentar coste."
+   }
+  },
+  {
+   "n": 36,
+   "text": "What is the recommended way to replicate web application log data from an on-prem Apache Kafka cluster to Google Cloud for analysis in BigQuery and Cloud Storage, without deploying Kafka Connect plugins?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Set up a Kafka cluster on GCE VM instances and configure the on-prem cluster to mirror the topics to the GCE cluster. Then use either a Dataproc cluster or Dataflow job to read from Kafka and write to GCS."
+    },
+    {
+     "key": "B",
+     "text": "Install the Pub/Sub Kafka connector on the on-prem Kafka cluster and configure Pub/Sub as a Source connector. Use a Dataflow job to read from Pub/Sub and write to GCS."
+    },
+    {
+     "key": "C",
+     "text": "Create a Kafka cluster on GCE VM instances with the Pub/Sub Kafka connector configured as a Sink connector. After that, use either a Dataproc cluster or Dataflow job to read from Kafka and write to GCS."
+    },
+    {
+     "key": "D",
+     "text": "Install the Pub/Sub Kafka connector on the on-prem Kafka cluster and configure Pub/Sub as a Sink connector. Use a Dataflow job to read from Pub/Sub and write to GCS"
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Pub/Sub",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Correcto. Mirroring a un Kafka en GCE, sin plugins de Kafka Connect."
+   }
+  },
+  {
+   "n": 37,
+   "text": "You need to automate the execution of a complex data pipeline on Google Cloud that involves multiple Dataproc and Dataflow jobs with interdependencies. The pipeline should run daily, and you prefer to use managed services wherever possible. Which tool should you use to automate the pipeline?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Cloud Composer"
+    },
+    {
+     "key": "B",
+     "text": "Cloud Scheduler"
+    },
+    {
+     "key": "C",
+     "text": "Cloud Functions"
+    },
+    {
+     "key": "D",
+     "text": "Dataproc Workflow Templates"
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Composer",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Correcto. Jobs de Dataproc y Dataflow con dependencias, diarios: Cloud Composer."
+   }
+  },
+  {
+   "n": 38,
+   "text": "How can you address a disk I/O intensive Hadoop job running slowly with Cloud Dataproc in a managed Hadoop system that uses Cloud Storage connector for storing input, output, and intermediary data?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Increase the CPU cores of the virtual machine instances of the Hadoop cluster to scale up networking bandwidth for each instance"
+    },
+    {
+     "key": "B",
+     "text": "Increase the memory allocation of the Hadoop cluster to hold the intermediary data of the slow Hadoop job in memory"
+    },
+    {
+     "key": "C",
+     "text": "Allocate additional network interface cards (NICs), and set up link aggregation in the operating system to use the combined throughput while working with Cloud Storage."
+    },
+    {
+     "key": "D",
+     "text": "Allocate enough persistent disk space to the Hadoop cluster and store the intermediate data of the slow Hadoop job on native Hadoop Distributed File System (HDFS)"
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "Dataproc",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Correcto. Para jobs con mucho I/O, datos intermedios en HDFS sobre disco persistente."
+   }
+  },
+  {
+   "n": 39,
+   "text": "You are tasked with storing and managing transaction data for a large bank with operations across North America. You need a data storage solution that can ensure ACID compliance and provide SQL access to the data. Which of the following options is appropriate?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Use Cloud Spanner to store transaction data and utilize locking read-write transactions"
+    },
+    {
+     "key": "B",
+     "text": "Use Cloud Spanner to store transaction data and enable stale reads to reduce latency"
+    },
+    {
+     "key": "C",
+     "text": "Use Cloud SQL to store transaction data and use federated queries in BigQuery for analysis"
+    },
+    {
+     "key": "D",
+     "text": "Store transaction data in BigQuery and disable the query cache to ensure consistency"
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Cloud SQL/Spanner",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Correcto. Spanner con transacciones de lectura-escritura con bloqueo: ACID y SQL."
+   }
+  },
+  {
+   "n": 40,
+   "text": "You have started a batch job in Dataflow, and it has processed a few elements before suddenly failing and shutting down. You investigate the Dataflow monitoring interface and find errors related to a specific DoFn in your pipeline. Which of the following is the most likely cause of these errors?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Errors in the worker code"
+    },
+    {
+     "key": "B",
+     "text": "Validation of the job"
+    },
+    {
+     "key": "C",
+     "text": "Insufficient permissions"
+    },
+    {
+     "key": "D",
+     "text": "Construction of the pipeline or graph"
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Dataflow",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Correcto. Procesó elementos y falló en un DoFn: error en el código de los workers."
+   }
+  },
+  {
+   "n": 41,
+   "text": "Can you recommend tools for migrating a data warehouse to Google Cloud and ensuring real-time updates to the warehouse from transactional systems. The files being transferred are not large in number but are each 90 GB in size?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Use BigQuery Data Transfer Service for the migration; Pub/Sub and Dataproc for real-time updates"
+    },
+    {
+     "key": "B",
+     "text": "Use gsutil for the migration; Pub/Sub and Dataflow for real-time updates"
+    },
+    {
+     "key": "C",
+     "text": "Use Storage Transfer Service for the migration; Pub/Sub and Cloud Data Fusion for real-time updates"
+    },
+    {
+     "key": "D",
+     "text": "Use gsutil for both the migration and real-time updates"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Storage",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Correcto. gsutil para pocos ficheros grandes y Pub/Sub + Dataflow para el tiempo real."
+   }
+  },
+  {
+   "n": 42,
+   "text": "What are two methods that can be used to denormalize tables in BigQuery?",
+   "options": [
+    {
+     "key": "A",
+     "text": "1) Split table into multiple tables; 2) Use a partitioned table"
+    },
+    {
+     "key": "B",
+     "text": "1) Join tables into one table; 2) Use nested repeated fields"
+    },
+    {
+     "key": "C",
+     "text": "1) Use a partitioned table; 2) Join tables into one table"
+    },
+    {
+     "key": "D",
+     "text": "1) Use nested repeated fields; 2) Use a partitioned table"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "BigQuery",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Correcto. Desnormalizar es unir tablas en una o usar campos anidados y repetidos."
+   }
+  },
+  {
+   "n": 43,
+   "text": "You have a BigQuery table and you run a query with a WHERE clause that filters the data based on a timestamp and ID column. However, after using the bq query “-dry_run“ command, you discover that the query triggers a full scan of the table, even though the filter only selects a small fraction of the data. You want to minimize the amount of data scanned by BigQuery while keeping your SQL queries intact. Which approach should you take?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Recreate the table with a partitioning column and clustering column"
+    },
+    {
+     "key": "B",
+     "text": "Use the LIMIT keyword to reduce the number of rows returned"
+    },
+    {
+     "key": "C",
+     "text": "Create a separate table for each ID"
+    },
+    {
+     "key": "D",
+     "text": "Use the bq query --maximum_bytes_billed flag to restrict the number of bytes billed"
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "BigQuery",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Correcto. Partición y clustering reducen lo escaneado sin tocar las consultas."
+   }
+  },
+  {
+   "n": 44,
+   "text": "An online retailer wants to implement a chatbot to improve their customer service. The chatbot needs to be able to handle both text and voice inquiries, and you want to use a low-code or no-code option to easily train it to provide answers based on keywords. Which of the following options should you choose?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Build a Python application in App Engine using the Cloud Speech-to-Text API."
+    },
+    {
+     "key": "B",
+     "text": "Use Dialogflow for simple queries and the Cloud Speech-to-Text API for complex queries"
+    },
+    {
+     "key": "C",
+     "text": "Build a Python application in a Compute Engine instance using the Cloud Speech-to-Text API."
+    },
+    {
+     "key": "D",
+     "text": "Use Dialogflow to implement the chatbot and define the intents based on the most common queries."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "ML",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Correcto. Dialogflow: low-code, texto y voz, intents a partir de las consultas más comunes."
+   }
+  },
+  {
+   "n": 45,
+   "text": "You have a Cloud Dataproc cluster and you need to deploy additional dependencies to all of its nodes at startup, but company security policies prohibit Cloud Dataproc nodes from accessing the Internet. You have an existing initialization action for this purpose. What should you do to deploy these dependencies?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Install Cloud SQL Proxy on the Cloud Dataproc master"
+    },
+    {
+     "key": "B",
+     "text": "Add the service account used by the Cloud Dataproc cluster to the Network User role using Resource Manager."
+    },
+    {
+     "key": "C",
+     "text": "Store all dependencies in a Cloud Storage bucket located within your VPC security perimeter"
+    },
+    {
+     "key": "D",
+     "text": "Establish an SSH tunnel to provide the Cloud Dataproc cluster with internet access."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Dataproc",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Correcto. Dependencias en un bucket accesible desde la VPC, sin internet."
+   }
+  },
+  {
+   "n": 46,
+   "text": "You are tasked with building a new application that requires scalable collection of continuously arriving data, expected to generate approximately 150 GB of JSON data per day by the end of the year. Your requirements include decoupling the producer from the consumer, cost-efficient storage of raw ingested data which should be stored indefinitely, near real-time SQL query capability, and maintaining at least 2 years of historical data that will be queried with SQL. Which pipeline should you use to meet these requirements?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Create an application that publishes events to Cloud Pub/Sub, and set up Spark jobs on Cloud Dataproc to convert the JSON data to Avro format, stored on HDFS on Persistent Disk"
+    },
+    {
+     "key": "B",
+     "text": "Create an application that publishes events to Cloud Pub/Sub, and set up a Cloud Dataflow pipeline that transforms the JSON event payloads to Avro, writing the data to Cloud Storage and BigQuery"
+    },
+    {
+     "key": "C",
+     "text": "Build an application that writes to a Cloud SQL database to store the data, with periodic exports of the database to write to Cloud Storage and load into BigQuery."
+    },
+    {
+     "key": "D",
+     "text": "Develop an application with an API and a tool to poll the API and write data to Cloud Storage as gzipped JSON files."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Pub/Sub",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Correcto. Pub/Sub, Dataflow a Avro, Cloud Storage para el raw y BigQuery para SQL."
+   }
+  },
+  {
+   "n": 47,
+   "text": "How should you set up a windowed pipeline in DataFlow to compute a moving average of a company‘s stock price every 5 seconds using the past 30 seconds‘ worth of data from Pub/Sub?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Use a sliding window with a duration of 5 seconds and emit results using a trigger of AfterProcessingTime.pastFirstElementInPane().plusDelayOf(Duration.standardSeconds(30))."
+    },
+    {
+     "key": "B",
+     "text": "Use a sliding window with a duration of 30 seconds and a period of 5 seconds and emit results using a trigger of AfterWatermark.pastEndOfWindow()."
+    },
+    {
+     "key": "C",
+     "text": "Use a fixed window with a duration of 30 seconds and emit results using a trigger of AfterWatermark.pastEndOfWindow().plusDelayOf(Duration.standardSeconds(5))."
+    },
+    {
+     "key": "D",
+     "text": "Use a fixed window with a duration of 5 seconds and emit results using a trigger of AfterProcessingTime.pastFirstElementInPane().plusDelayOf(Duration.standardSeconds(30))"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Dataflow",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Correcto. Ventana deslizante de 30 s con periodo de 5 s."
+   }
+  },
+  {
+   "n": 48,
+   "text": "You manage a data pipeline in BigQuery for your analytics platform, where new data is loaded daily and transformed using an ETL pipeline. The ETL pipeline is frequently updated and may produce errors that can remain undetected for up to two weeks. You need to ensure that you can recover from such errors and optimize storage costs for backups. Which approach should you take?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Create separate tables for each month, then duplicate the data in a separate dataset in BigQuery"
+    },
+    {
+     "key": "B",
+     "text": "Create separate tables for each month, then export, compress, and store the data in Cloud Storage"
+    },
+    {
+     "key": "C",
+     "text": "Create separate tables for each month and use snapshot decorators to restore a table to an earlier version before the error occurred"
+    },
+    {
+     "key": "D",
+     "text": "Store all data in a single table, then export and compress the data in Cloud Storage"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "BigQuery",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Correcto. Tablas mensuales exportadas y comprimidas en Cloud Storage; el time travel no llega a 2 semanas."
+   }
+  },
+  {
+   "n": 49,
+   "text": "You are using Dataflow to process data from a Pub/Sub topic and write it to a BigQuery dataset located in the EU. However, during peak periods, your pipeline is experiencing delays due to all three n1-standard-1 workers being at maximum CPU utilization. Which two actions can you take to increase your pipeline‘s performance?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Create a temporary buffer table in Cloud Spanner to write to before transferring to BigQuery"
+    },
+    {
+     "key": "B",
+     "text": "Increase the maximum number of workers in your pipeline"
+    },
+    {
+     "key": "C",
+     "text": "Create a temporary buffer table in Bigtable to write to before transferring to BigQuery"
+    },
+    {
+     "key": "D",
+     "text": "Use a larger instance type for your Dataflow workers"
+    },
+    {
+     "key": "E",
+     "text": "Change the zone of your Dataflow pipeline to run in us-central1"
+    }
+   ],
+   "correct": [
+    "B",
+    "D"
+   ],
+   "multi": true,
+   "topic": "Dataflow",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B",
+     "D"
+    ],
+    "note": "Correcto. Workers al 100%: más workers o workers más grandes."
+   }
+  },
+  {
+   "n": 50,
+   "text": "How can you create a secure queuing system for an online brokerage company‘s high-volume trade processing architecture in Google Cloud, where jobs are triggered and run through the company‘s Python API while minimizing resource usage?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Utilize Cloud Composer to subscribe to a Pub/Sub topic and execute the Python API."
+    },
+    {
+     "key": "B",
+     "text": "Develop an application running on a Compute Engine instance to make a push subscription to the Pub/Sub topic"
+    },
+    {
+     "key": "C",
+     "text": "Implement a Pub/Sub push subscription to trigger a Cloud Function that passes data to the Python API"
+    },
+    {
+     "key": "D",
+     "text": "Create an application that builds a queue in a NoSQL database."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Pub/Sub",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Correcto. Push de Pub/Sub a una Cloud Function: serverless y sin recursos ociosos."
+   }
+  },
+  {
+   "n": 51,
+   "text": "If a company has a hybrid cloud strategy and a complex data pipeline that involves moving data between different cloud providers and leveraging their services, which cloud-native service would be the best option to orchestrate the entire pipeline?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Cloud Dataflow"
+    },
+    {
+     "key": "B",
+     "text": "Cloud Dataproc"
+    },
+    {
+     "key": "C",
+     "text": "Cloud Composer"
+    },
+    {
+     "key": "D",
+     "text": "Cloud Dataprep"
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Composer",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Correcto. Composer orquesta pipelines híbridos y multicloud."
+   }
+  },
+  {
+   "n": 52,
+   "text": "What is the recommended way to ensure high availability in the event of a zone failure when deploying Cloud SQL using MySQL?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Create a Cloud SQL instance in one zone, and create a read replica in another zone within the same region"
+    },
+    {
+     "key": "B",
+     "text": "Create a Cloud SQL instance in one zone, and create a failover replica in another zone within the same region."
+    },
+    {
+     "key": "C",
+     "text": "Create a Cloud SQL instance in one zone, and configure an external read replica in a zone in a different region"
+    },
+    {
+     "key": "D",
+     "text": "Create a Cloud SQL instance in a region, and configure automatic backup to a Cloud Storage bucket in the same region."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Cloud SQL/Spanner",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Correcto. Réplica de failover (HA) en otra zona de la misma región."
+   }
+  },
+  {
+   "n": 53,
+   "text": "You are deploying 10,000 new Internet of Things devices to collect temperature data in your warehouses globally. You need to process, store and analyze these very large datasets in real time. What should you do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Send the data to Google Cloud Datastore and then export to BigQuery."
+    },
+    {
+     "key": "B",
+     "text": "Send the data to Google Cloud Pub/Sub, stream Cloud Pub/Sub to Google Cloud Dataflow, and store the data in Google BigQuery."
+    },
+    {
+     "key": "C",
+     "text": "Send the data to Cloud Storage and then spin up an Apache Hadoop cluster as needed in Google Cloud Dataproc whenever analysis is required."
+    },
+    {
+     "key": "D",
+     "text": "Export logs in batch to Google Cloud Storage and then spin up a Google Cloud SQL instance, import the data from Cloud Storage, and run an analysis as needed."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Pub/Sub",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Correcto. IoT global en tiempo real: Pub/Sub, Dataflow y BigQuery."
+   }
+  },
+  {
+   "n": 54,
+   "text": "Which option should be followed to control access to personally identifiable information (PII) of clients, as mandated by government regulations in the banking industry and required by your company‘s data protection standards, while using Cloud Data Loss Prevention (Cloud DLP) and Google-recommended service accounts?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Assign the required Identity and Access Management (IAM) roles to every employee, and create a single service account to access project resources."
+    },
+    {
+     "key": "B",
+     "text": "Use Cloud Storage to comply with major data protection standards. Use one service account shared by all users"
+    },
+    {
+     "key": "C",
+     "text": "Use Cloud Storage to comply with major data protection standards. Use multiple service accounts attached to IAM groups to grant the appropriate access to each group"
+    },
+    {
+     "key": "D",
+     "text": "Use one service account to access a Cloud SQL database, and use separate service accounts for each human user"
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "IAM/Seguridad",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Correcto según la respuesta clásica: varias cuentas de servicio asociadas a grupos dan acceso granular a la PII."
+   }
+  }
+ ]
+}
