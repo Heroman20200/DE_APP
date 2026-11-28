@@ -46,7 +46,12 @@
      "C",
      "E"
     ],
-    "note": "Más datos, menos features y más regularización reducen el sobreajuste; las otras tres opciones lo empeoran."
+    "note": "Más datos, menos features y más regularización reducen el sobreajuste; las otras tres opciones lo empeoran.",
+    "why": {
+     "B": "Menos ejemplos de entrenamiento aumentan el sobreajuste.",
+     "D": "Más features dan más capacidad al modelo y aumentan el sobreajuste.",
+     "F": "Bajar la regularización aumenta el sobreajuste; hay que subirla."
+    }
    }
   },
   {
@@ -80,7 +85,12 @@
     "answer": [
      "D"
     ],
-    "note": "Data Catalog (hoy Dataplex Catalog) guarda metadatos y etiquetas, como los resultados de un análisis de PII. DLP detecta la PII, pero no es el sitio donde se consultan esos resultados."
+    "note": "Data Catalog (hoy Dataplex Catalog) guarda metadatos y etiquetas, como los resultados de un análisis de PII. DLP detecta la PII, pero no es el sitio donde se consultan esos resultados.",
+    "why": {
+     "A": "Spanner es una base transaccional; no está pensada para metadatos.",
+     "B": "BigQuery puede guardar los datos, pero no es un catálogo de metadatos para buscar resultados.",
+     "C": "DLP detecta la PII, pero no es el sitio donde se guardan y consultan esos resultados."
+    }
    }
   },
   {
@@ -114,7 +124,12 @@
     "answer": [
      "D"
     ],
-    "note": "Bigtable es compatible con la API de HBase y está pensado para escrituras masivas con baja latencia (IoT, series temporales)."
+    "note": "Bigtable es compatible con la API de HBase y está pensado para escrituras masivas con baja latencia (IoT, series temporales).",
+    "why": {
+     "A": "Spanner es relacional; migrar desde HBase obliga a reescribir y es más caro.",
+     "B": "Firestore no está pensado para escrituras masivas de telemetría.",
+     "C": "BigQuery es analítico; no da escrituras de baja latencia."
+    }
    }
   },
   {
@@ -148,7 +163,12 @@
     "answer": [
      "B"
     ],
-    "note": "Cuenta de servicio con roles mínimos y claves gestionadas por Google: no hay claves que descargar ni guardar. Lo ideal es asociar la cuenta de servicio a la VM."
+    "note": "Cuenta de servicio con roles mínimos y claves gestionadas por Google: no hay claves que descargar ni guardar. Lo ideal es asociar la cuenta de servicio a la VM.",
+    "why": {
+     "A": "Una cuenta de Gmail no sirve para autenticar programas, y los grupos no tienen contraseña.",
+     "C": "Descargar claves y guardarlas en Secret Manager añade riesgo; mejor que Google las gestione.",
+     "D": "Usar una cuenta de usuario para programas va contra las buenas prácticas: para eso están las cuentas de servicio."
+    }
    }
   },
   {
@@ -182,7 +202,12 @@
     "answer": [
      "C"
     ],
-    "note": "Mínimo privilegio: una cuenta de servicio que solo lee los ficheros y escribe en BigQuery. Owner sobra y Viewer no puede escribir."
+    "note": "Mínimo privilegio: una cuenta de servicio que solo lee los ficheros y escribe en BigQuery. Owner sobra y Viewer no puede escribir.",
+    "why": {
+     "A": "Restringir el bucket solo a ti impide que el trabajo de Dataproc lea los ficheros.",
+     "B": "Owner da muchísimos más permisos de los necesarios.",
+     "D": "Una cuenta de usuario con rol Viewer no puede escribir en BigQuery y no debe usarse para trabajos automáticos."
+    }
    }
   },
   {
@@ -216,7 +241,12 @@
     "answer": [
      "B"
     ],
-    "note": "Cloud SQL Auth Proxy es la forma recomendada de conectarse: autentica con IAM y cifra la conexión sin tener que gestionar IPs autorizadas ni SSL."
+    "note": "Cloud SQL Auth Proxy es la forma recomendada de conectarse: autentica con IAM y cifra la conexión sin tener que gestionar IPs autorizadas ni SSL.",
+    "why": {
+     "A": "IAM controla quién administra la instancia, pero los usuarios de la base de datos necesitan sus propias credenciales.",
+     "C": "Cloud Identity gestiona usuarios de la organización, no el acceso a la base de datos.",
+     "D": "El cifrado protege los datos, pero no autentica a nadie."
+    }
    }
   },
   {
@@ -250,7 +280,12 @@
     "answer": [
      "A"
     ],
-    "note": "Data Catalog descubre y cataloga automáticamente los metadatos de BigQuery y Cloud Storage, así que los datos se encuentran con una búsqueda."
+    "note": "Data Catalog descubre y cataloga automáticamente los metadatos de BigQuery y Cloud Storage, así que los datos se encuentran con una búsqueda.",
+    "why": {
+     "B": "Data Fusion es ETL, no un catálogo.",
+     "C": "Montar un catálogo propio es justo el trabajo que se quiere evitar.",
+     "D": "Cloud Logging registra eventos; no es un catálogo para buscar datasets."
+    }
    }
   },
   {
@@ -284,7 +319,12 @@
     "answer": [
      "C"
     ],
-    "note": "«Inmediatamente» descarta el job horario, y para PII se usa la API de DLP (servicio gestionado), no un modelo propio. Cloud Function al subir el fichero + DLP."
+    "note": "«Inmediatamente» descarta el job horario, y para PII se usa la API de DLP (servicio gestionado), no un modelo propio. Cloud Function al subir el fichero + DLP.",
+    "why": {
+     "A": "Entrenar un modelo propio es innecesario: DLP ya detecta PII.",
+     "B": "Un modelo propio es innecesario y ejecutarlo cada hora no es inmediato.",
+     "D": "Ejecutarlo cada hora no es inmediato; la función debe dispararse al subir el fichero."
+    }
    }
   },
   {
@@ -318,7 +358,12 @@
     "answer": [
      "B"
     ],
-    "note": "Avro comprimido admite carga en paralelo (gzip no se puede dividir), y dejarlo en Cloud Storage con tablas externas permanentes en BigQuery permite SQL ANSI."
+    "note": "Avro comprimido admite carga en paralelo (gzip no se puede dividir), y dejarlo en Cloud Storage con tablas externas permanentes en BigQuery permite SQL ANSI.",
+    "why": {
+     "A": "También es razonable; el banco prefiere tablas externas sobre Cloud Storage.",
+     "C": "Gzip no se divide, así que no se carga en paralelo.",
+     "D": "Bigtable no admite SQL ANSI y gzip no se carga en paralelo."
+    }
    }
   },
   {
@@ -352,7 +397,12 @@
     "answer": [
      "D"
     ],
-    "note": "Pub/Sub ingiere los eventos de forma global y Dataflow los procesa en streaming usando la marca de tiempo del evento para saber quién pujó primero."
+    "note": "Pub/Sub ingiere los eventos de forma global y Dataflow los procesa en streaming usando la marca de tiempo del evento para saber quién pujó primero.",
+    "why": {
+     "A": "Un fichero compartido con Hadoop es batch y no escala con escrituras concurrentes.",
+     "B": "Un endpoint propio con Cloud SQL no escala bien a nivel global ni procesa streams.",
+     "C": "Consultar bases periódicamente no es tiempo real."
+    }
    }
   },
   {
@@ -386,7 +436,12 @@
     "answer": [
      "A"
     ],
-    "note": "L1 (Lasso) lleva a cero los pesos de las features poco importantes, así que hace selección de features. L2 los reduce pero no los anula."
+    "note": "L1 (Lasso) lleva a cero los pesos de las features poco importantes, así que hace selección de features. L2 los reduce pero no los anula.",
+    "why": {
+     "B": "Backpropagation calcula gradientes; no es regularización.",
+     "C": "Dropout regulariza apagando neuronas, pero no anula los pesos de features concretas.",
+     "D": "L2 reduce los pesos pero casi nunca los deja en cero."
+    }
    }
   },
   {
@@ -420,7 +475,12 @@
     "answer": [
      "D"
     ],
-    "note": "Cloud CDN guarda en caché el contenido estático (vídeos ya grabados) cerca del usuario en todo el mundo, así la latencia es baja estés donde estés."
+    "note": "Cloud CDN guarda en caché el contenido estático (vídeos ya grabados) cerca del usuario en todo el mundo, así la latencia es baja estés donde estés.",
+    "why": {
+     "A": "Nearline es para datos que se leen poco; sirve vídeo con más coste y latencia.",
+     "B": "Firestore es una base de datos, no sirve vídeo.",
+     "C": "Multirregión acerca los datos a un continente, pero no los cachea cerca de cada usuario como una CDN."
+    }
    }
   },
   {
@@ -466,7 +526,12 @@
      "D",
      "E"
     ],
-    "note": "HBase, MongoDB y Cassandra son NoSQL escalables con alta disponibilidad. Redis es un almacén en memoria (no para 100 TB/año), MySQL es relacional y Hive no tiene baja latencia."
+    "note": "HBase, MongoDB y Cassandra son NoSQL escalables con alta disponibilidad. Redis es un almacén en memoria (no para 100 TB/año), MySQL es relacional y Hive no tiene baja latencia.",
+    "why": {
+     "A": "Redis es en memoria: caro para 100 TB al año y no pensado para consultar campos.",
+     "C": "MySQL es relacional y no escala horizontalmente a cientos de TB.",
+     "F": "HDFS con Hive es batch y de alta latencia, no una base NoSQL de baja latencia."
+    }
    }
   },
   {
@@ -500,7 +565,12 @@
     "answer": [
      "B"
     ],
-    "note": "Los Data Access audit logs de BigQuery registran quién lee los datos. Los Admin Activity logs (opción C) solo registran cambios de configuración, no lecturas."
+    "note": "Los Data Access audit logs de BigQuery registran quién lee los datos. Los Admin Activity logs (opción C) solo registran cambios de configuración, no lecturas.",
+    "why": {
+     "A": "Repartir claves de cifrado no deja un registro auditable de quién accede.",
+     "C": "Los Admin Activity logs registran cambios de configuración, no lecturas de datos.",
+     "D": "Construir un servicio propio para registrar accesos es más trabajo y menos fiable que los Data Access logs."
+    }
    }
   },
   {
@@ -540,7 +610,12 @@
      "C",
      "D"
     ],
-    "note": "Una vista en SQL estándar no puede consultar una vista en legacy SQL, así que hay que crearla sobre la tabla events_partitioned. Y una cuenta de servicio para que la conexión ODBC se autentique."
+    "note": "Una vista en SQL estándar no puede consultar una vista en legacy SQL, así que hay que crearla sobre la tabla events_partitioned. Y una cuenta de servicio para que la conexión ODBC se autentique.",
+    "why": {
+     "A": "La vista events está en SQL heredado; hay que crearla sobre la tabla original, no encima de otra vista heredada.",
+     "B": "Copiar los datos a otra tabla duplica almacenamiento y no es lo que necesitan las aplicaciones.",
+     "E": "Los roles IAM se asignan a una identidad; la conexión ODBC necesita una cuenta de servicio."
+    }
    }
   },
   {
@@ -574,7 +649,12 @@
     "answer": [
      "A"
     ],
-    "note": "Vertex AI custom training es gestionado y te deja controlar el código y los hiperparámetros. AutoML los ajusta por ti y las TPUs son hardware, no un servicio de entrenamiento."
+    "note": "Vertex AI custom training es gestionado y te deja controlar el código y los hiperparámetros. AutoML los ajusta por ti y las TPUs son hardware, no un servicio de entrenamiento.",
+    "why": {
+     "B": "Las TPU son hardware, no un servicio gestionado de entrenamiento.",
+     "C": "BigQuery ML permite poco control sobre el modelo y sus hiperparámetros.",
+     "D": "AutoML elige y ajusta el modelo por ti; no deja ajustar hiperparámetros a mano."
+    }
    }
   },
   {
@@ -608,7 +688,12 @@
     "answer": [
      "A"
     ],
-    "note": "En Firestore en modo Datastore, una entidad equivale a una fila y un kind a una tabla. En modo nativo sería un documento."
+    "note": "En Firestore en modo Datastore, una entidad equivale a una fila y un kind a una tabla. En modo nativo sería un documento.",
+    "why": {
+     "B": "Un índice acelera consultas; no equivale a una fila.",
+     "C": "«Interleaved row» no existe en Firestore; el intercalado es un concepto de Spanner.",
+     "D": "Un kind equivale a una tabla, no a una fila."
+    }
    }
   },
   {
@@ -648,7 +733,12 @@
      "C",
      "E"
     ],
-    "note": "Firestore crea automáticamente índices de un solo campo, ascendentes y descendentes. Los índices compuestos los defines tú."
+    "note": "Firestore crea automáticamente índices de un solo campo, ascendentes y descendentes. Los índices compuestos los defines tú.",
+    "why": {
+     "A": "Firestore no crea índices hash.",
+     "B": "Los índices compuestos no se crean solos: los defines tú.",
+     "D": "Los índices compuestos no se crean solos: los defines tú."
+    }
    }
   },
   {
@@ -682,7 +772,12 @@
     "answer": [
      "B"
     ],
-    "note": "La exportación es «gcloud datastore export» (gsutil solo maneja Storage) y --async hace que el comando vuelva enseguida."
+    "note": "La exportación es «gcloud datastore export» (gsutil solo maneja Storage) y --async hace que el comando vuelva enseguida.",
+    "why": {
+     "A": "El comando es de gcloud, no de gsutil.",
+     "C": "El subcomando es export, no backup, y sin --async se queda esperando.",
+     "D": "El comando es de gcloud, no de gsutil, y sin --async se queda esperando."
+    }
    }
   },
   {
@@ -724,7 +819,11 @@
      "C",
      "D"
     ],
-    "note": "Age, isLive y matchesStorageClass son condiciones de lifecycle. No existen condiciones por tamaño ni por tipo de fichero."
+    "note": "Age, isLive y matchesStorageClass son condiciones de lifecycle. No existen condiciones por tamaño ni por tipo de fichero.",
+    "why": {
+     "A": "El tamaño no es una condición del ciclo de vida.",
+     "E": "El tipo de fichero no es una condición del ciclo de vida."
+    }
    }
   },
   {
@@ -758,7 +857,12 @@
     "answer": [
      "C"
     ],
-    "note": "MongoDB es una base de datos de documentos y Firestore es el servicio gestionado de documentos de Google (incluso tiene compatibilidad con MongoDB)."
+    "note": "MongoDB es una base de datos de documentos y Firestore es el servicio gestionado de documentos de Google (incluso tiene compatibilidad con MongoDB).",
+    "why": {
+     "A": "BigQuery es analítico, no una base para la aplicación.",
+     "B": "Cloud SQL es relacional: habría que rediseñar el modelo de documentos.",
+     "D": "Bigtable es clave-valor de columnas anchas, no una base de documentos."
+    }
    }
   },
   {
@@ -792,7 +896,12 @@
     "answer": [
      "D"
     ],
-    "note": "DLP detecta la PII y Data Catalog guarda las etiquetas de metadatos. Compute Engine no es un servicio gestionado para esto."
+    "note": "DLP detecta la PII y Data Catalog guarda las etiquetas de metadatos. Compute Engine no es un servicio gestionado para esto.",
+    "why": {
+     "A": "Compute Engine no detecta PII ni es un servicio gestionado para esto.",
+     "B": "Firestore no detecta PII.",
+     "C": "Compute Engine no es un servicio gestionado para esto y no etiqueta metadatos."
+    }
    }
   },
   {
@@ -826,7 +935,12 @@
     "answer": [
      "A"
     ],
-    "note": "Según la versión clásica de esta pregunta: Storage Transfer Service lleva ficheros a Cloud Storage y un bucket multirregional sirve a equipos globales. BigQuery Data Transfer Service carga en BigQuery, no en Cloud Storage."
+    "note": "Según la versión clásica de esta pregunta: Storage Transfer Service lleva ficheros a Cloud Storage y un bucket multirregional sirve a equipos globales. BigQuery Data Transfer Service carga en BigQuery, no en Cloud Storage.",
+    "why": {
+     "B": "Un bucket regional no es lo mejor para equipos repartidos por todo el mundo.",
+     "C": "BigQuery Data Transfer Service carga en BigQuery, no copia ficheros a un bucket.",
+     "D": "BigQuery Data Transfer Service carga en BigQuery, no copia ficheros a un bucket."
+    }
    }
   },
   {
@@ -860,7 +974,12 @@
     "answer": [
      "D"
     ],
-    "note": "Creo que es la D. En Beam, agrupar (GroupByKey) un PCollection sin límites con la ventana global y el trigger por defecto da error al construir el pipeline. Pub/Sub ya asigna marcas de tiempo, así que la A no explica el fallo."
+    "note": "Creo que es la D. En Beam, agrupar (GroupByKey) un PCollection sin límites con la ventana global y el trigger por defecto da error al construir el pipeline. Pub/Sub ya asigna marcas de tiempo, así que la A no explica el fallo.",
+    "why": {
+     "A": "Pub/Sub asigna marcas de tiempo automáticamente; no es la causa del fallo.",
+     "B": "Sin triggers para datos tardíos se pierden datos, pero el trabajo no falla.",
+     "C": "Es al revés: falla porque se usa la ventana global, sin una ventana no global."
+    }
    }
   },
   {
@@ -894,7 +1013,12 @@
     "answer": [
      "A"
     ],
-    "note": "Creo que es la A. Esta pregunta clásica se responde con Pig Latin: permite guardar resultados intermedios (checkpoints) y dividir el flujo en ramas fácilmente. Con MapReduce se puede, pero tendrías que programarlo todo a mano."
+    "note": "Creo que es la A. Esta pregunta clásica se responde con Pig Latin: permite guardar resultados intermedios (checkpoints) y dividir el flujo en ramas fácilmente. Con MapReduce se puede, pero tendrías que programarlo todo a mano.",
+    "why": {
+     "B": "Hive no permite controlar checkpoints ni dividir el pipeline paso a paso.",
+     "C": "MapReduce en Java exige mucho código para lo que Pig hace con poco.",
+     "D": "MapReduce en Python exige mucho código para lo que Pig hace con poco."
+    }
    }
   },
   {
@@ -928,7 +1052,12 @@
     "answer": [
      "A"
     ],
-    "note": "Creo que es la A. Series temporales que se actualizan a menudo, datos en streaming y jobs de Hadoop apuntan a Bigtable (API de HBase, escrituras rápidas). BigQuery no está pensado para actualizaciones frecuentes de filas."
+    "note": "Creo que es la A. Series temporales que se actualizan a menudo, datos en streaming y jobs de Hadoop apuntan a Bigtable (API de HBase, escrituras rápidas). BigQuery no está pensado para actualizaciones frecuentes de filas.",
+    "why": {
+     "B": "BigQuery no está pensado para actualizaciones frecuentes ni para ejecutar trabajos Hadoop.",
+     "C": "Cloud Storage no admite actualizaciones frecuentes de series temporales.",
+     "D": "Datastore no está pensado para series temporales masivas ni para Hadoop."
+    }
    }
   },
   {
@@ -962,7 +1091,12 @@
     "answer": [
      "B"
     ],
-    "note": "Los esquemas de Pub/Sub (Avro o Protocol Buffers) se asocian al topic y validan cada mensaje al publicarlo. Las suscripciones no llevan esquema."
+    "note": "Los esquemas de Pub/Sub (Avro o Protocol Buffers) se asocian al topic y validan cada mensaje al publicarlo. Las suscripciones no llevan esquema.",
+    "why": {
+     "A": "Reformatear al leer no impide que entren mensajes mal formados en el topic.",
+     "C": "Una función no puede interceptar la escritura en Pub/Sub; para eso están los esquemas.",
+     "D": "Los esquemas se asignan al topic, no a la suscripción."
+    }
    }
   },
   {
@@ -996,7 +1130,12 @@
     "answer": [
      "C"
     ],
-    "note": "Un rol personalizado con solo los permisos necesarios aplica el principio de mínimo privilegio."
+    "note": "Un rol personalizado con solo los permisos necesarios aplica el principio de mínimo privilegio.",
+    "why": {
+     "A": "Los grupos no tienen permisos propios, y el «máximo privilegio» no es un principio de seguridad.",
+     "B": "Owner da muchísimos permisos de más.",
+     "D": "Los tres roles dan permisos de más."
+    }
    }
   },
   {
@@ -1030,7 +1169,12 @@
     "answer": [
      "D"
     ],
-    "note": "Es hotspotting: una row key que empieza por la marca de tiempo manda las escrituras seguidas al mismo nodo. Solución: poner delante el id del dispositivo, un hash o un salt."
+    "note": "Es hotspotting: una row key que empieza por la marca de tiempo manda las escrituras seguidas al mismo nodo. Solución: poner delante el id del dispositivo, un hash o un salt.",
+    "why": {
+     "A": "La replicación no decide qué nodo recibe las escrituras.",
+     "B": "El número de columnas no concentra las escrituras en un nodo.",
+     "C": "Bigtable no usa balanceadores de carga de GCP delante."
+    }
    }
   },
   {
@@ -1064,7 +1208,12 @@
     "answer": [
      "B"
     ],
-    "note": "Un side input da a un DoFn datos adicionales (por ejemplo una tabla de consulta) cada vez que procesa un elemento."
+    "note": "Un side input da a un DoFn datos adicionales (por ejemplo una tabla de consulta) cada vez que procesa un elemento.",
+    "why": {
+     "A": "Una ventana agrupa elementos por tiempo; no añade datos externos.",
+     "C": "Partition divide una PCollection en varias; no aporta datos extra.",
+     "D": "El watermark mide el progreso del tiempo de evento; no aporta datos."
+    }
    }
   },
   {
@@ -1098,7 +1247,12 @@
     "answer": [
      "B"
     ],
-    "note": "Bigtable es compatible con la API de HBase, así que los programas casi no cambian."
+    "note": "Bigtable es compatible con la API de HBase, así que los programas casi no cambian.",
+    "why": {
+     "A": "Spanner no es compatible con la API de HBase.",
+     "C": "BigQuery no es compatible con la API de HBase.",
+     "D": "Dataflow procesa datos; no es una base de datos."
+    }
    }
   },
   {
@@ -1132,7 +1286,12 @@
     "answer": [
      "C"
     ],
-    "note": "Las columnas que se leen juntas van en la misma column family. Bigtable no tiene índices secundarios y solo hay una row key por fila."
+    "note": "Las columnas que se leen juntas van en la misma column family. Bigtable no tiene índices secundarios y solo hay una row key por fila.",
+    "why": {
+     "A": "Una tabla por grupo obliga a varias lecturas para una misma entidad.",
+     "B": "Una fila solo tiene una clave; no se definen claves por grupo.",
+     "D": "Bigtable no tiene índices secundarios."
+    }
    }
   },
   {
@@ -1166,7 +1325,12 @@
     "answer": [
      "D"
     ],
-    "note": "El modelo de documentos tiene esquema flexible: puedes añadir nuevos tipos de objetos sin migrar el esquema. Estrella y copo de nieve son para analítica."
+    "note": "El modelo de documentos tiene esquema flexible: puedes añadir nuevos tipos de objetos sin migrar el esquema. Estrella y copo de nieve son para analítica.",
+    "why": {
+     "A": "El modelo en red es antiguo y rígido.",
+     "B": "El esquema en copo de nieve es un esquema en estrella normalizado: igual de rígido.",
+     "C": "El esquema en estrella es para almacenes analíticos y es rígido."
+    }
    }
   },
   {
@@ -1200,7 +1364,12 @@
     "answer": [
      "B"
     ],
-    "note": "Ficheros grandes en un formato propio (no tabular) van a Cloud Storage, que es barato y Dataflow lo lee directamente."
+    "note": "Ficheros grandes en un formato propio (no tabular) van a Cloud Storage, que es barato y Dataflow lo lee directamente.",
+    "why": {
+     "A": "Bigtable es caro e innecesario para ficheros que se procesan por lotes.",
+     "C": "Firestore no está pensado para guardar ficheros grandes.",
+     "D": "BigQuery es para datos tabulares; los FASTQ en bruto van mejor como ficheros."
+    }
    }
   },
   {
@@ -1234,7 +1403,12 @@
     "answer": [
      "A"
     ],
-    "note": "La clave CMEK se indica al crear el clúster: gcloud dataproc clusters create ... --gce-pd-kms-key. El orden es siempre gcloud servicio recurso acción."
+    "note": "La clave CMEK se indica al crear el clúster: gcloud dataproc clusters create ... --gce-pd-kms-key. El orden es siempre gcloud servicio recurso acción.",
+    "why": {
+     "B": "El orden correcto es gcloud dataproc clusters create.",
+     "C": "El subcomando kms no existe; la clave se pasa al crear el clúster.",
+     "D": "El orden es incorrecto y el subcomando kms no existe."
+    }
    }
   },
   {
@@ -1268,7 +1442,12 @@
     "answer": [
      "C"
     ],
-    "note": "Si precisión y recall son bajos, el modelo no está aprendiendo bien (subajuste). Más datos de entrenamiento ayudan. Dropout, L1 y L2 combaten el sobreajuste, que es el problema contrario."
+    "note": "Si precisión y recall son bajos, el modelo no está aprendiendo bien (subajuste). Más datos de entrenamiento ayudan. Dropout, L1 y L2 combaten el sobreajuste, que es el problema contrario.",
+    "why": {
+     "A": "Dropout combate el sobreajuste; si el modelo no aprende, empeora.",
+     "B": "L1 combate el sobreajuste; no ayuda a un modelo que no aprende.",
+     "D": "L2 combate el sobreajuste; no ayuda a un modelo que no aprende."
+    }
    }
   },
   {
@@ -1302,7 +1481,12 @@
     "answer": [
      "A"
     ],
-    "note": "Con tablas intercaladas (interleaved), las líneas de pedido se guardan físicamente junto a su pedido, así el join padre-hijo es mucho más rápido."
+    "note": "Con tablas intercaladas (interleaved), las líneas de pedido se guardan físicamente junto a su pedido, así el join padre-hijo es mucho más rápido.",
+    "why": {
+     "B": "Bigtable no hace joins.",
+     "C": "«Interleaved hashes» no existe; lo que existe son tablas intercaladas.",
+     "D": "Volver a Cloud SQL no escala y pierde lo que aporta Spanner."
+    }
    }
   },
   {
@@ -1336,7 +1520,12 @@
     "answer": [
      "A"
     ],
-    "note": "Al quitar nodos se pierden los datos de shuffle que guardaban. Se evita con graceful decommissioning o con trabajadores secundarios / Enhanced Flexibility Mode."
+    "note": "Al quitar nodos se pierden los datos de shuffle que guardaban. Se evita con graceful decommissioning o con trabajadores secundarios / Enhanced Flexibility Mode.",
+    "why": {
+     "B": "Un problema de permisos daría errores de acceso constantes, no intermitentes.",
+     "C": "Añadir nodos no hace perder datos.",
+     "D": "Usar Cloud Storage es lo recomendado y no causa este error."
+    }
    }
   },
   {
@@ -1372,7 +1561,11 @@
      "B",
      "C"
     ],
-    "note": "Las vistas materializadas cuestan por el almacenamiento que ocupan y por el procesamiento de cada refresco."
+    "note": "Las vistas materializadas cuestan por el almacenamiento que ocupan y por el procesamiento de cada refresco.",
+    "why": {
+     "A": "Los tipos de datos no cambian el coste de forma relevante.",
+     "D": "El número de lectores no cuesta nada por sí mismo; se paga por las consultas."
+    }
    }
   },
   {
@@ -1406,7 +1599,12 @@
     "answer": [
      "A"
     ],
-    "note": "Para el examen. Exportar a Cloud Storage con retention policy bloqueada impide borrarlos antes de tiempo, y la lifecycle policy los borra a los 3 años. Bigtable no tiene retention locks."
+    "note": "Para el examen. Exportar a Cloud Storage con retention policy bloqueada impide borrarlos antes de tiempo, y la lifecycle policy los borra a los 3 años. Bigtable no tiene retention locks.",
+    "why": {
+     "B": "Bigtable no tiene políticas de retención bloqueadas ni de ciclo de vida.",
+     "C": "Cloud Logging no ofrece un bloqueo de retención que impida borrar los logs, como pide la normativa.",
+     "D": "Cloud Monitoring guarda métricas, no logs de auditoría."
+    }
    }
   },
   {
@@ -1440,7 +1638,12 @@
     "answer": [
      "C"
     ],
-    "note": "Antes de escribir el ETL hay que perfilar los datos de origen: rangos, distribuciones, nulos e inválidos. Así sabes cuánto problema hay."
+    "note": "Antes de escribir el ETL hay que perfilar los datos de origen: rangos, distribuciones, nulos e inválidos. Así sabes cuánto problema hay.",
+    "why": {
+     "A": "Depender de otros equipos no da una visión fiable ni homogénea de la calidad.",
+     "B": "Cargar todo sin evaluar antes no dice cuál es el alcance del problema.",
+     "D": "Cargar primero en el almacén es justo lo que se quiere evitar."
+    }
    }
   },
   {
@@ -1474,7 +1677,12 @@
     "answer": [
      "B"
     ],
-    "note": "BI Engine es la capa de análisis en memoria de BigQuery. Memorystore es una caché para aplicaciones, no para análisis."
+    "note": "BI Engine es la capa de análisis en memoria de BigQuery. Memorystore es una caché para aplicaciones, no para análisis.",
+    "why": {
+     "A": "Memorystore es una caché para aplicaciones, no un motor de análisis en memoria.",
+     "C": "Memorystore no es una capa de análisis de BigQuery.",
+     "D": "BI Engine acelera BigQuery, no Bigtable."
+    }
    }
   },
   {
@@ -1508,7 +1716,12 @@
     "answer": [
      "D"
     ],
-    "note": "DLP tiene análisis de riesgo de reidentificación (k-anonimato, l-diversidad...) con cuasi-identificadores. No existe un infotype de reidentificación."
+    "note": "DLP tiene análisis de riesgo de reidentificación (k-anonimato, l-diversidad...) con cuasi-identificadores. No existe un infotype de reidentificación.",
+    "why": {
+     "A": "Contar ocurrencias no mide el riesgo de reidentificación.",
+     "B": "No existe un infotype de reidentificación.",
+     "C": "Un modelo propio es innecesario: DLP ya lo calcula."
+    }
    }
   },
   {
@@ -1542,7 +1755,12 @@
     "answer": [
      "D"
     ],
-    "note": "Algunos UUID (v1, v7) son secuenciales porque llevan la marca de tiempo, así que concentran las escrituras. Hace falta uno aleatorio (v4)."
+    "note": "Algunos UUID (v1, v7) son secuenciales porque llevan la marca de tiempo, así que concentran las escrituras. Hace falta uno aleatorio (v4).",
+    "why": {
+     "A": "La longitud del nombre de columna no causa hotspots.",
+     "B": "Las familias de columnas no deciden en qué nodo se escribe.",
+     "C": "Bigtable no tiene índices secundarios."
+    }
    }
   },
   {
@@ -1576,7 +1794,12 @@
     "answer": [
      "A"
     ],
-    "note": "Gcloud functions deploy con --trigger-topic despliega una función que se dispara con cada mensaje del topic."
+    "note": "Gcloud functions deploy con --trigger-topic despliega una función que se dispara con cada mensaje del topic.",
+    "why": {
+     "B": "Ese comando no existe y no despliega funciones.",
+     "C": "Ese comando no existe; los mensajes se leen desde una suscripción.",
+     "D": "Publica un mensaje en un topic; no despliega nada."
+    }
    }
   },
   {
@@ -1610,7 +1833,12 @@
     "answer": [
      "C"
     ],
-    "note": "Transacciones que escalan horizontalmente = Spanner, y para consultas por rango sobre columnas que no son clave se usan índices secundarios."
+    "note": "Transacciones que escalan horizontalmente = Spanner, y para consultas por rango sobre columnas que no son clave se usan índices secundarios.",
+    "why": {
+     "A": "Cloud SQL no escala horizontalmente las transacciones.",
+     "B": "Cloud SQL no escala horizontalmente, y Dataflow no resuelve los patrones de consulta.",
+     "D": "Dataflow no sustituye a los índices secundarios para consultas por rango."
+    }
    }
   },
   {
@@ -1644,7 +1872,12 @@
     "answer": [
      "A"
     ],
-    "note": "Sin experiencia en ML y con prisa, una API preentrenada. El análisis de entidades saca los temas del texto; el de sentimiento solo dice si el tono es positivo o negativo."
+    "note": "Sin experiencia en ML y con prisa, una API preentrenada. El análisis de entidades saca los temas del texto; el de sentimiento solo dice si el tono es positivo o negativo.",
+    "why": {
+     "B": "El análisis de sentimiento da positivo o negativo, no etiquetas de tema.",
+     "C": "Entrenar un modelo propio exige experiencia en ML y tiempo que no tienen.",
+     "D": "Entrenar un modelo propio y gestionar Kubernetes exige experiencia y tiempo que no tienen."
+    }
    }
   },
   {
@@ -1678,7 +1911,12 @@
     "answer": [
      "D"
     ],
-    "note": "«La última hora» en todo momento es una ventana deslizante (por ejemplo de 1 h que avanza cada minuto). Las fijas solo miran bloques de hora cerrados."
+    "note": "«La última hora» en todo momento es una ventana deslizante (por ejemplo de 1 h que avanza cada minuto). Las fijas solo miran bloques de hora cerrados.",
+    "why": {
+     "A": "Las ventanas fijas solo evalúan al final de cada hora, no «la última hora» de forma continua.",
+     "B": "Las «concurrent windows» no existen en Beam.",
+     "C": "Las ventanas de sesión dependen de los huecos de actividad, no de una hora fija."
+    }
    }
   },
   {
@@ -1712,7 +1950,12 @@
     "answer": [
      "A"
     ],
-    "note": "Una vista autorizada muestra solo el agregado sin dar acceso a las tablas originales y sin copiar datos."
+    "note": "Una vista autorizada muestra solo el agregado sin dar acceso a las tablas originales y sin copiar datos.",
+    "why": {
+     "B": "Una vista normal en otro dataset no da acceso sin permisos sobre los datos originales; tiene que estar autorizada.",
+     "C": "Una tabla con los agregados duplica almacenamiento y hay que mantenerla actualizada.",
+     "D": "Dar dataViewer sobre el dataset expone los datos de cada usuario."
+    }
    }
   },
   {
@@ -1746,7 +1989,12 @@
     "answer": [
      "B"
     ],
-    "note": "Necesita transacciones (OLTP) y SQL para la herramienta de BI en una sola base de datos: Cloud SQL. BigQuery no es para transacciones de clientes."
+    "note": "Necesita transacciones (OLTP) y SQL para la herramienta de BI en una sola base de datos: Cloud SQL. BigQuery no es para transacciones de clientes.",
+    "why": {
+     "A": "BigQuery es analítico; no sirve para las transacciones de la tienda.",
+     "C": "Bigtable no tiene transacciones entre filas ni SQL para herramientas de BI.",
+     "D": "Datastore no se conecta bien a herramientas de BI con SQL."
+    }
    }
   },
   {
@@ -1780,7 +2028,12 @@
     "answer": [
      "C"
     ],
-    "note": "Los datos se quedan en Cloud Storage (otros motores pueden leerlos) y las tablas externas permanentes se comparten entre muchos usuarios. Las temporales solo sirven para una consulta."
+    "note": "Los datos se quedan en Cloud Storage (otros motores pueden leerlos) y las tablas externas permanentes se comparten entre muchos usuarios. Las temporales solo sirven para una consulta.",
+    "why": {
+     "A": "Bigtable es caro para esto y la shell de HBase no sirve para agregados.",
+     "B": "Pasar los datos a Bigtable es caro e innecesario: los usuarios quieren consultar Cloud Storage.",
+     "D": "Las tablas temporales hay que redefinirlas en cada consulta; las permanentes las comparten todos."
+    }
    }
   }
  ]
