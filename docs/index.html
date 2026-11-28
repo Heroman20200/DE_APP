@@ -85,6 +85,11 @@ main{padding-block:20px 120px;display:flex;flex-direction:column;gap:20px}
 .opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
 .opt.wrong .k{background:var(--bad);border-color:var(--bad);color:var(--surface)}
 .opt.locked{cursor:default}
+.fb .ans{display:flex;flex-wrap:wrap;gap:4px 18px}
+.agree{border-radius:8px;padding:10px 12px;font-size:.92rem}
+.agree.yes{background:var(--ok-soft);color:var(--ok)}
+.agree.no{background:var(--warn-soft);color:var(--warn)}
+.why{display:block;margin-top:6px;font-size:.86rem;color:var(--muted)}
 .opt.cpick{border-style:dashed;border-color:var(--warn)}
 .fb{border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:12px;border:1px solid var(--line);background:var(--surface)}
 .fb .verdict{font-family:var(--f-display);font-weight:700;font-size:1.15rem}
@@ -258,22 +263,27 @@ async function renderExam(id){
   const s = stats(id, exam);
   const multi = q.multi || q.correct.length>1;
 
+  const whyMap = (q.nota && (q.nota.why || q.nota.why_not)) || {};
+  const whyFor = k => (checked && whyMap[k]) ? `<span class="why">${esc(whyMap[k])}</span>` : '';
   let opts = q.options.map(o => {
     let cls = 'opt' + (multi?' multi':'');
     if(checked){ cls += ' locked'; if(q.correct.includes(o.key)) cls+=' right'; else if(sel.includes(o.key)) cls+=' wrong'; if(q.nota && q.nota.agrees===false && (q.nota.answer||[]).includes(o.key) && !q.correct.includes(o.key)) cls+=' cpick'; }
     else if(sel.includes(o.key)) cls += ' sel';
-    return `<label class="${cls}"><input type="${multi?'checkbox':'radio'}" name="opt" value="${esc(o.key)}" ${sel.includes(o.key)?'checked':''} ${checked?'disabled':''}><span class="k">${esc(o.key)}</span><span>${esc(o.text)}${cls.includes('cpick')?' <span class="chip prog">Según Claude</span>':''}</span></label>`;
+    return `<label class="${cls}"><input type="${multi?'checkbox':'radio'}" name="opt" value="${esc(o.key)}" ${sel.includes(o.key)?'checked':''} ${checked?'disabled':''}><span class="k">${esc(o.key)}</span><span>${esc(o.text)}${cls.includes('cpick')?' <span class="chip prog">Según Claude</span>':''}${whyFor(o.key)}</span></label>`;
   }).join('');
 
   let fb = '';
   if(checked){
     const c = q.nota || {};
     const agrees = c.agrees !== false;
+    const note = String(c.note || '').replace(/^\s*(in)?correct[oa]?\s*[.:,;!-]*\s*/i, '');
+    const claudeAns = (c.answer && c.answer.length) ? c.answer : q.correct;
     fb = `<div class="fb ${isOk?'ok':'bad'}" id="fb">
-      <div class="verdict">${isOk?'Correcto':'Incorrecto'}</div>
-      <div>Respuesta del banco: <b class="mono">${q.correct.map(esc).join(', ')}</b>${sel.length?` · tu respuesta: <span class="mono">${sel.map(esc).join(', ')}</span>`:''}</div>
-      <div class="expl"><div class="who">Explicación de Claude ${agrees?'<span class="chip done">Coincide con el banco</span>':`<span class="chip prog">Claude cree que es ${esc((c.answer||[]).join(', '))}</span>`}</div>
-      <p>${esc(c.note || 'Sin explicación todavía.')}</p></div></div>`;
+      <div class="verdict">${isOk?'✓ Has acertado':'✗ Has fallado'}</div>
+      <div class="ans"><span>Tu respuesta: <b class="mono">${sel.map(esc).join(', ')||'-'}</b></span><span>Respuesta del banco: <b class="mono">${q.correct.map(esc).join(', ')}</b></span></div>
+      <div class="agree ${agrees?'yes':'no'}">${agrees?'Claude está de acuerdo con el banco':`Claude no está de acuerdo con el banco: cree que es la <b class="mono">${esc(claudeAns.join(', '))}</b>`}</div>
+      <div class="expl"><div class="who">Explicación de Claude</div>
+      <p>${esc(note || 'Sin explicación todavía.')}</p></div></div>`;
   }
 
   $app.innerHTML = `<header class="bar"><div class="wrap">
