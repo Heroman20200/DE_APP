@@ -1,0 +1,155 @@
+[
+ {"area":"BigQuery","puntos":[
+  "Almacén analítico (OLAP) serverless. Para transacciones fila a fila usa Cloud SQL o Spanner.",
+  "Para pagar y tardar menos: particiona por fecha, agrupa (cluster) por las columnas que filtras y no uses SELECT *. LIMIT no reduce lo que se cobra.",
+  "Mejor tablas particionadas que tablas troceadas por fecha (tabla_2024…). Una tabla existente no se puede convertir en particionada: hay que recrearla.",
+  "Desnormaliza con campos anidados y repetidos (STRUCT/ARRAY) en vez de muchos JOIN.",
+  "Vista autorizada: comparte un resultado sin dar acceso a las tablas de origen. La vista va en otro dataset.",
+  "La caché es gratis y dura 24 h, pero no se usa con funciones como CURRENT_TIMESTAMP, tablas externas o datos en streaming.",
+  "Carga por lotes gratis, streaming de pago. Para cargar rápido: Avro (comprimido) o, si es CSV/JSON, sin comprimir."],
+  "pistas":[
+  {"si":"consultas repetidas y costosas sobre los mismos agregados","entonces":"vista materializada"},
+  {"si":"estimar el coste antes de lanzar la consulta","entonces":"--dry_run o límite de bytes facturados"},
+  {"si":"una tabla sin tocar durante 90 días","entonces":"almacenamiento a largo plazo, más barato y automático"},
+  {"si":"crear modelos de ML con SQL sin mover los datos","entonces":"BigQuery ML"}]},
+ {"area":"Dataflow","puntos":[
+  "Apache Beam gestionado y serverless, para lotes y streaming. Escala solo y procesa cada dato exactamente una vez.",
+  "Ventanas: fijas (sin solapar), deslizantes (se solapan, sirven para medias móviles) y de sesión (por usuario, según los huecos de inactividad).",
+  "La marca de agua (watermark) estima cuándo han llegado todos los datos. Los triggers deciden cuándo emitir y si se aceptan datos tardíos.",
+  "Datos erróneos: mándalos a una salida aparte (dead letter) en vez de tirar el pipeline.",
+  "ParDo transforma o filtra cada elemento. GroupByKey y Combine agregan; Combine es más eficiente.",
+  "Side input: datos pequeños extra (por ejemplo una tabla de referencia) que se inyectan en un ParDo."],
+  "pistas":[
+  {"si":"actualizar un pipeline en streaming sin perder datos","entonces":"--update con el mismo nombre de job, o Drain"},
+  {"si":"parar ya mismo aunque se pierda lo que hay en el búfer","entonces":"Cancel"},
+  {"si":"Pub/Sub, transformar y cargar en BigQuery en tiempo real","entonces":"Dataflow (hay plantillas de Google)"},
+  {"si":"el código ya existe en Spark o Hadoop","entonces":"Dataproc, no Dataflow"}]},
+ {"area":"ML","puntos":[
+  "Sobreajuste: va muy bien en entrenamiento y mal en validación. Se arregla con regularización (L1/L2), dropout, más datos, menos atributos o parando antes (early stopping).",
+  "L1 lleva pesos a cero exacto (quita atributos). L2 los hace pequeños sin llegar a cero.",
+  "Si el modelo no aprende ni en entrenamiento (subajuste), añade atributos o haz el modelo más complejo.",
+  "Precisión = TP/(TP+FP): evita falsos positivos. Recall = TP/(TP+FN): evita falsos negativos. AUC mide el modelo con todos los umbrales.",
+  "Con clases desbalanceadas, la exactitud (accuracy) engaña. Mira precisión, recall o AUC.",
+  "Feature cross: combina atributos para captar relaciones no lineales. One-hot para categorías.",
+  "Divide en entrenamiento, validación y test al azar. El test solo al final."],
+  "pistas":[
+  {"si":"poca experiencia en ML y tus propias etiquetas","entonces":"AutoML"},
+  {"si":"una tarea genérica (OCR, traducción, sentimiento)","entonces":"API ya entrenada (Vision, Translation, Natural Language)"},
+  {"si":"el modelo empeora en producción con el tiempo","entonces":"reentrenar con datos recientes"},
+  {"si":"entrenar modelos muy grandes de TensorFlow con muchas matrices","entonces":"TPU"}]},
+ {"area":"IAM/Seguridad","puntos":[
+  "Mínimo privilegio: usa roles predefinidos (no Owner/Editor/Viewer) y dalos a grupos, no a personas sueltas.",
+  "Una cuenta de servicio por aplicación o componente, solo con los permisos que necesita.",
+  "Un permiso dado arriba (organización o proyecto) no se puede quitar desde abajo.",
+  "Cifrado: por defecto lo gestiona Google. CMEK = tus claves en Cloud KMS (puedes rotarlas y revocarlas). CSEK = tú das la clave en cada petición.",
+  "DLP API: detecta y oculta datos personales (PII) con enmascarado, tokenización o cifrado con formato.",
+  "Audit Logs registran quién hizo qué. Expórtalos a Storage o BigQuery para guardarlos mucho tiempo."],
+  "pistas":[
+  {"si":"que los datos no salgan del perímetro aunque roben credenciales","entonces":"VPC Service Controls"},
+  {"si":"ocultar columnas sensibles en BigQuery según quién consulte","entonces":"policy tags (seguridad por columna)"},
+  {"si":"dar acceso temporal a un archivo a alguien sin cuenta de Google","entonces":"URL firmada (signed URL)"}]},
+ {"area":"Storage","puntos":[
+  "Clases según la frecuencia de acceso: Standard; Nearline (una vez al mes, mínimo 30 días); Coldline (una vez cada 3 meses, mínimo 90); Archive (una vez al año, mínimo 365).",
+  "Las reglas de ciclo de vida cambian la clase o borran objetos tras X días, de forma automática.",
+  "El versionado guarda versiones antiguas para recuperar archivos borrados o sobrescritos.",
+  "Multirregión o doble región para disponibilidad alta. Región única para estar cerca del cómputo y pagar menos.",
+  "Retention policy con bucket lock: nadie puede borrar antes de tiempo (cumplimiento legal)."],
+  "pistas":[
+  {"si":"copias de seguridad o recuperación ante desastres que casi nunca se leen","entonces":"Coldline o Archive con ciclo de vida"},
+  {"si":"datos compartidos entre Dataproc y BigQuery","entonces":"Cloud Storage en vez de HDFS"},
+  {"si":"que pague quien descarga los datos","entonces":"Requester Pays"}]},
+ {"area":"Bigtable","puntos":[
+  "NoSQL de columnas anchas, compatible con HBase. Latencia muy baja y mucho volumen: series temporales, IoT, finanzas. A partir de unos 1 TB.",
+  "Solo hay un índice: la clave de fila (row key). Diséñala según cómo vas a leer.",
+  "Evita hotspots: no empieces la clave por un timestamp ni por un número secuencial. Pon delante un campo de valores variados (id de sensor o usuario) y el tiempo detrás o invertido.",
+  "SSD casi siempre. HDD solo para más de 10 TB, solo lotes y nada sensible a la latencia. No se puede cambiar después.",
+  "Más nodos significa más rendimiento, y se añaden sin parar el servicio. La replicación mejora lecturas y disponibilidad, no escrituras.",
+  "Sin transacciones entre filas: solo es atómico dentro de una fila."],
+  "pistas":[
+  {"si":"ver si hay hotspots o mal reparto de claves","entonces":"Key Visualizer"},
+  {"si":"rendimiento malo nada más crear el clúster o con menos de 300 GB","entonces":"normal: necesita datos y horas para equilibrarse"},
+  {"si":"separar la carga analítica de la de producción","entonces":"replicación con otro clúster y app profiles"}]},
+ {"area":"Pub/Sub","puntos":[
+  "Mensajería asíncrona y serverless que desacopla emisores y receptores. Entrega al menos una vez.",
+  "Puede duplicar y desordenar mensajes. Se resuelve después en Dataflow, deduplicando por message_id o con ventanas.",
+  "Push: Pub/Sub llama a tu endpoint HTTPS. Pull: tu suscriptor pide mensajes, mejor para mucho volumen.",
+  "Si no se confirma (ack) antes del plazo, el mensaje se reenvía. Se guarda hasta 7 días.",
+  "Equivalente gestionado de Kafka. Kafka garantiza el orden por partición y no tiene límite de retención."],
+  "pistas":[
+  {"si":"reprocesar mensajes antiguos","entonces":"snapshot y seek"},
+  {"si":"mensajes que fallan una y otra vez","entonces":"dead letter topic"},
+  {"si":"ingerir eventos de miles de dispositivos","entonces":"Pub/Sub, luego Dataflow, luego BigQuery o Bigtable"}]},
+ {"area":"Dataproc","puntos":[
+  "Hadoop y Spark gestionado. Sirve para migrar trabajos existentes (Spark, Hive, Pig) sin reescribirlos.",
+  "Guarda los datos en Cloud Storage (gs://) en vez de HDFS. Así separas cómputo y almacenamiento y puedes apagar el clúster.",
+  "Clústeres efímeros: uno por trabajo, que se borra al acabar.",
+  "Workers preemptibles o Spot para abaratar, siempre con al menos 2 workers normales.",
+  "Initialization actions instalan software extra al crear el clúster. El modo de alta disponibilidad usa 3 masters."],
+  "pistas":[
+  {"si":"migrar HDFS a GCP","entonces":"copiar a Cloud Storage y cambiar hdfs:// por gs://"},
+  {"si":"quitar workers sin cortar trabajos","entonces":"graceful decommissioning"},
+  {"si":"un trabajo nuevo, serverless y sin dependencias de Hadoop","entonces":"Dataflow"}]},
+ {"area":"Cloud SQL/Spanner","puntos":[
+  "Cloud SQL: MySQL, PostgreSQL o SQL Server gestionado. Transaccional y regional, para gigabytes o pocos terabytes.",
+  "Cloud SQL: réplicas de lectura para descargar consultas; alta disponibilidad con failover a otra zona; logs binarios para recuperar a un momento exacto.",
+  "Spanner: relacional, global, escala horizontalmente y con consistencia fuerte. Para mucha escala o varias regiones.",
+  "Spanner: evita claves monótonas (timestamp, autoincremento). Usa UUID o un hash.",
+  "Spanner: las tablas intercaladas (interleave) guardan padre e hijo juntos para leerlos rápido. Mantén la CPU por debajo del 65 % (multirregión) o del 75 %."],
+  "pistas":[
+  {"si":"transacciones globales y escala horizontal","entonces":"Spanner"},
+  {"si":"una app web clásica con MySQL","entonces":"Cloud SQL"},
+  {"si":"informes que ralentizan la base principal","entonces":"réplica de lectura"}]},
+ {"area":"Otras bases de datos","puntos":[
+  "Firestore/Datastore: NoSQL de documentos con transacciones ACID y escalado automático. Para perfiles de usuario, catálogos y estado de apps.",
+  "Firestore no hace JOIN y permite pocos filtros de desigualdad. Indexa todo por defecto.",
+  "Memorystore: Redis o Memcached gestionado. Caché en memoria con latencia de menos de 1 ms.",
+  "Elige por el caso: analítica en BigQuery, mucho volumen con clave en Bigtable, relacional en Cloud SQL o Spanner, documentos en Firestore, caché en Memorystore."],
+  "pistas":[
+  {"si":"latencia de microsegundos o sesiones compartidas","entonces":"Memorystore"},
+  {"si":"app móvil con sincronización en tiempo real","entonces":"Firestore"}]},
+ {"area":"Gobierno de datos","puntos":[
+  "Data Catalog o Dataplex: catálogo para buscar y etiquetar datos y metadatos en toda la organización.",
+  "Dataplex organiza los datos en lagos y zonas, aplica gobierno y revisa la calidad de forma centralizada.",
+  "Policy tags (taxonomías) controlan el acceso por columna en BigQuery.",
+  "DLP inspecciona y clasifica datos sensibles. Antes de compartir, desidentifica (enmascara o tokeniza).",
+  "Analytics Hub: compartir datasets de BigQuery con otros equipos o empresas sin copiarlos."],
+  "pistas":[
+  {"si":"encontrar qué tablas tienen datos personales","entonces":"DLP y etiquetas en Data Catalog"},
+  {"si":"gobernar un lago de datos repartido entre Storage y BigQuery","entonces":"Dataplex"}]},
+ {"area":"Calidad y preparación de datos","puntos":[
+  "Dataprep: limpiar y preparar datos visualmente, sin código. Por debajo ejecuta Dataflow.",
+  "Data Fusion: ETL visual con conectores, basado en CDAP. Para integrar muchas fuentes sin programar.",
+  "Valores raros (por ejemplo edad = 277), duplicados o vacíos: detéctalos con estadísticas e histogramas y luego límpialos o imputa.",
+  "Normaliza o escala los atributos numéricos. Para valores extremos usa log, recorte (clipping) o agrupación en tramos (bucketing)."],
+  "pistas":[
+  {"si":"analistas sin programar que tienen que limpiar CSV","entonces":"Dataprep"},
+  {"si":"ETL visual con muchos conectores","entonces":"Data Fusion"}]},
+ {"area":"Orquestación y ETL","puntos":[
+  "Cloud Composer: Airflow gestionado. Coordina flujos con dependencias entre servicios (DAG en Python).",
+  "Los DAG se despliegan copiándolos al bucket de Storage del entorno.",
+  "Los sensores esperan a que pase algo, por ejemplo que llegue un archivo, antes de seguir.",
+  "Cloud Scheduler: cron sencillo que lanza una URL HTTP o un mensaje de Pub/Sub. Cloud Functions reacciona a eventos (archivo nuevo, mensaje)."],
+  "pistas":[
+  {"si":"varios pasos con dependencias, reintentos y servicios distintos","entonces":"Cloud Composer"},
+  {"si":"una única tarea periódica","entonces":"Cloud Scheduler"},
+  {"si":"procesar algo en cuanto llega un archivo al bucket","entonces":"Cloud Functions con trigger de Storage"}]},
+ {"area":"Migración","puntos":[
+  "Transfer Appliance: dispositivo físico para muchos TB (más de 20 TB) o cuando subirlo por red tardaría más de una semana.",
+  "Storage Transfer Service: desde otra nube (S3, Azure) o HTTP hacia Cloud Storage, una vez o programado.",
+  "gsutil o gcloud storage: subidas desde local de tamaño pequeño o medio. Usa -m para ir en paralelo.",
+  "BigQuery Data Transfer Service: carga programada desde Google Ads, YouTube, S3, Teradata o Redshift a BigQuery.",
+  "Datastream: replicación de cambios (CDC) en tiempo real desde MySQL, PostgreSQL u Oracle hacia BigQuery o Storage."],
+  "pistas":[
+  {"si":"cientos de TB con poco ancho de banda","entonces":"Transfer Appliance"},
+  {"si":"copiar desde S3 de forma periódica","entonces":"Storage Transfer Service"},
+  {"si":"base de datos local a GCP con poca parada","entonces":"Database Migration Service o Datastream (CDC)"}]},
+ {"area":"Arquitectura y operaciones","puntos":[
+  "Patrón típico en streaming: Pub/Sub, luego Dataflow, luego BigQuery o Bigtable. En lotes: Storage, luego Dataflow o Dataproc, luego BigQuery.",
+  "Prefiere servicios gestionados y serverless cuando el enunciado pida pocas tareas de operación.",
+  "Cloud Monitoring y Logging (antes Stackdriver): métricas, alertas y registros. Crea alertas sobre lag y errores.",
+  "Alta disponibilidad: varias zonas o regiones. Recuperación ante desastres: copias en otra región y pruebas de restauración.",
+  "Para bajar costes: VMs preemptibles o Spot, clústeres efímeros, ciclo de vida en Storage y particiones en BigQuery."],
+  "pistas":[
+  {"si":"el enunciado pide minimizar la gestión","entonces":"la opción más gestionada y serverless"},
+  {"si":"saber si un pipeline de streaming se retrasa","entonces":"métrica system lag o oldest unacked message age"}]}
+]
