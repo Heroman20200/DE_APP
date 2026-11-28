@@ -21,7 +21,7 @@ Los exámenes se mantienen tal cual en el banco (1 a 17), sin mezclar preguntas,
       "options": [{"key":"A","text":"..."},{"key":"B","text":"..."}],
       "correct": ["B"],
       "multi": false,
-      "claude": {"agrees": true, "answer": ["B"], "note": "nota breve en español"},
+      "nota": {"agrees": true, "answer": ["B"], "note": "nota breve en español"},
       "topic": "BigQuery"
     }
   ]
@@ -29,5 +29,5 @@ Los exámenes se mantienen tal cual en el banco (1 a 17), sin mezclar preguntas,
 ```
 
 - `correct`: respuesta(s) del banco, siempre lista. `multi: true` si hay varias.
-- `claude.answer`: lo que Claude cree correcto. Si difiere del banco, `agrees: false` y la nota explica por qué.
+- `nota.answer`: la respuesta que la explicación considera correcta. Si difiere del banco, `agrees: false` y la nota explica por qué.
 - `topic` (opcional): BigQuery, Dataflow, Pub/Sub, Bigtable, Dataproc, Composer, IAM/Seguridad, ML, Storage, Spanner/Cloud SQL, etc.
