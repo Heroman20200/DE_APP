@@ -262,7 +262,7 @@ async function renderExam(id){
     let cls = 'opt' + (multi?' multi':'');
     if(checked){ cls += ' locked'; if(q.correct.includes(o.key)) cls+=' right'; else if(sel.includes(o.key)) cls+=' wrong'; if(q.nota && q.nota.agrees===false && (q.nota.answer||[]).includes(o.key) && !q.correct.includes(o.key)) cls+=' cpick'; }
     else if(sel.includes(o.key)) cls += ' sel';
-    return `<label class="${cls}"><input type="${multi?'checkbox':'radio'}" name="opt" value="${esc(o.key)}" ${sel.includes(o.key)?'checked':''} ${checked?'disabled':''}><span class="k">${esc(o.key)}</span><span>${esc(o.text)}${cls.includes('cpick')?' <span class="chip prog">Alternativa probable</span>':''}</span></label>`;
+    return `<label class="${cls}"><input type="${multi?'checkbox':'radio'}" name="opt" value="${esc(o.key)}" ${sel.includes(o.key)?'checked':''} ${checked?'disabled':''}><span class="k">${esc(o.key)}</span><span>${esc(o.text)}${cls.includes('cpick')?' <span class="chip prog">Según Claude</span>':''}</span></label>`;
   }).join('');
 
   let fb = '';
@@ -272,7 +272,7 @@ async function renderExam(id){
     fb = `<div class="fb ${isOk?'ok':'bad'}" id="fb">
       <div class="verdict">${isOk?'Correcto':'Incorrecto'}</div>
       <div>Respuesta del banco: <b class="mono">${q.correct.map(esc).join(', ')}</b>${sel.length?` · tu respuesta: <span class="mono">${sel.map(esc).join(', ')}</span>`:''}</div>
-      <div class="expl"><div class="who">Explicación ${agrees?'<span class="chip done">Coincide con el banco</span>':`<span class="chip prog">Probablemente es ${esc((c.answer||[]).join(', '))}</span>`}</div>
+      <div class="expl"><div class="who">Explicación de Claude ${agrees?'<span class="chip done">Coincide con el banco</span>':`<span class="chip prog">Claude cree que es ${esc((c.answer||[]).join(', '))}</span>`}</div>
       <p>${esc(c.note || 'Sin explicación todavía.')}</p></div></div>`;
   }
 
