@@ -34,7 +34,12 @@
     "answer": [
      "B"
     ],
-    "note": "Datos en menos de 1 minuto y creciendo: streaming a BigQuery con Dataflow. Cargas con bq load cada minuto chocan con los límites de jobs de carga."
+    "note": "Datos en menos de 1 minuto y creciendo: streaming a BigQuery con Dataflow. Cargas con bq load cada minuto chocan con los límites de jobs de carga.",
+    "why": {
+     "A": "bq load cada minuto choca con los límites de cargas diarias.",
+     "C": "INSERT con DML cada minuto es caro y no escala.",
+     "D": "MERGE cada minuto es caro y no escala."
+    }
    }
   },
   {
@@ -68,7 +73,12 @@
     "answer": [
      "B"
     ],
-    "note": "La tabla ya está particionada por fecha de ingesta; clusterizar por el id del paquete acelera las consultas del ciclo de vida de cada paquete."
+    "note": "La tabla ya está particionada por fecha de ingesta; clusterizar por el id del paquete acelera las consultas del ciclo de vida de cada paquete.",
+    "why": {
+     "A": "Ya está particionada por fecha de ingesta; agrupar por esa misma columna no ayuda.",
+     "C": "Pasar datos a Cloud Storage hace las consultas más lentas.",
+     "D": "Particionar por otra fecha no ayuda a consultas por paquete."
+    }
    }
   },
   {
@@ -102,7 +112,12 @@
     "answer": [
      "A"
     ],
-    "note": "Ingesta global con Pub/Sub, procesamiento en tiempo real con Dataflow y almacenamiento fiable en Cloud Storage. Un SSD local no es fiable (se pierde con la VM)."
+    "note": "Ingesta global con Pub/Sub, procesamiento en tiempo real con Dataflow y almacenamiento fiable en Cloud Storage. Un SSD local no es fiable (se pierde con la VM).",
+    "why": {
+     "B": "Un SSD local no es almacenamiento fiable: se pierde con la VM.",
+     "C": "Cloud SQL no procesa streams en tiempo real ni escala para esto.",
+     "D": "Un balanceador no es un sistema de ingesta de mensajes."
+    }
    }
   },
   {
@@ -136,7 +151,12 @@
     "answer": [
      "D"
     ],
-    "note": "En la idea: con guiones en el nombre del proyecto hay que poner el nombre entre comillas invertidas y con * al final: `bigquery-public-data.noaa_gsod.gsod*`. (La opción D tiene una errata en la primera comilla.)"
+    "note": "En la idea: con guiones en el nombre del proyecto hay que poner el nombre entre comillas invertidas y con * al final: `bigquery-public-data.noaa_gsod.gsod*`. (La opción D tiene una errata en la primera comilla.)",
+    "why": {
+     "A": "Sin el asterisco no se puede usar _TABLE_SUFFIX.",
+     "B": "Sin comillas invertidas, el guion del nombre del proyecto da error.",
+     "C": "El asterisco debe ir dentro de las comillas invertidas."
+    }
    }
   },
   {
@@ -170,7 +190,12 @@
     "answer": [
      "C"
     ],
-    "note": "Multirregional da la alta disponibilidad y el time travel (point-in-time, 7 días) permite recuperar sin pagar copias extra. Si pidieran un RPO mayor de 7 días harían falta copias programadas."
+    "note": "Multirregional da la alta disponibilidad y el time travel (point-in-time, 7 días) permite recuperar sin pagar copias extra. Si pidieran un RPO mayor de 7 días harían falta copias programadas.",
+    "why": {
+     "A": "Un dataset regional es menos disponible, y el time travel solo cubre 7 días.",
+     "B": "Un dataset regional es menos disponible, y las copias programadas cuestan más.",
+     "D": "Las copias programadas cuestan más que usar el time travel."
+    }
    }
   },
   {
@@ -204,7 +229,12 @@
     "answer": [
      "C"
     ],
-    "note": "Streaming de los movimientos en una tabla diaria y una vista que los suma al saldo histórico: datos al día sin miles de UPDATE."
+    "note": "Streaming de los movimientos en una tabla diaria y una vista que los suma al saldo histórico: datos al día sin miles de UPDATE.",
+    "why": {
+     "A": "UPDATE frecuentes en BigQuery son caros y lentos.",
+     "B": "Particionar por artículo no está soportado así y no evita los UPDATE.",
+     "D": "La carga por lotes hace que el panel no esté al día."
+    }
    }
   },
   {
@@ -238,7 +268,12 @@
     "answer": [
      "A"
     ],
-    "note": "Creo que es la A. 10 TB se suben por red con gsutil (cifrado en tránsito) en uno o dos días; Transfer Appliance tarda semanas entre pedido, envío y procesado. El appliance compensa con cientos de TB o poca red."
+    "note": "Creo que es la A. 10 TB se suben por red con gsutil (cifrado en tránsito) en uno o dos días; Transfer Appliance tarda semanas entre pedido, envío y procesado. El appliance compensa con cientos de TB o poca red.",
+    "why": {
+     "B": "Transfer Appliance tarda más que transferir 10 TB por red.",
+     "C": "Una URL pública expone datos sensibles, y CSV es peor que Avro.",
+     "D": "Una URL pública expone datos sensibles."
+    }
    }
   },
   {
@@ -272,7 +307,12 @@
     "answer": [
      "C"
     ],
-    "note": "Los roles básicos (Viewer) que permiten ver datasets también permiten lanzar consultas; no se pueden separar sin roles más finos."
+    "note": "Los roles básicos (Viewer) que permiten ver datasets también permiten lanzar consultas; no se pueden separar sin roles más finos.",
+    "why": {
+     "A": "Sí es posible: los roles básicos se pueden dar por servicio en el proyecto.",
+     "B": "Sí es posible con roles básicos a nivel de proyecto.",
+     "D": "Sí es posible con roles básicos a nivel de proyecto."
+    }
    }
   },
   {
@@ -306,7 +346,12 @@
     "answer": [
      "C"
     ],
-    "note": "Con capacidad reservada (flat-rate, hoy «editions» con reservas) repartes slots según la prioridad de cada unidad de negocio."
+    "note": "Con capacidad reservada (flat-rate, hoy «editions» con reservas) repartes slots según la prioridad de cada unidad de negocio.",
+    "why": {
+     "A": "Las consultas interactivas consumen slots igual, o con más prioridad; no resuelve nada.",
+     "B": "Crear proyectos es justo lo que se quiere evitar.",
+     "D": "La cuota de slots on-demand no se puede ampliar así."
+    }
    }
   },
   {
@@ -340,7 +385,12 @@
     "answer": [
      "B"
     ],
-    "note": "Detectar «daños en paquetes» requiere un modelo propio entrenado con tus imágenes (AutoML) expuesto como API para tiempo real."
+    "note": "Detectar «daños en paquetes» requiere un modelo propio entrenado con tus imágenes (AutoML) expuesto como API para tiempo real.",
+    "why": {
+     "A": "Analizar por lotes no es tiempo real, y BigQuery ML no es para imágenes de cámara.",
+     "C": "Vision API genérica no sabe qué es un paquete dañado.",
+     "D": "Un notebook no es una solución en producción ni en tiempo real."
+    }
    }
   },
   {
@@ -374,7 +424,12 @@
     "answer": [
      "C"
     ],
-    "note": "Una red profunda con varias capas ocultas aprende sola las características de las caras; no hace falta diseñarlas a mano."
+    "note": "Una red profunda con varias capas ocultas aprende sola las características de las caras; no hace falta diseñarlas a mano.",
+    "why": {
+     "A": "K-means es no supervisado y no aprovecha las etiquetas.",
+     "B": "Diseñar features a mano es lo que la red profunda ya aprende sola.",
+     "D": "Una sola capa oculta tiene poca capacidad para reconocer caras."
+    }
    }
   },
   {
@@ -408,7 +463,12 @@
     "answer": [
      "C"
     ],
-    "note": "Creo que es la C. Dialogflow se integra con Google Home/Assistant, interpreta comandos de voz y llama al backend para hacer pedidos. AutoML Natural Language solo clasifica texto. (En el examen 4 esta misma pregunta tiene como respuesta Dialogflow.)"
+    "note": "Creo que es la C. Dialogflow se integra con Google Home/Assistant, interpreta comandos de voz y llama al backend para hacer pedidos. AutoML Natural Language solo clasifica texto. (En el examen 4 esta misma pregunta tiene como respuesta Dialogflow.)",
+    "why": {
+     "A": "Speech-to-Text solo transcribe; faltaría entender la intención y conectar con el backend.",
+     "B": "Natural Language analiza texto pero no gestiona conversaciones de voz.",
+     "D": "AutoML Natural Language clasifica texto; no crea agentes conversacionales."
+    }
    }
   },
   {
@@ -442,7 +502,12 @@
     "answer": [
      "A"
     ],
-    "note": "Series temporales con actualizaciones frecuentes, streaming y jobs de Hadoop: Bigtable (compatible con HBase)."
+    "note": "Series temporales con actualizaciones frecuentes, streaming y jobs de Hadoop: Bigtable (compatible con HBase).",
+    "why": {
+     "B": "BigQuery no está pensado para actualizaciones frecuentes ni para ejecutar trabajos Hadoop.",
+     "C": "Cloud Storage no admite actualizaciones frecuentes de series temporales.",
+     "D": "Datastore no está pensado para series temporales masivas ni para Hadoop."
+    }
    }
   },
   {
@@ -476,7 +541,12 @@
     "answer": [
      "A"
     ],
-    "note": "Un GUID por entrada identifica las retransmisiones sin comparar hashes con todo el histórico."
+    "note": "Un GUID por entrada identifica las retransmisiones sin comparar hashes con todo el histórico.",
+    "why": {
+     "B": "Comparar con todo el histórico es lento y caro.",
+     "C": "Usar cada registro entero como clave es ineficiente.",
+     "D": "Mantener una tabla de hashes añade almacenamiento y consultas extra."
+    }
    }
   },
   {
@@ -510,7 +580,12 @@
     "answer": [
      "D"
     ],
-    "note": "Según la respuesta clásica: el streaming tarda un poco en estar disponible para consultas, así que se espera un margen antes de agregar."
+    "note": "Según la respuesta clásica: el streaming tarda un poco en estar disponible para consultas, así que se espera un margen antes de agregar.",
+    "why": {
+     "A": "Cargar cada 2 minutos añade retraso y cambia el diseño.",
+     "B": "Cargas batch por mensaje chocan con los límites de cargas.",
+     "C": "Pasar por Cloud SQL añade complejidad y retraso."
+    }
    }
   },
   {
@@ -544,7 +619,12 @@
     "answer": [
      "B"
     ],
-    "note": "Un dataset por departamento; WRITER para crear y modificar tablas y READER para solo consultar."
+    "note": "Un dataset por departamento; WRITER para crear y modificar tablas y READER para solo consultar.",
+    "why": {
+     "A": "WRITER deja a los analistas modificar datos.",
+     "C": "Los roles de proyecto dan acceso a todos los departamentos.",
+     "D": "Los roles de proyecto dan acceso a todos los departamentos."
+    }
    }
   },
   {
@@ -578,7 +658,12 @@
     "answer": [
      "B"
     ],
-    "note": "Publicar directamente en Pub/Sub evita depender de las líneas alquiladas y es la opción barata. Interconnect es caro."
+    "note": "Publicar directamente en Pub/Sub evita depender de las líneas alquiladas y es la opción barata. Interconnect es caro.",
+    "why": {
+     "A": "Kafka en cada centro de datos es caro de mantener.",
+     "C": "Cloud Interconnect en todos los centros es muy caro.",
+     "D": "Las ventanas de sesión no arreglan la red poco fiable."
+    }
    }
   },
   {
@@ -624,7 +709,12 @@
      "C",
      "E"
     ],
-    "note": "Más datos, menos features y más regularización reducen el sobreajuste."
+    "note": "Más datos, menos features y más regularización reducen el sobreajuste.",
+    "why": {
+     "B": "Menos ejemplos de entrenamiento aumentan el sobreajuste.",
+     "D": "Más features dan más capacidad al modelo y aumentan el sobreajuste.",
+     "F": "Bajar la regularización aumenta el sobreajuste; hay que subirla."
+    }
    }
   },
   {
@@ -658,7 +748,12 @@
     "answer": [
      "A"
     ],
-    "note": "Sin experiencia en ML y con prisa: Natural Language API; el análisis de entidades da los temas del post."
+    "note": "Sin experiencia en ML y con prisa: Natural Language API; el análisis de entidades da los temas del post.",
+    "why": {
+     "B": "El análisis de sentimiento da positivo o negativo, no etiquetas de tema.",
+     "C": "Entrenar un modelo propio exige experiencia en ML y tiempo que no tienen.",
+     "D": "Entrenar un modelo propio y gestionar Kubernetes exige experiencia y tiempo que no tienen."
+    }
    }
   },
   {
@@ -692,7 +787,12 @@
     "answer": [
      "D"
     ],
-    "note": "Para <100 ms por usuario se precalculan las predicciones y se sirven desde Bigtable; BigQuery no da esa latencia."
+    "note": "Para <100 ms por usuario se precalculan las predicciones y se sirven desde Bigtable; BigQuery no da esa latencia.",
+    "why": {
+     "A": "BigQuery no responde en menos de 100 ms para cada usuario.",
+     "B": "Una vista autorizada sigue consultando BigQuery en cada petición: demasiado lento.",
+     "C": "Leer la consulta en cada petición sigue siendo lento; hay que precalcular y servir desde una base rápida."
+    }
    }
   },
   {
@@ -726,7 +826,12 @@
     "answer": [
      "C"
     ],
-    "note": "Pub/Sub implica streaming; se lee con PubSubIO, los datos de referencia entran como side input y se escribe con BigQueryIO."
+    "note": "Pub/Sub implica streaming; se lee con PubSubIO, los datos de referencia entran como side input y se escribe con BigQueryIO.",
+    "why": {
+     "A": "Los datos llegan de Pub/Sub de forma continua: hace falta un trabajo en streaming.",
+     "B": "JdbcIO es para bases relacionales, no para leer de BigQuery.",
+     "D": "Las side outputs sacan datos; para traer datos de referencia hacen falta side inputs."
+    }
    }
   },
   {
@@ -766,7 +871,12 @@
      "B",
      "C"
     ],
-    "note": "Jerarquía de recursos para heredar políticas y grupos por equipo en las políticas de IAM: menos políticas que gestionar."
+    "note": "Jerarquía de recursos para heredar políticas y grupos por equipo en las políticas de IAM: menos políticas que gestionar.",
+    "why": {
+     "A": "Deployment Manager automatiza, pero no reduce el número de políticas.",
+     "D": "Restringir a cuentas de servicio no simplifica la gestión.",
+     "E": "Revisar miembro a miembro multiplica las políticas."
+    }
    }
   },
   {
@@ -806,7 +916,12 @@
      "A",
      "D"
     ],
-    "note": "Desnormalizar y añadir los cambios de estado (append) en vez de UPDATE son las buenas prácticas de BigQuery."
+    "note": "Desnormalizar y añadir los cambios de estado (append) en vez de UPDATE son las buenas prácticas de BigQuery.",
+    "why": {
+     "B": "Conservar la estructura normalizada obliga a joins lentos.",
+     "C": "UPDATE en BigQuery es caro y no reduce el tamaño de forma útil.",
+     "E": "Las tablas externas son más lentas y menos cómodas que las nativas."
+    }
    }
   },
   {
@@ -840,7 +955,12 @@
     "answer": [
      "D"
     ],
-    "note": "Cargar el CSV en una tabla y hacer un único MERGE evita el límite de sentencias UPDATE."
+    "note": "Cargar el CSV en una tabla y hacer un único MERGE evita el límite de sentencias UPDATE.",
+    "why": {
+     "A": "Limitar las actualizaciones por día retrasa el trabajo.",
+     "B": "Ese límite no se puede ampliar así.",
+     "C": "Partir el CSV sigue generando muchas sentencias UPDATE."
+    }
    }
   },
   {
@@ -874,7 +994,12 @@
     "answer": [
      "D"
     ],
-    "note": "Los triggers deciden cuándo se emite el contenido de una ventana."
+    "note": "Los triggers deciden cuándo se emite el contenido de una ventana.",
+    "why": {
+     "A": "Las sesiones son un tipo de ventana, no deciden cuándo emitir.",
+     "B": "«OutputCriteria» no existe en Dataflow.",
+     "C": "Las ventanas agrupan datos; los triggers deciden cuándo emitir."
+    }
    }
   },
   {
@@ -908,7 +1033,12 @@
     "answer": [
      "D"
     ],
-    "note": "ROW_NUMBER() OVER (PARTITION BY id ORDER BY ts) y quedarse con la fila 1 elimina duplicados."
+    "note": "ROW_NUMBER() OVER (PARTITION BY id ORDER BY ts) y quedarse con la fila 1 elimina duplicados.",
+    "why": {
+     "A": "ORDER BY con LIMIT 1 devuelve una sola fila de toda la tabla, no una por ID.",
+     "B": "Sumar valores duplicados da resultados erróneos.",
+     "C": "LAG no elimina duplicados de forma fiable."
+    }
    }
   },
   {
@@ -944,7 +1074,11 @@
      "A",
      "B"
     ],
-    "note": "En Wide & Deep, la parte ancha memoriza y la profunda generaliza; el caso típico son los recomendadores."
+    "note": "En Wide & Deep, la parte ancha memoriza y la profunda generaliza; el caso típico son los recomendadores.",
+    "why": {
+     "C": "Es al revés: la parte ancha memoriza y la profunda generaliza.",
+     "D": "Para una regresión lineal pequeña no hace falta un modelo así."
+    }
    }
   },
   {
@@ -978,7 +1112,12 @@
     "answer": [
      "A"
     ],
-    "note": "Guardar los datos en Cloud Storage en vez de en discos persistentes es mucho más barato."
+    "note": "Guardar los datos en Cloud Storage en vez de en discos persistentes es mucho más barato.",
+    "why": {
+     "B": "Las VMs preemptibles no reducen el coste de almacenamiento.",
+     "C": "Ajustar el disco sigue usando disco persistente caro.",
+     "D": "Cloud Storage es más barato para todos los datos, no solo los fríos."
+    }
    }
   },
   {
@@ -1012,7 +1151,12 @@
     "answer": [
      "D"
     ],
-    "note": "Cada pipeline es independiente: no comparte datos con otras instancias."
+    "note": "Cada pipeline es independiente: no comparte datos con otras instancias.",
+    "why": {
+     "A": "Es cierto: un pipeline es un conjunto de operaciones.",
+     "B": "Es cierto: un pipeline representa un trabajo de procesamiento.",
+     "C": "Es cierto: un pipeline es un grafo dirigido de pasos."
+    }
    }
   },
   {
@@ -1050,7 +1194,10 @@
      "B",
      "D"
     ],
-    "note": "Dataproc ejecuta jobs de Hive, Pig y Spark (además de Hadoop, PySpark, SparkSQL...). YARN es el gestor de recursos, no un tipo de job."
+    "note": "Dataproc ejecuta jobs de Hive, Pig y Spark (además de Hadoop, PySpark, SparkSQL...). YARN es el gestor de recursos, no un tipo de job.",
+    "why": {
+     "C": "YARN es el gestor de recursos, no un tipo de trabajo."
+    }
    }
   },
   {
@@ -1086,7 +1233,11 @@
      "A",
      "B"
     ],
-    "note": "Durante el entrenamiento la red ajusta pesos y sesgos (biases)."
+    "note": "Durante el entrenamiento la red ajusta pesos y sesgos (biases).",
+    "why": {
+     "C": "Las features son datos de entrada; no se ajustan.",
+     "D": "Los valores de entrada vienen de los datos; no se ajustan."
+    }
    }
   },
   {
@@ -1120,7 +1271,12 @@
     "answer": [
      "A"
     ],
-    "note": "En legacy SQL, TABLE_DATE_RANGE consulta tablas con sufijo de fecha en un rango. (En SQL estándar se usaría _TABLE_SUFFIX.)"
+    "note": "En legacy SQL, TABLE_DATE_RANGE consulta tablas con sufijo de fecha en un rango. (En SQL estándar se usaría _TABLE_SUFFIX.)",
+    "why": {
+     "B": "_PARTITIONTIME es para tablas particionadas, no para tablas por día.",
+     "C": "Filtrar por una columna de fecha no une las tablas diarias.",
+     "D": "Esa sintaxis no une las tablas diarias."
+    }
    }
   },
   {
@@ -1154,7 +1310,12 @@
     "answer": [
      "B"
     ],
-    "note": "Un job semanal corto y tolerante a fallos es ideal para VMs preemptibles, mucho más baratas."
+    "note": "Un job semanal corto y tolerante a fallos es ideal para VMs preemptibles, mucho más baratas.",
+    "why": {
+     "A": "Migrar a Dataflow supone reescribir el trabajo.",
+     "C": "Nodos con más memoria son más caros.",
+     "D": "Los SSD son más caros."
+    }
    }
   },
   {
@@ -1188,7 +1349,12 @@
     "answer": [
      "B"
     ],
-    "note": "Un fichero en Cloud Storage que se sobrescribe y una tabla externa (federada) en BigQuery: siempre al día y sin cargas repetidas."
+    "note": "Un fichero en Cloud Storage que se sobrescribe y una tabla externa (federada) en BigQuery: siempre al día y sin cargas repetidas.",
+    "why": {
+     "A": "Cargar cada 30 minutos genera coste y trabajo continuo.",
+     "C": "Datastore y Dataflow añaden coste y complejidad.",
+     "D": "Dataflow añade coste y complejidad; basta con una tabla federada."
+    }
    }
   },
   {
@@ -1222,7 +1388,12 @@
     "answer": [
      "B"
     ],
-    "note": "Drain deja de leer datos nuevos pero termina de procesar lo que ya está en vuelo. Cancel lo corta todo de golpe."
+    "note": "Drain deja de leer datos nuevos pero termina de procesar lo que ya está en vuelo. Cancel lo corta todo de golpe.",
+    "why": {
+     "A": "Cancelar descarta los datos en curso.",
+     "C": "No existe la opción «Stop».",
+     "D": "No existe la opción «Finish»."
+    }
    }
   },
   {
@@ -1256,7 +1427,12 @@
     "answer": [
      "C"
     ],
-    "note": "Una vista autorizada con solo esas columnas. (Hoy también existe la seguridad a nivel de columna con policy tags.)"
+    "note": "Una vista autorizada con solo esas columnas. (Hoy también existe la seguridad a nivel de columna con policy tags.)",
+    "why": {
+     "A": "Los roles básicos no limitan columnas.",
+     "B": "Los roles predefinidos no limitan columnas.",
+     "D": "Sí es posible, con una vista autorizada o seguridad por columna."
+    }
    }
   },
   {
@@ -1290,7 +1466,12 @@
     "answer": [
      "D"
     ],
-    "note": "Si el endpoint no confirma dentro del plazo de ack, Pub/Sub reenvía el mensaje y aparecen duplicados."
+    "note": "Si el endpoint no confirma dentro del plazo de ack, Pub/Sub reenvía el mensaje y aparecen duplicados.",
+    "why": {
+     "A": "El tamaño del mensaje no causa duplicados.",
+     "B": "Un certificado caducado impediría la entrega, no la duplicaría.",
+     "C": "El volumen de mensajes no causa duplicados por sí mismo."
+    }
    }
   },
   {
@@ -1324,7 +1505,12 @@
     "answer": [
      "D"
     ],
-    "note": "Las consultas servidas desde caché no se cobran. La caché dura unas 24 h y no se usa si hay tabla de destino."
+    "note": "Las consultas servidas desde caché no se cobran. La caché dura unas 24 h y no se usa si hay tabla de destino.",
+    "why": {
+     "A": "Por defecto los resultados sí se guardan en caché.",
+     "B": "La caché dura unas 24 horas, no 48.",
+     "C": "Si indicas una tabla de destino, el resultado no se guarda en caché."
+    }
    }
   },
   {
@@ -1358,7 +1544,12 @@
     "answer": [
      "B"
     ],
-    "note": "Claves creadas en Cloud KMS (puedes rotarlas y destruirlas) usadas para cifrar los discos de las VMs (CMEK)."
+    "note": "Claves creadas en Cloud KMS (puedes rotarlas y destruirlas) usadas para cifrar los discos de las VMs (CMEK).",
+    "why": {
+     "A": "Una cuenta de servicio no te da control sobre las claves.",
+     "C": "No hace falta subir claves locales; Cloud KMS las crea y gestiona.",
+     "D": "Referenciar claves en las llamadas a la API no cifra los datos en reposo."
+    }
    }
   },
   {
@@ -1392,7 +1583,12 @@
     "answer": [
      "B"
     ],
-    "note": "Por defecto, Dataflow usa una única ventana global, también para datos sin límite."
+    "note": "Por defecto, Dataflow usa una única ventana global, también para datos sin límite.",
+    "why": {
+     "A": "No existen ventanas por tamaño por defecto.",
+     "C": "Por defecto no hay ventanas de 1 minuto.",
+     "D": "Por defecto no hay ventanas de 10 minutos."
+    }
    }
   },
   {
@@ -1426,7 +1622,12 @@
     "answer": [
      "A"
     ],
-    "note": "Dividir en tablas y particionar reduce lo que se lee. LIMIT no reduce las filas procesadas, solo las devueltas."
+    "note": "Dividir en tablas y particionar reduce lo que se lee. LIMIT no reduce las filas procesadas, solo las devueltas.",
+    "why": {
+     "B": "LIMIT no reduce las filas procesadas.",
+     "C": "LIMIT no reduce las filas procesadas.",
+     "D": "LIMIT no reduce las filas procesadas."
+    }
    }
   },
   {
@@ -1460,7 +1661,12 @@
     "answer": [
      "C"
     ],
-    "note": "BigQuery para agregaciones sobre petabytes y Bigtable para escanear rangos de filas por tiempo en milisegundos."
+    "note": "BigQuery para agregaciones sobre petabytes y Bigtable para escanear rangos de filas por tiempo en milisegundos.",
+    "why": {
+     "A": "Datastore no hace agregaciones a escala de petabytes.",
+     "B": "Cloud SQL no escala a petabytes.",
+     "D": "Cloud Storage no da respuestas en milisegundos."
+    }
    }
   },
   {
@@ -1494,7 +1700,12 @@
     "answer": [
      "D"
     ],
-    "note": "Con autoscaling, Dataflow sube hasta maxNumWorkers; es el límite que hay que aumentar."
+    "note": "Con autoscaling, Dataflow sube hasta maxNumWorkers; es el límite que hay que aumentar.",
+    "why": {
+     "A": "La zona no cambia la capacidad de escalar.",
+     "B": "El número de workers inicial no fija el máximo.",
+     "C": "El tamaño de disco no permite escalar."
+    }
    }
   },
   {
@@ -1528,7 +1739,12 @@
     "answer": [
      "B"
     ],
-    "note": "Leer solo los campos necesarios con fromQuery escanea menos datos que leer la tabla entera."
+    "note": "Leer solo los campos necesarios con fromQuery escanea menos datos que leer la tabla entera.",
+    "why": {
+     "A": "Especificar la tabla no reduce lo que se lee.",
+     "C": "Los esquemas no mejoran el rendimiento de lectura.",
+     "D": "Devolver filas completas no lee menos datos."
+    }
    }
   },
   {
@@ -1564,7 +1780,11 @@
      "B",
      "C"
     ],
-    "note": "Según la respuesta clásica: desde la consola se pueden cargar datos anidados y repetidos (JSON/Avro) y ficheros locales pequeños. Los comodines solo funcionan desde Cloud Storage, no subiendo ficheros."
+    "note": "Según la respuesta clásica: desde la consola se pueden cargar datos anidados y repetidos (JSON/Avro) y ficheros locales pequeños. Los comodines solo funcionan desde Cloud Storage, no subiendo ficheros.",
+    "why": {
+     "A": "No se suben ficheros SQL para cargar datos.",
+     "D": "La interfaz web no carga varios ficheros con comodín."
+    }
    }
   }
  ]
