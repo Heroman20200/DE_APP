@@ -10,4 +10,4 @@ window.FIREBASE_CONFIG = {
 };
 
 // Clave pública de reCAPTCHA v3 para App Check (vacía = desactivado).
-window.APPCHECK_SITE_KEY = "";
+window.APPCHECK_SITE_KEY = "6LccWjcuAAAAAMoL6m8iM4_0AmNW-tCRppcy_o3h";
