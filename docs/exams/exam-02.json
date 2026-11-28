@@ -34,7 +34,12 @@
     "answer": [
      "A"
     ],
-    "note": "Datos que casi nunca se leen y se guardan 7 años: Archive es la clase más barata (mínimo 365 días)."
+    "note": "Datos que casi nunca se leen y se guardan 7 años: Archive es la clase más barata (mínimo 365 días).",
+    "why": {
+     "B": "Coldline es más cara de almacenar que Archive para datos que no se leen.",
+     "C": "Multi-region es Standard: cara para datos que no se leen.",
+     "D": "Dual-region es Standard: cara para datos que no se leen."
+    }
    }
   },
   {
@@ -68,7 +73,12 @@
     "answer": [
      "A"
     ],
-    "note": "Análisis en streaming con ventanas de la última hora en un servicio gestionado: Dataflow."
+    "note": "Análisis en streaming con ventanas de la última hora en un servicio gestionado: Dataflow.",
+    "why": {
+     "B": "Dataproc es Hadoop y Spark gestionado, pero hay que administrar clústeres; Dataflow es más adecuado para streaming.",
+     "C": "Data Fusion es ETL visual, sobre todo batch, no análisis en streaming con ventanas.",
+     "D": "Firestore es una base de datos, no un motor de procesamiento."
+    }
    }
   },
   {
@@ -102,7 +112,12 @@
     "answer": [
      "A"
     ],
-    "note": "Los DAG de Airflow se escriben en Python y Cloud Composer es Airflow gestionado. Cloud Workflows no ejecuta DAG de Airflow."
+    "note": "Los DAG de Airflow se escriben en Python y Cloud Composer es Airflow gestionado. Cloud Workflows no ejecuta DAG de Airflow.",
+    "why": {
+     "B": "Los DAG de Airflow se escriben en Python, no en SQL.",
+     "C": "Airflow no usa SQL para los DAG, y Workflows no ejecuta Airflow.",
+     "D": "Cloud Workflows no ejecuta DAG de Airflow."
+    }
    }
   },
   {
@@ -136,7 +151,12 @@
     "answer": [
      "A"
     ],
-    "note": "Con dos clústeres (replicación) y app profiles separados, las escrituras y los batch no compiten por los mismos nodos."
+    "note": "Con dos clústeres (replicación) y app profiles separados, las escrituras y los batch no compiten por los mismos nodos.",
+    "why": {
+     "B": "Spanner no es un almacén para analítica batch y copiar datos añade coste y complejidad.",
+     "C": "Firestore no es un almacén de datos para analítica batch.",
+     "D": "Otras tablas en la misma instancia siguen compartiendo los mismos nodos: no aíslan la carga."
+    }
    }
   },
   {
@@ -170,7 +190,12 @@
     "answer": [
      "C"
     ],
-    "note": "Analistas que saben SQL y datos relacionales: BigQuery ML entrena modelos con SQL."
+    "note": "Analistas que saben SQL y datos relacionales: BigQuery ML entrena modelos con SQL.",
+    "why": {
+     "A": "Bigtable no hace ML ni se consulta con SQL estándar.",
+     "B": "Las TPU son hardware y exigen programar.",
+     "D": "Data Fusion es ETL, no entrena modelos."
+    }
    }
   },
   {
@@ -204,7 +229,12 @@
     "answer": [
      "A"
     ],
-    "note": "Una réplica de lectura descarga las lecturas del primario sin cambiar casi nada en la aplicación."
+    "note": "Una réplica de lectura descarga las lecturas del primario sin cambiar casi nada en la aplicación.",
+    "why": {
+     "B": "Una caché obliga a cambiar la aplicación para usarla.",
+     "C": "Mantener otra base sincronizada con CDC es mucho más complejo que una réplica de lectura.",
+     "D": "Reescribir consultas sí cambia la aplicación; la réplica de lectura no."
+    }
    }
   },
   {
@@ -238,7 +268,12 @@
     "answer": [
      "A"
     ],
-    "note": "Predecir una cantidad numérica (unidades vendidas) es regresión; clasificación predice categorías."
+    "note": "Predecir una cantidad numérica (unidades vendidas) es regresión; clasificación predice categorías.",
+    "why": {
+     "B": "La clasificación predice categorías, no cantidades.",
+     "C": "«Feature» no es un tipo de modelo.",
+     "D": "El aprendizaje por refuerzo es para agentes que toman decisiones."
+    }
    }
   },
   {
@@ -272,7 +307,12 @@
     "answer": [
      "D"
     ],
-    "note": "La retropropagación calcula los gradientes y el descenso de gradiente actualiza los pesos con ellos."
+    "note": "La retropropagación calcula los gradientes y el descenso de gradiente actualiza los pesos con ellos.",
+    "why": {
+     "A": "L1 es regularización, no el método que actualiza los parámetros.",
+     "B": "L2 es regularización, no el método que actualiza los parámetros.",
+     "C": "Los feature crosses crean features nuevas; no actualizan parámetros."
+    }
    }
   },
   {
@@ -312,7 +352,12 @@
      "B",
      "C"
     ],
-    "note": "Usar Cloud Storage en lugar de HDFS y no pasar de ~30% de VMs preemptibles (secundarias) son buenas prácticas clásicas de Dataproc."
+    "note": "Usar Cloud Storage en lugar de HDFS y no pasar de ~30% de VMs preemptibles (secundarias) son buenas prácticas clásicas de Dataproc.",
+    "why": {
+     "A": "Guardar en HDFS ata los datos al clúster; se recomienda Cloud Storage.",
+     "D": "Los nodos preemptibles no deberían guardar HDFS: si se pierden, se pierden datos.",
+     "E": "El autoescalado se recomienda para ahorrar costes."
+    }
    }
   },
   {
@@ -346,7 +391,12 @@
     "answer": [
      "B"
     ],
-    "note": "Bigtable recomienda no pasar de unas 100 column families por tabla; 200 degrada el rendimiento."
+    "note": "Bigtable recomienda no pasar de unas 100 column families por tabla; 200 degrada el rendimiento.",
+    "why": {
+     "A": "500 KB por fila está bien dentro de los límites de Bigtable.",
+     "C": "Empezar la clave por un ID único reparte bien las escrituras.",
+     "D": "No existe ese límite de 5 columnas por familia."
+    }
    }
   },
   {
@@ -380,7 +430,12 @@
     "answer": [
      "C"
     ],
-    "note": "Desde otra nube (S3) y por red, Storage Transfer Service es gestionado, reintenta y verifica. Transfer Appliance es para datos on-premises."
+    "note": "Desde otra nube (S3) y por red, Storage Transfer Service es gestionado, reintenta y verifica. Transfer Appliance es para datos on-premises.",
+    "why": {
+     "A": "gsutil cp para 100 TB es lento y no gestiona bien los fallos.",
+     "B": "Dataflow no es una herramienta de transferencia de datos.",
+     "D": "Transfer Appliance es para datos en tu propio centro de datos, no en S3."
+    }
    }
   },
   {
@@ -414,7 +469,12 @@
     "answer": [
      "A"
     ],
-    "note": "Un proyecto por iniciativa dentro de una carpeta, y las políticas en la carpeta se heredan a todos los proyectos."
+    "note": "Un proyecto por iniciativa dentro de una carpeta, y las políticas en la carpeta se heredan a todos los proyectos.",
+    "why": {
+     "B": "Las carpetas contienen proyectos, no al revés.",
+     "C": "Funciona, pero las restricciones afectarían a toda la organización y no solo a estas iniciativas.",
+     "D": "Las organizaciones no van dentro de proyectos; la jerarquía está al revés."
+    }
    }
   },
   {
@@ -448,7 +508,12 @@
     "answer": [
      "A"
     ],
-    "note": "Rsync compara origen y destino, así que relanzar el mismo comando solo copia lo que falta."
+    "note": "Rsync compara origen y destino, así que relanzar el mismo comando solo copia lo que falta.",
+    "why": {
+     "B": "Ese comando no existe.",
+     "C": "rsync no tiene parámetro --resume; repetir el comando ya salta lo copiado.",
+     "D": "rsync no tiene parámetro --upload."
+    }
    }
   },
   {
@@ -482,7 +547,12 @@
     "answer": [
      "B"
     ],
-    "note": "Buena práctica: roles a grupos, no a usuarios, y un grupo por función para no dar a los analistas permisos de ingeniero."
+    "note": "Buena práctica: roles a grupos, no a usuarios, y un grupo por función para no dar a los analistas permisos de ingeniero.",
+    "why": {
+     "A": "Dar roles usuario a usuario es difícil de mantener.",
+     "C": "Un único grupo da a los analistas permisos de ingeniero que no necesitan.",
+     "D": "Dar roles usuario a usuario es difícil de mantener y da permisos de más."
+    }
    }
   },
   {
@@ -516,7 +586,12 @@
     "answer": [
      "B"
     ],
-    "note": "Los managed instance groups escalan VMs automáticamente según la CPU."
+    "note": "Los managed instance groups escalan VMs automáticamente según la CPU.",
+    "why": {
+     "A": "Kubernetes ejecuta contenedores; habría que rehacer la plataforma basada en VMs.",
+     "C": "Los grupos no gestionados no autoescalan.",
+     "D": "Cloud Run ejecuta contenedores, no VMs."
+    }
    }
   },
   {
@@ -550,7 +625,12 @@
     "answer": [
      "B"
     ],
-    "note": "Bigtable es un mapa disperso multidimensional y es gestionado. Cassandra sería la alternativa open source, pero el CIO prefiere gestionado."
+    "note": "Bigtable es un mapa disperso multidimensional y es gestionado. Cassandra sería la alternativa open source, pero el CIO prefiere gestionado.",
+    "why": {
+     "A": "Cassandra no está basada en el modelo de Bigtable ni es compatible con su API.",
+     "C": "BigQuery es analítico y no es de código abierto.",
+     "D": "Spanner es relacional y no es de código abierto."
+    }
    }
   },
   {
@@ -584,7 +664,12 @@
     "answer": [
      "A"
     ],
-    "note": "Roles/dataproc.editor permite parar clústeres e instanciar plantillas de flujo sin dar permisos de admin (que además gestiona IAM)."
+    "note": "Roles/dataproc.editor permite parar clústeres e instanciar plantillas de flujo sin dar permisos de admin (que además gestiona IAM).",
+    "why": {
+     "B": "Admin da muchos más permisos de los necesarios.",
+     "C": "Viewer no permite parar clústeres.",
+     "D": "Un rol personalizado no hace falta si existe uno predefinido que encaja; es más trabajo de mantener."
+    }
    }
   },
   {
@@ -624,7 +709,12 @@
      "A",
      "C"
     ],
-    "note": "Para repartir claves en Spanner: hash de la clave o secuencias con bits invertidos. Autoincrementales y timestamps concentran las escrituras."
+    "note": "Para repartir claves en Spanner: hash de la clave o secuencias con bits invertidos. Autoincrementales y timestamps concentran las escrituras.",
+    "why": {
+     "B": "Los valores autoincrementales concentran las escrituras al final de la clave.",
+     "D": "Las marcas de tiempo concentran las escrituras al final de la clave.",
+     "E": "Empezar por un atributo de baja cardinalidad concentra las filas en pocos rangos."
+    }
    }
   },
   {
@@ -664,7 +754,12 @@
      "C",
      "D"
     ],
-    "note": "GDPR por tratar datos personales de residentes en la UE y PCI DSS porque un minorista procesa pagos con tarjeta. HIPAA y SOX no aplican."
+    "note": "GDPR por tratar datos personales de residentes en la UE y PCI DSS porque un minorista procesa pagos con tarjeta. HIPAA y SOX no aplican.",
+    "why": {
+     "A": "HIPAA es para datos de salud en EE. UU.",
+     "B": "SOX regula la información financiera de empresas cotizadas en EE. UU.",
+     "E": "Es una ley bancaria de EE. UU. sobre disponibilidad de fondos."
+    }
    }
   },
   {
@@ -698,7 +793,12 @@
     "answer": [
      "C"
     ],
-    "note": "Kubeflow ejecuta pipelines de ML sobre Kubernetes, aprovechando lo que ya saben."
+    "note": "Kubeflow ejecuta pipelines de ML sobre Kubernetes, aprovechando lo que ya saben.",
+    "why": {
+     "A": "Vertex AI es gestionado y no aprovecha su experiencia en Kubernetes.",
+     "B": "AutoML Tables entrena modelos tabulares; no ejecuta pipelines en Kubernetes.",
+     "D": "Composer orquesta flujos con Airflow, no pipelines de ML en Kubernetes."
+    }
    }
   },
   {
@@ -732,7 +832,12 @@
     "answer": [
      "A"
     ],
-    "note": "Como respuesta del examen, con un matiz: esa restricción bloquea crear claves; la que impide crear cuentas de servicio es iam.disableServiceAccountCreation. Aun así, una política de organización es la causa más probable."
+    "note": "Como respuesta del examen, con un matiz: esa restricción bloquea crear claves; la que impide crear cuentas de servicio es iam.disableServiceAccountCreation. Aun así, una política de organización es la causa más probable.",
+    "why": {
+     "B": "Las cuentas de servicio no dependen de un fichero deployment.yaml.",
+     "C": "Los registros DNS no tienen nada que ver con crear cuentas de servicio.",
+     "D": "Las políticas de organización se aplican a nodos de la jerarquía, no a grupos IAM."
+    }
    }
   },
   {
@@ -766,7 +871,12 @@
     "answer": [
      "A"
     ],
-    "note": "Acceso aproximadamente mensual = Nearline (mínimo 30 días). Coldline es para trimestral."
+    "note": "Acceso aproximadamente mensual = Nearline (mínimo 30 días). Coldline es para trimestral.",
+    "why": {
+     "B": "Coldline (mínimo 90 días) cobra más por cada lectura; con acceso mensual sale más caro que Nearline.",
+     "C": "Multi-regional es Standard: la más cara para datos que se leen una vez al mes.",
+     "D": "Los discos persistentes son para VMs y mucho más caros que un archivo en Cloud Storage."
+    }
    }
   },
   {
@@ -800,7 +910,12 @@
     "answer": [
      "B"
     ],
-    "note": "Job/system_lag mide el tiempo máximo que un elemento lleva esperando en el pipeline. data_watermark_age mide el retraso del watermark."
+    "note": "Job/system_lag mide el tiempo máximo que un elemento lleva esperando en el pipeline. data_watermark_age mide el retraso del watermark.",
+    "why": {
+     "A": "El watermark age mide el retraso del tiempo de evento, no cuánto lleva esperando un elemento.",
+     "C": "El tiempo transcurrido es del trabajo entero, no de cada elemento.",
+     "D": "El número de elementos no mide tiempos de espera."
+    }
    }
   },
   {
@@ -840,7 +955,12 @@
      "A",
      "E"
     ],
-    "note": "En la idea: evitar SELECT * y estimar bytes antes de lanzar. Ojo: el comando real es bq query --dry_run; --estimate-bytes no existe."
+    "note": "En la idea: evitar SELECT * y estimar bytes antes de lanzar. Ojo: el comando real es bq query --dry_run; --estimate-bytes no existe.",
+    "why": {
+     "B": "Las tablas particionadas reducen el coste; evitarlas lo aumenta.",
+     "C": "Las tablas agrupadas (clustered) reducen el coste; evitarlas lo aumenta.",
+     "D": "LIMIT no reduce los bytes leídos salvo casos concretos; no es una regla útil."
+    }
    }
   },
   {
@@ -874,7 +994,12 @@
     "answer": [
      "C"
     ],
-    "note": "Creo que es la C. No existe un rol predefinido bigquery.mvUpdater. Refrescar una vista materializada requiere bigquery.tables.updateData, que viene en bigquery.dataEditor."
+    "note": "Creo que es la C. No existe un rol predefinido bigquery.mvUpdater. Refrescar una vista materializada requiere bigquery.tables.updateData, que viene en bigquery.dataEditor.",
+    "why": {
+     "A": "dataOwner da muchos más permisos de los necesarios.",
+     "B": "Admin da muchísimos más permisos de los necesarios.",
+     "D": "Ese rol predefinido no existe."
+    }
    }
   },
   {
@@ -908,7 +1033,12 @@
     "answer": [
      "A"
     ],
-    "note": "Creo que es la A. Google recomienda uniform bucket-level access (permisos solo por IAM). Si cada equipo necesita accesos distintos, se separan en buckets distintos. Fine-grained (ACL por objeto) es la opción heredada."
+    "note": "Creo que es la A. Google recomienda uniform bucket-level access (permisos solo por IAM). Si cada equipo necesita accesos distintos, se separan en buckets distintos. Fine-grained (ACL por objeto) es la opción heredada.",
+    "why": {
+     "B": "El control fino por objeto (ACL) es más difícil de gestionar; Google recomienda el acceso uniforme.",
+     "C": "Las URL firmadas dan acceso temporal a terceros, no gestionan el acceso de equipos.",
+     "D": "Los documentos de política firmados son para subidas desde formularios, no para gestionar equipos."
+    }
    }
   },
   {
@@ -942,7 +1072,12 @@
     "answer": [
      "C"
     ],
-    "note": "Telemetría con escrituras de baja latencia y escalado a petabytes: Bigtable, aunque haya que cambiar la aplicación."
+    "note": "Telemetría con escrituras de baja latencia y escalado a petabytes: Bigtable, aunque haya que cambiar la aplicación.",
+    "why": {
+     "A": "Cloud SQL no escala a petabytes.",
+     "B": "Spanner escala, pero es relacional y más caro; para escrituras de baja latencia a escala de PB encaja mejor Bigtable.",
+     "D": "BigQuery es analítico; no da escrituras de baja latencia."
+    }
    }
   },
   {
@@ -982,7 +1117,12 @@
      "A",
      "B"
     ],
-    "note": "Kafka se sustituye por Pub/Sub (mensajería) y Flink por Dataflow (procesamiento en streaming)."
+    "note": "Kafka se sustituye por Pub/Sub (mensajería) y Flink por Dataflow (procesamiento en streaming).",
+    "why": {
+     "C": "Firestore es una base de datos de documentos, no un sistema de mensajería.",
+     "D": "Data Fusion es ETL visual, sobre todo batch; no sustituye a Flink en streaming.",
+     "E": "Composer orquesta flujos de trabajo; no ingiere mensajes ni procesa streams."
+    }
    }
   },
   {
@@ -1016,7 +1156,12 @@
     "answer": [
      "D"
     ],
-    "note": "Un sink del Log Router a Cloud Storage guarda los logs para herramientas de terceros y la lifecycle policy los borra a los 60 días."
+    "note": "Un sink del Log Router a Cloud Storage guarda los logs para herramientas de terceros y la lifecycle policy los borra a los 60 días.",
+    "why": {
+     "A": "Bigtable no es lo indicado para guardar logs y no tiene políticas de ciclo de vida.",
+     "B": "Montar Pub/Sub para esto es innecesario: el Log Router ya tiene sinks a Cloud Storage.",
+     "C": "Firestore no es un destino de logs."
+    }
    }
   },
   {
@@ -1050,7 +1195,12 @@
     "answer": [
      "B"
     ],
-    "note": "La propiedad de clúster dataproc:dataproc.scheduler.max-concurrent-jobs se fija al crear el clúster."
+    "note": "La propiedad de clúster dataproc:dataproc.scheduler.max-concurrent-jobs se fija al crear el clúster.",
+    "why": {
+     "A": "Esa propiedad no existe; el límite se configura en Dataproc.",
+     "C": "Las propiedades del clúster se fijan al crearlo, no al añadir workers.",
+     "D": "Matar trabajos con una función es un apaño frágil y pierde trabajo."
+    }
    }
   },
   {
@@ -1090,7 +1240,12 @@
      "C",
      "D"
     ],
-    "note": "Sin drivers la GPU no se usa: instálalos o usa una Deep Learning VM, que ya los trae."
+    "note": "Sin drivers la GPU no se usa: instálalos o usa una Deep Learning VM, que ya los trae.",
+    "why": {
+     "A": "Cambiar de framework no arregla la falta de drivers.",
+     "B": "La versión de Python no hace que TensorFlow use la GPU.",
+     "E": "Los permisos IAM no tienen nada que ver con acceder a la GPU de la VM."
+    }
    }
   },
   {
@@ -1124,7 +1279,12 @@
     "answer": [
      "C"
     ],
-    "note": "FlexRS abarata los batch usando VMs preemptibles a cambio de que el job pueda tardar más en empezar."
+    "note": "FlexRS abarata los batch usando VMs preemptibles a cambio de que el job pueda tardar más en empezar.",
+    "why": {
+     "A": "Dataflow Shuffle mejora el rendimiento, pero no es la opción de ahorro a cambio de esperar.",
+     "B": "Streaming Engine es para trabajos en streaming, no para abaratar batch.",
+     "D": "Cambiar de runner supone muchos más cambios."
+    }
    }
   },
   {
@@ -1158,7 +1318,12 @@
     "answer": [
      "A"
     ],
-    "note": "Buena práctica: clústeres efímeros por trabajo y datos en Cloud Storage, no en HDFS."
+    "note": "Buena práctica: clústeres efímeros por trabajo y datos en Cloud Storage, no en HDFS.",
+    "why": {
+     "B": "HDFS en local ata los datos al clúster, y con clústeres efímeros se perderían.",
+     "C": "Tener clústeres siempre encendidos cuesta más que usarlos efímeros.",
+     "D": "Clústeres siempre encendidos con HDFS local es justo lo que se quiere dejar atrás."
+    }
    }
   },
   {
@@ -1192,7 +1357,12 @@
     "answer": [
      "A"
     ],
-    "note": "Pub/Sub actúa de búfer: guarda los mensajes hasta que la aplicación puede procesarlos, así no se pierden."
+    "note": "Pub/Sub actúa de búfer: guarda los mensajes hasta que la aplicación puede procesarlos, así no se pierden.",
+    "why": {
+     "B": "Cloud Storage no es una cola: la aplicación tendría que gestionar qué ficheros ya leyó.",
+     "C": "Una base de datos no está pensada como buffer de ingesta masiva.",
+     "D": "Montar Hadoop y HBase en VMs es mucha administración para un simple buffer."
+    }
    }
   },
   {
@@ -1226,7 +1396,12 @@
     "answer": [
      "A"
     ],
-    "note": "Kubectl scale deployment <nombre> --replicas=4."
+    "note": "Kubectl scale deployment <nombre> --replicas=4.",
+    "why": {
+     "B": "Con --replicas 2 se quedaría igual.",
+     "C": "El parámetro es --replicas, no --deploy.",
+     "D": "El parámetro es --replicas, no --deploy."
+    }
    }
   },
   {
@@ -1260,7 +1435,12 @@
     "answer": [
      "C"
     ],
-    "note": "Las aplicaciones y pipelines se autentican con cuentas de servicio."
+    "note": "Las aplicaciones y pipelines se autentican con cuentas de servicio.",
+    "why": {
+     "A": "Un rol personalizado da permisos, pero no es una identidad para autenticarse.",
+     "B": "Las identidades de Workspace son de personas, no de procesos.",
+     "D": "Los roles básicos dan permisos de más y no son una identidad."
+    }
    }
   },
   {
@@ -1294,7 +1474,12 @@
     "answer": [
      "B"
     ],
-    "note": "Google cifra los datos en reposo con AES-256."
+    "note": "Google cifra los datos en reposo con AES-256.",
+    "why": {
+     "A": "Blowfish no es el algoritmo que usa Google.",
+     "C": "DES está obsoleto e inseguro.",
+     "D": "RSA es asimétrico; se usa para intercambiar claves, no para cifrar datos en reposo."
+    }
    }
   },
   {
@@ -1328,7 +1513,12 @@
     "answer": [
      "B"
     ],
-    "note": "MongoDB es de documentos y Firestore es la base de datos de documentos gestionada de Google."
+    "note": "MongoDB es de documentos y Firestore es la base de datos de documentos gestionada de Google.",
+    "why": {
+     "A": "Cloud SQL es relacional: habría que rediseñar el modelo de documentos.",
+     "C": "Dataproc es Hadoop y Spark, no una base de datos.",
+     "D": "Bigtable es clave-valor de columnas anchas, menos adecuado para documentos de jugador."
+    }
    }
   },
   {
@@ -1362,7 +1552,12 @@
     "answer": [
      "A"
     ],
-    "note": "El F-score (F1) combina precisión y recall en una sola métrica. RMSE y MSE son para regresión."
+    "note": "El F-score (F1) combina precisión y recall en una sola métrica. RMSE y MSE son para regresión.",
+    "why": {
+     "B": "RMSE es para regresión, no para clasificación.",
+     "C": "Los feature crosses no son una métrica.",
+     "D": "MSE es para regresión, no para clasificación."
+    }
    }
   },
   {
@@ -1396,7 +1591,12 @@
     "answer": [
      "D"
     ],
-    "note": "El número de nodos master (1 o 3 en alta disponibilidad) se elige al crear el clúster y no se puede cambiar después."
+    "note": "El número de nodos master (1 o 3 en alta disponibilidad) se elige al crear el clúster y no se puede cambiar después.",
+    "why": {
+     "A": "Ese comando no existe.",
+     "B": "Ese comando no existe.",
+     "C": "Ese comando no existe."
+    }
    }
   },
   {
@@ -1430,7 +1630,12 @@
     "answer": [
      "D"
     ],
-    "note": "Cada suscripción recibe su copia del mensaje; solo se borra cuando un suscriptor de cada suscripción lo ha confirmado (ack)."
+    "note": "Cada suscripción recibe su copia del mensaje; solo se borra cuando un suscriptor de cada suscripción lo ha confirmado (ack).",
+    "why": {
+     "A": "Se borra cuando lo confirman todas las suscripciones, no una por topic.",
+     "B": "Pub/Sub no tiene buckets.",
+     "C": "Con que una suscripción confirme no basta: cada suscripción tiene su copia."
+    }
    }
   },
   {
@@ -1470,7 +1675,12 @@
      "B",
      "E"
     ],
-    "note": "Los esquemas de Pub/Sub admiten Protocol Buffers y Avro."
+    "note": "Los esquemas de Pub/Sub admiten Protocol Buffers y Avro.",
+    "why": {
+     "A": "Pub/Sub no admite esquemas Parquet.",
+     "C": "Pub/Sub no admite esquemas CSV.",
+     "D": "Pub/Sub no admite esquemas Thrift."
+    }
    }
   },
   {
@@ -1504,7 +1714,12 @@
     "answer": [
      "A"
     ],
-    "note": "Consistencia fuerte, SQL y alcance global: Spanner."
+    "note": "Consistencia fuerte, SQL y alcance global: Spanner.",
+    "why": {
+     "B": "BigQuery es analítico, no transaccional.",
+     "C": "Firestore no usa SQL.",
+     "D": "Cloud SQL es regional; no escala bien a usuarios en tres continentes con consistencia fuerte."
+    }
    }
   },
   {
@@ -1538,7 +1753,12 @@
     "answer": [
      "D"
     ],
-    "note": "Cloud EKM usa claves guardadas en un gestor de claves externo a Google Cloud, y BigQuery lo admite como CMEK."
+    "note": "Cloud EKM usa claves guardadas en un gestor de claves externo a Google Cloud, y BigQuery lo admite como CMEK.",
+    "why": {
+     "A": "Data Catalog gestiona metadatos, no claves de cifrado.",
+     "B": "Cifrar fuera los datos no protege lo que se guarda en Google Cloud y añade gestión.",
+     "C": "Dataproc procesa datos; no gestiona claves."
+    }
    }
   },
   {
@@ -1572,7 +1792,12 @@
     "answer": [
      "A"
     ],
-    "note": "Transacciones con consistencia fuerte, modelo normalizado y expansión a varios continentes: Spanner."
+    "note": "Transacciones con consistencia fuerte, modelo normalizado y expansión a varios continentes: Spanner.",
+    "why": {
+     "B": "BigQuery es analítico, no la base de una aplicación.",
+     "C": "Cloud SQL es regional: no escala bien a varios continentes.",
+     "D": "Bigtable no admite modelos normalizados ni joins."
+    }
    }
   },
   {
@@ -1606,7 +1831,12 @@
     "answer": [
      "B"
     ],
-    "note": "Dataproc admite nodos de único inquilino: creas un grupo de nodos sole-tenant y lo indicas al crear el clúster."
+    "note": "Dataproc admite nodos de único inquilino: creas un grupo de nodos sole-tenant y lo indicas al crear el clúster.",
+    "why": {
+     "A": "Es falso: Dataproc sí admite nodos sole-tenant.",
+     "C": "El autoescalado no decide si un nodo es sole-tenant.",
+     "D": "Dataproc no usa grupos de instancias no gestionados para sus nodos."
+    }
    }
   },
   {
@@ -1640,7 +1870,12 @@
     "answer": [
      "D"
     ],
-    "note": "Dialogflow es el servicio para crear chatbots conversacionales."
+    "note": "Dialogflow es el servicio para crear chatbots conversacionales.",
+    "why": {
+     "A": "Text-to-Speech solo convierte texto en voz; no entiende ni enruta preguntas.",
+     "B": "Speech-to-Text solo transcribe audio; no gestiona la conversación.",
+     "C": "AutoML Tables es para modelos con datos tabulares, no para chatbots."
+    }
    }
   },
   {
@@ -1674,7 +1909,12 @@
     "answer": [
      "B"
     ],
-    "note": "Con pocas features y subajuste, los feature crosses añaden combinaciones no lineales que dan más capacidad al modelo."
+    "note": "Con pocas features y subajuste, los feature crosses añaden combinaciones no lineales que dan más capacidad al modelo.",
+    "why": {
+     "A": "«AI» no es una técnica.",
+     "C": "Gradient descent es el optimizador; ya se usa.",
+     "D": "Backpropagation ya se usa al entrenar; no corrige el subajuste."
+    }
    }
   },
   {
@@ -1708,7 +1948,12 @@
     "answer": [
      "B"
     ],
-    "note": "Acceso mensual y coste mínimo: Nearline. Los discos persistentes son mucho más caros para 200 TB."
+    "note": "Acceso mensual y coste mínimo: Nearline. Los discos persistentes son mucho más caros para 200 TB.",
+    "why": {
+     "A": "Multi-region es Standard: más cara para datos que se leen una vez al mes.",
+     "C": "Los discos SSD son caros y no son para almacenamiento de archivo.",
+     "D": "Los discos persistentes son caros y no son para almacenamiento de archivo."
+    }
    }
   },
   {
@@ -1742,7 +1987,12 @@
     "answer": [
      "A"
     ],
-    "note": "La política de organización Resource Location Restriction se aplica a los topics de Pub/Sub y limita en qué regiones se guardan los mensajes."
+    "note": "La política de organización Resource Location Restriction se aplica a los topics de Pub/Sub y limita en qué regiones se guardan los mensajes.",
+    "why": {
+     "B": "La restricción sobre buckets no afecta a Pub/Sub.",
+     "C": "Los endpoints regionales no controlan dónde se almacenan los mensajes.",
+     "D": "Los endpoints regionales no controlan dónde se almacenan los mensajes."
+    }
    }
   },
   {
@@ -1776,7 +2026,12 @@
     "answer": [
      "A"
     ],
-    "note": "La regularización L2 penaliza los pesos grandes y reduce el sobreajuste."
+    "note": "La regularización L2 penaliza los pesos grandes y reduce el sobreajuste.",
+    "why": {
+     "B": "Gradient descent es el optimizador, no evita el sobreajuste.",
+     "C": "Backpropagation es como se entrena la red, no evita el sobreajuste.",
+     "D": "La ingeniería de etiquetas no es una técnica contra el sobreajuste."
+    }
    }
   },
   {
@@ -1810,7 +2065,12 @@
     "answer": [
      "C"
     ],
-    "note": "Key Visualizer muestra mapas de calor de acceso por rango de row keys y deja ver los hotspots."
+    "note": "Key Visualizer muestra mapas de calor de acceso por rango de row keys y deja ver los hotspots.",
+    "why": {
+     "A": "Cloud Monitoring da métricas generales, no patrones de acceso por clave.",
+     "B": "Cloud Logging no muestra patrones de acceso por clave.",
+     "D": "Ese producto no existe."
+    }
    }
   },
   {
@@ -1844,7 +2104,12 @@
     "answer": [
      "B"
     ],
-    "note": "Los datos de un pipeline de Beam son PCollections, que pueden ser de pares clave-valor (KV)."
+    "note": "Los datos de un pipeline de Beam son PCollections, que pueden ser de pares clave-valor (KV).",
+    "why": {
+     "A": "Una conexión a base de datos no es una construcción de Beam para pares clave-valor.",
+     "C": "Una UDF es genérica; no es la construcción típica para pares clave-valor.",
+     "D": "El watermark mide el progreso del tiempo de evento."
+    }
    }
   },
   {
@@ -1878,7 +2143,12 @@
     "answer": [
      "B"
     ],
-    "note": "Data Fusion crea clústeres de Dataproc actuando como una cuenta de servicio, así que su agente necesita el rol Service Account User."
+    "note": "Data Fusion crea clústeres de Dataproc actuando como una cuenta de servicio, así que su agente necesita el rol Service Account User.",
+    "why": {
+     "A": "Data Fusion crea sus propios clústeres; crearlo antes no arregla los permisos.",
+     "C": "El permiso lo necesita la cuenta de Data Fusion, no Dataproc.",
+     "D": "La zona no tiene que ver con un error de autorización."
+    }
    }
   }
  ]

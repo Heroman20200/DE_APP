@@ -34,7 +34,12 @@
     "answer": [
      "D"
     ],
-    "note": "Según la respuesta clásica. Con CSEK la clave la pones tú y Google no la guarda; guardarla en otro proyecto con acceso restringido mantiene el «no confíes en nadie». Memorystore (C) no es un sitio seguro para un secreto permanente."
+    "note": "Según la respuesta clásica. Con CSEK la clave la pones tú y Google no la guarda; guardarla en otro proyecto con acceso restringido mantiene el «no confíes en nadie». Memorystore (C) no es un sitio seguro para un secreto permanente.",
+    "why": {
+     "A": "Las claves de Cloud KMS las guarda Google, así que no es «trust no one».",
+     "B": "Las claves de Cloud KMS las guarda Google, así que no es «trust no one».",
+     "C": "Si la clave CSEK se guarda en el mismo proyecto, quien acceda a él puede descifrar."
+    }
    }
   },
   {
@@ -68,7 +73,12 @@
     "answer": [
      "A"
     ],
-    "note": "Dataproc gestionado, disco estándar (más barato que SSD para batch), workers preemptibles y datos en Cloud Storage en vez de HDFS."
+    "note": "Dataproc gestionado, disco estándar (más barato que SSD para batch), workers preemptibles y datos en Cloud Storage en vez de HDFS.",
+    "why": {
+     "B": "Los discos SSD encarecen sin necesidad para trabajos batch que leen de Cloud Storage.",
+     "C": "Gestionar Hadoop en VMs propias no es un servicio gestionado.",
+     "D": "VMs preemptibles con HDFS pierden datos cuando se reclaman, y no es gestionado."
+    }
    }
   },
   {
@@ -102,7 +112,12 @@
     "answer": [
      "C"
     ],
-    "note": "Jobs programados, unos en secuencia y otros en paralelo: un DAG en Cloud Composer. Las Workflow Templates no traen programación por sí solas."
+    "note": "Jobs programados, unos en secuencia y otros en paralelo: un DAG en Cloud Composer. Las Workflow Templates no traen programación por sí solas.",
+    "why": {
+     "A": "Una plantilla de flujo no se programa sola ni gestiona horarios.",
+     "B": "Las acciones de inicialización preparan nodos; no orquestan trabajos.",
+     "D": "Un script propio es frágil y difícil de mantener frente a un orquestador."
+    }
    }
   },
   {
@@ -136,7 +151,12 @@
     "answer": [
      "B"
     ],
-    "note": "La Vision API genérica no sabe qué es un «paquete dañado»; hace falta un modelo propio entrenado con tus imágenes (AutoML) expuesto como API."
+    "note": "La Vision API genérica no sabe qué es un «paquete dañado»; hace falta un modelo propio entrenado con tus imágenes (AutoML) expuesto como API.",
+    "why": {
+     "A": "Analizar por lotes no es tiempo real, y BigQuery ML no es para imágenes de cámara.",
+     "C": "Vision API genérica no sabe qué es un paquete dañado.",
+     "D": "Entrenar en un notebook no es una solución en producción ni en tiempo real."
+    }
    }
   },
   {
@@ -170,7 +190,12 @@
     "answer": [
      "C"
     ],
-    "note": "Como respuesta del banco: datos transaccionales relacionales de 20 TB que deben escalar apuntan a Spanner. Matiz: hoy Cloud SQL admite hasta 64 TB, así que si la pregunta no pide escala horizontal, Cloud SQL también sería defendible."
+    "note": "Como respuesta del banco: datos transaccionales relacionales de 20 TB que deben escalar apuntan a Spanner. Matiz: hoy Cloud SQL admite hasta 64 TB, así que si la pregunta no pide escala horizontal, Cloud SQL también sería defendible.",
+    "why": {
+     "A": "20 TB de transacciones es mucho para una sola instancia de Cloud SQL y limita el crecimiento.",
+     "B": "Bigtable no es transaccional ni relacional.",
+     "D": "Datastore no es adecuado para un sistema transaccional relacional de 20 TB."
+    }
    }
   },
   {
@@ -204,7 +229,12 @@
     "answer": [
      "A"
     ],
-    "note": "2 PB a 20 Mb/s tardarían años; Transfer Appliance (envío físico) es la única forma de hacerlo en 6 meses."
+    "note": "2 PB a 20 Mb/s tardarían años; Transfer Appliance (envío físico) es la única forma de hacerlo en 6 meses.",
+    "why": {
+     "B": "Comprimir no basta: 2 PB a 20 Mb/s tardarían décadas.",
+     "C": "Storage Transfer Service sigue usando la red, que es demasiado lenta.",
+     "D": "Limitar el ancho de banda lo hace aún más lento."
+    }
    }
   },
   {
@@ -238,7 +268,12 @@
     "answer": [
      "A"
     ],
-    "note": "Particionar por fecha para filtrar los últimos 30 días y clusterizar de lo general a lo concreto: estado, ciudad, tienda."
+    "note": "Particionar por fecha para filtrar los últimos 30 días y clusterizar de lo general a lo concreto: estado, ciudad, tienda.",
+    "why": {
+     "B": "El orden del clustering debe ir de lo general a lo concreto: estado, ciudad, tienda.",
+     "C": "Sin particionar por fecha, cada consulta de 30 días lee toda la tabla.",
+     "D": "Sin particionar por fecha, cada consulta de 30 días lee toda la tabla."
+    }
    }
   },
   {
@@ -272,7 +307,12 @@
     "answer": [
      "A"
     ],
-    "note": "Creo que es la A. 6 TB caben de sobra en Cloud SQL, que es gestionado, transaccional, usa SQL y aumenta el almacenamiento automáticamente. Spanner tiene sentido para escala horizontal o global, que aquí no se pide, y es mucho más caro."
+    "note": "Creo que es la A. 6 TB caben de sobra en Cloud SQL, que es gestionado, transaccional, usa SQL y aumenta el almacenamiento automáticamente. Spanner tiene sentido para escala horizontal o global, que aquí no se pide, y es mucho más caro.",
+    "why": {
+     "B": "Bigtable es NoSQL: no tiene transacciones entre filas ni SQL completo.",
+     "C": "Spanner funciona, pero para 6 TB es mucho más caro que Cloud SQL.",
+     "D": "Datastore es NoSQL y no se consulta con SQL estándar."
+    }
    }
   },
   {
@@ -306,7 +346,12 @@
     "answer": [
      "D"
     ],
-    "note": "Vistas autorizadas en un dataset por equipo: cada equipo ve solo su dataset de vistas, y las vistas están autorizadas a leer el dataset original."
+    "note": "Vistas autorizadas en un dataset por equipo: cada equipo ve solo su dataset de vistas, y las vistas están autorizadas a leer el dataset original.",
+    "why": {
+     "A": "Dar permisos tabla a tabla es difícil de mantener.",
+     "B": "Una vista normal no da acceso sin permisos sobre las tablas originales.",
+     "C": "En el mismo dataset que los datos, los permisos del dataset dejarían ver también las tablas."
+    }
    }
   },
   {
@@ -340,7 +385,12 @@
     "answer": [
      "C"
     ],
-    "note": "Storage Transfer Service para datos on-premises usa agentes locales que envían los datos hacia fuera, sin exponer el entorno a internet."
+    "note": "Storage Transfer Service para datos on-premises usa agentes locales que envían los datos hacia fuera, sin exponer el entorno a internet.",
+    "why": {
+     "A": "Cloud Scheduler no transfiere datos.",
+     "B": "Transfer Appliance es para cargas únicas, no para 100 GB diarios.",
+     "D": "Copiar datasets solo funciona entre datasets de BigQuery, no desde tu centro de datos."
+    }
    }
   },
   {
@@ -374,7 +424,12 @@
     "answer": [
      "C"
     ],
-    "note": "Dataproc ejecuta Spark ML sin reescribir nada y el conector de BigQuery lee los datos directamente."
+    "note": "Dataproc ejecuta Spark ML sin reescribir nada y el conector de BigQuery lee los datos directamente.",
+    "why": {
+     "A": "Vertex AI no entrena modelos Spark ML directamente.",
+     "B": "Reescribir en TensorFlow es mucho trabajo innecesario.",
+     "D": "Gestionar Spark en VMs y exportar datos es más trabajo que usar Dataproc con el conector de BigQuery."
+    }
    }
   },
   {
@@ -408,7 +463,12 @@
     "answer": [
      "C"
     ],
-    "note": "Para un origen POSIX on-premises, Storage Transfer Service con agentes instalados en tu centro de datos y un job semanal."
+    "note": "Para un origen POSIX on-premises, Storage Transfer Service con agentes instalados en tu centro de datos y un job semanal.",
+    "why": {
+     "A": "gsutil programado no es la opción gestionada y fiable que recomienda Google.",
+     "B": "Transfer Appliance es para cargas únicas, y no se transfiere a un clúster de GKE.",
+     "D": "Los agentes deben ir en tu centro de datos, junto a los datos, no en una VM de Google Cloud."
+    }
    }
   },
   {
@@ -442,7 +502,12 @@
     "answer": [
      "B"
     ],
-    "note": "One-hot encoding con SQL en BigQuery convierte cada ciudad en una columna binaria. (El enunciado dice «state column» por error; se refiere a la de ciudad.)"
+    "note": "One-hot encoding con SQL en BigQuery convierte cada ciudad en una columna binaria. (El enunciado dice «state column» por error; se refiere a la de ciudad.)",
+    "why": {
+     "A": "Excluir la ciudad elimina justo la variable clave.",
+     "C": "Generar el vocabulario con TensorFlow añade complejidad; en BigQuery basta con SQL.",
+     "D": "Asignar un número por región pierde información y crea un orden falso entre ciudades."
+    }
    }
   },
   {
@@ -476,7 +541,12 @@
     "answer": [
      "C"
     ],
-    "note": "Corriges con Dataflow y escribes en un destino nuevo, así el original se conserva para cumplimiento."
+    "note": "Corriges con Dataflow y escribes en un destino nuevo, así el original se conserva para cumplimiento.",
+    "why": {
+     "A": "Borrar filas pierde datos en lugar de corregirlos.",
+     "B": "Borrar filas pierde datos, y una VM no es un servicio gestionado.",
+     "D": "Sobrescribir el original incumple la obligación de conservarlo."
+    }
    }
   },
   {
@@ -510,7 +580,12 @@
     "answer": [
      "A"
     ],
-    "note": "Una media móvil de una hora se calcula con una ventana deslizante en Dataflow, leyendo de Kafka con KafkaIO."
+    "note": "Una media móvil de una hora se calcula con una ventana deslizante en Dataflow, leyendo de Kafka con KafkaIO.",
+    "why": {
+     "B": "Una ventana fija de 1 hora solo avisa una vez por hora, no es una media móvil.",
+     "C": "Contar filas cada hora no es una media móvil y añade almacenamiento innecesario.",
+     "D": "Contar filas cada hora no es una media móvil y añade almacenamiento innecesario."
+    }
    }
   },
   {
@@ -544,7 +619,12 @@
     "answer": [
      "C"
     ],
-    "note": "Según el banco: Bigtable (sin coste por consulta) con tabla estrecha y row key id del equipo + tiempo, como recomienda Google para series temporales. Ojo: en muchas fuentes esta pregunta se da como D (tabla ancha por minuto); ambas usan Bigtable."
+    "note": "Según el banco: Bigtable (sin coste por consulta) con tabla estrecha y row key id del equipo + tiempo, como recomienda Google para series temporales. Ojo: en muchas fuentes esta pregunta se da como D (tabla ancha por minuto); ambas usan Bigtable.",
+    "why": {
+     "A": "En BigQuery pagas por cada consulta, justo lo que se quiere evitar.",
+     "B": "Actualizar filas cada segundo en BigQuery es caro y no escala, y cada consulta se paga.",
+     "D": "Combinar valores por minuto en una fila complica las consultas ad hoc por segundo."
+    }
    }
   },
   {
@@ -578,7 +658,12 @@
     "answer": [
      "A"
     ],
-    "note": "Con TRANSFORM el preprocesado queda guardado en el modelo y se aplica solo al predecir, así no hay diferencias entre entrenamiento y predicción."
+    "note": "Con TRANSFORM el preprocesado queda guardado en el modelo y se aplica solo al predecir, así no hay diferencias entre entrenamiento y predicción.",
+    "why": {
+     "B": "Con TRANSFORM no hace falta transformar los datos antes de predecir; hacerlo duplica la transformación.",
+     "C": "Con una vista hay que repetir el preprocesado al predecir, lo que puede causar desviaciones.",
+     "D": "ML.EVALUATE evalúa el modelo; no sirve para predecir, y el preprocesado quedaría fuera."
+    }
    }
   },
   {
@@ -612,7 +697,12 @@
     "answer": [
      "C"
     ],
-    "note": "Un UUID v4 aleatorio reparte las escrituras. Tiempo epoch o ids crecientes crean hotspots."
+    "note": "Un UUID v4 aleatorio reparte las escrituras. Tiempo epoch o ids crecientes crean hotspots.",
+    "why": {
+     "A": "La hora como clave concentra todas las escrituras en un mismo punto.",
+     "B": "Empezar por el nombre del producto concentra escrituras en productos populares.",
+     "D": "Un número creciente concentra las escrituras al final de la tabla."
+    }
    }
   },
   {
@@ -646,7 +736,12 @@
     "answer": [
      "A"
     ],
-    "note": "Es el método recomendado: copia RDB a Cloud Storage e importación en Memorystore."
+    "note": "Es el método recomendado: copia RDB a Cloud Storage e importación en Memorystore.",
+    "why": {
+     "B": "Una réplica en Compute Engine añade pasos y coste innecesarios.",
+     "C": "Dataflow no es la herramienta para migrar Redis.",
+     "D": "Un script propio es más trabajo y propenso a errores que importar un RDB."
+    }
    }
   },
   {
@@ -680,7 +775,12 @@
     "answer": [
      "B"
     ],
-    "note": "La tabla ya está particionada por fecha; clusterizar por el id del paquete acelera las consultas que filtran por paquete."
+    "note": "La tabla ya está particionada por fecha; clusterizar por el id del paquete acelera las consultas que filtran por paquete.",
+    "why": {
+     "A": "Ya está particionada por fecha de ingesta; agrupar por esa misma columna no ayuda.",
+     "C": "Pasar datos a Cloud Storage hace las consultas más lentas.",
+     "D": "Particionar por otra fecha no ayuda a consultas por paquete."
+    }
    }
   },
   {
@@ -714,7 +814,12 @@
     "answer": [
      "D"
     ],
-    "note": "Dataflow en streaming escala con el volumen, y agregar por horas son ventanas fijas (tumbling) de 1 hora."
+    "note": "Dataflow en streaming escala con el volumen, y agregar por horas son ventanas fijas (tumbling) de 1 hora.",
+    "why": {
+     "A": "Una función por mensaje no escala bien ni agrega por horas.",
+     "B": "Una función programada no escala a grandes volúmenes.",
+     "C": "Un batch cada hora añade retraso y complica el control de mensajes."
+    }
    }
   },
   {
@@ -754,7 +859,12 @@
      "C",
      "D"
     ],
-    "note": "O copias los ORC al master y luego a HDFS con hadoop, o los montas como tablas externas de Hive con el conector de Cloud Storage y los replicas en tablas nativas."
+    "note": "O copias los ORC al master y luego a HDFS con hadoop, o los montas como tablas externas de Hive con el conector de Cloud Storage y los replicas en tablas nativas.",
+    "why": {
+     "A": "gsutil no copia a HDFS; habría que pasar por un nodo y usar hadoop fs.",
+     "B": "Copiarlos al disco de un nodo no los pone en HDFS ni los hace visibles para Hive.",
+     "E": "Pasar por BigQuery añade complejidad y coste sin necesidad."
+    }
    }
   },
   {
@@ -788,7 +898,12 @@
     "answer": [
      "C"
     ],
-    "note": "Serverless + SQL + datos estructurados: cargar en BigQuery y transformar con SQL (ELT). Dataproc no es serverless y Beam no es SQL."
+    "note": "Serverless + SQL + datos estructurados: cargar en BigQuery y transformar con SQL (ELT). Dataproc no es serverless y Beam no es SQL.",
+    "why": {
+     "A": "Seguir con Spark en Dataproc mantiene clústeres que hay que gestionar.",
+     "B": "Cloud SQL no está pensado para transformar grandes volúmenes.",
+     "D": "Reescribir en Beam es más trabajo que usar SQL en BigQuery."
+    }
    }
   },
   {
@@ -822,7 +937,12 @@
     "answer": [
      "D"
     ],
-    "note": "Según la respuesta clásica: si el side input es grande, un CoGroupByKey reparte el join entre workers y suele ser más rápido."
+    "note": "Según la respuesta clásica: si el side input es grande, un CoGroupByKey reparte el join entre workers y suele ser más rápido.",
+    "why": {
+     "A": "El formato de entrada no es el cuello de botella principal.",
+     "B": "Lotes más pequeños no aceleran el pipeline.",
+     "C": "Los reintentos añaden trabajo; no aceleran."
+    }
    }
   },
   {
@@ -860,7 +980,13 @@
     "answer": [
      "B"
     ],
-    "note": "Con solo 2 meses, lift-and-shift a Dataproc; usar Cloud Storage en vez de HDFS permite clústeres efímeros y ahorra más. (La E repite la B con otra explicación.)"
+    "note": "Con solo 2 meses, lift-and-shift a Dataproc; usar Cloud Storage en vez de HDFS permite clústeres efímeros y ahorra más. (La E repite la B con otra explicación.)",
+    "why": {
+     "A": "HDFS ata los datos al clúster y cuesta más que Cloud Storage.",
+     "C": "Modernizar Hive a BigQuery lleva más tiempo del que tienen.",
+     "D": "Modernizar todo en dos meses no es realista.",
+     "E": "Es la misma estrategia que la B, repetida en el banco."
+    }
    }
   },
   {
@@ -894,7 +1020,12 @@
     "answer": [
      "A"
     ],
-    "note": "--update con el mismo jobName sustituye el job en marcha conservando su estado, sin perder datos."
+    "note": "--update con el mismo jobName sustituye el job en marcha conservando su estado, sin perder datos.",
+    "why": {
+     "B": "Con un nombre nuevo se crea otro trabajo, no se actualiza el existente.",
+     "C": "Cancelar descarta los datos en curso.",
+     "D": "Drain no pierde datos, pero deja un hueco mientras arranca el nuevo trabajo; --update es directo."
+    }
    }
   },
   {
@@ -928,7 +1059,12 @@
     "answer": [
      "D"
     ],
-    "note": "Pub/Sub desacopla, Dataflow transforma, Cloud Storage guarda el raw barato e indefinido y BigQuery da SQL casi en tiempo real."
+    "note": "Pub/Sub desacopla, Dataflow transforma, Cloud Storage guarda el raw barato e indefinido y BigQuery da SQL casi en tiempo real.",
+    "why": {
+     "A": "Ficheros JSON en Cloud Storage no dan consultas SQL casi en tiempo real.",
+     "B": "Cloud SQL con exportaciones periódicas no escala ni da SQL en tiempo real sobre todo el histórico.",
+     "C": "Spark para convertir a Avro es más complejo que un pipeline de Dataflow."
+    }
    }
   },
   {
@@ -962,7 +1098,12 @@
     "answer": [
      "D"
     ],
-    "note": "El token con cifrado que preserva el formato es determinista: el mismo valor da siempre el mismo token, así los joins siguen funcionando."
+    "note": "El token con cifrado que preserva el formato es determinista: el mismo valor da siempre el mismo token, así los joins siguen funcionando.",
+    "why": {
+     "A": "Guardar los datos sin tokenizar en un bucket mantiene la PII expuesta.",
+     "B": "Redactar rompe la integridad referencial, y guardar la copia sin redactar mantiene la PII.",
+     "C": "Escanear BigQuery no actúa en tiempo real sobre los ficheros en streaming."
+    }
    }
   },
   {
@@ -996,7 +1137,12 @@
     "answer": [
      "A"
     ],
-    "note": "BigQuery tiene funciones geoespaciales (GIS), BigQuery ML para predecir y se conecta a dashboards."
+    "note": "BigQuery tiene funciones geoespaciales (GIS), BigQuery ML para predecir y se conecta a dashboards.",
+    "why": {
+     "B": "Bigtable no tiene ML ni funciones geoespaciales nativas.",
+     "C": "Datastore no tiene ML ni funciones geoespaciales nativas.",
+     "D": "PostgreSQL tiene funciones geoespaciales, pero no ML nativo ni escala analítica."
+    }
    }
   },
   {
@@ -1030,7 +1176,12 @@
     "answer": [
      "B"
     ],
-    "note": "Para jobs con mucho I/O en datos intermedios, guardarlos en HDFS sobre disco persistente es más rápido que ir y volver a Cloud Storage."
+    "note": "Para jobs con mucho I/O en datos intermedios, guardarlos en HDFS sobre disco persistente es más rápido que ir y volver a Cloud Storage.",
+    "why": {
+     "A": "Más memoria no resuelve un problema de entrada/salida de disco.",
+     "C": "Más CPU no resuelve un problema de disco.",
+     "D": "Gestionar tarjetas de red no es posible ni útil en Dataproc."
+    }
    }
   },
   {
@@ -1064,7 +1215,12 @@
     "answer": [
      "D"
     ],
-    "note": "Dependencias, orden, reintentos y tareas mixtas (shell, Hadoop, BigQuery) de larga duración: orquestación con Cloud Composer."
+    "note": "Dependencias, orden, reintentos y tareas mixtas (shell, Hadoop, BigQuery) de larga duración: orquestación con Cloud Composer.",
+    "why": {
+     "A": "Scheduler lanza trabajos a una hora, pero no gestiona dependencias ni reintentos por paso.",
+     "B": "Dataflow procesa datos; no orquesta scripts, Hadoop y BigQuery.",
+     "C": "Cloud Functions tiene límites de duración y no gestiona dependencias entre pasos."
+    }
    }
   },
   {
@@ -1098,7 +1254,12 @@
     "answer": [
      "B"
     ],
-    "note": "Pub/Sub desacopla generadores y ejecutores de trabajos y escala sin tocar las aplicaciones."
+    "note": "Pub/Sub desacopla generadores y ejecutores de trabajos y escala sin tocar las aplicaciones.",
+    "why": {
+     "A": "Una API propia acopla las aplicaciones y hay que mantenerla.",
+     "C": "Una tabla como cola no escala y genera bloqueos.",
+     "D": "Una tabla como cola es una solución cara y poco natural."
+    }
    }
   },
   {
@@ -1132,7 +1293,12 @@
     "answer": [
      "D"
     ],
-    "note": "Pub/Sub para recibir de varios proveedores y Dataflow para limpiar los valores inválidos antes de llegar a BigQuery."
+    "note": "Pub/Sub para recibir de varios proveedores y Dataflow para limpiar los valores inválidos antes de llegar a BigQuery.",
+    "why": {
+     "A": "Cargar sin limpiar mete datos inválidos en el modelo.",
+     "B": "Cargar sin limpiar mete datos inválidos en el modelo.",
+     "C": "Cloud Functions no escala bien para streaming de varios proveedores."
+    }
    }
   },
   {
@@ -1172,7 +1338,12 @@
      "B",
      "C"
     ],
-    "note": "Más workers en Dataflow para escribir más rápido y más nodos en Bigtable para aguantar más lecturas y escrituras."
+    "note": "Más workers en Dataflow para escribir más rápido y más nodos en Bigtable para aguantar más lecturas y escrituras.",
+    "why": {
+     "A": "Ya se ejecuta en Dataflow; eso por sí solo no añade capacidad.",
+     "D": "Flatten une varias PCollections; no acelera la escritura.",
+     "E": "CoGroupByKey agrupa, añade trabajo y no acelera la escritura."
+    }
    }
   },
   {
@@ -1206,7 +1377,12 @@
     "answer": [
      "C"
     ],
-    "note": "Las operaciones personalizadas de TensorFlow que corren en CPU no van en TPU; una GPU acelera el resto y sigue permitiendo usar CPU."
+    "note": "Las operaciones personalizadas de TensorFlow que corren en CPU no van en TPU; una GPU acelera el resto y sigue permitiendo usar CPU.",
+    "why": {
+     "A": "Más memoria no acelera el cálculo del entrenamiento.",
+     "B": "e2 no es más rápida que n2.",
+     "D": "Las TPU no admiten ops personalizadas que deben ejecutarse en CPU."
+    }
    }
   },
   {
@@ -1240,7 +1416,12 @@
     "answer": [
      "D"
     ],
-    "note": "Particionar por fecha hace que la consulta de 30 días lea solo esas particiones, sin coste extra de almacenamiento. Desnormalizar duplicaría datos."
+    "note": "Particionar por fecha hace que la consulta de 30 días lea solo esas particiones, sin coste extra de almacenamiento. Desnormalizar duplicaría datos.",
+    "why": {
+     "A": "Desnormalizar puede ayudar, pero aumenta el almacenamiento.",
+     "B": "Dividir por cliente no ayuda a consultas por fecha.",
+     "C": "Materializar datos aumenta el almacenamiento."
+    }
    }
   },
   {
@@ -1280,7 +1461,12 @@
      "A",
      "B"
     ],
-    "note": "Si los workers están al 100% de CPU: más workers o workers más grandes."
+    "note": "Si los workers están al 100% de CPU: más workers o workers más grandes.",
+    "why": {
+     "C": "Moverlo fuera de la UE puede incumplir la ubicación de los datos y no añade CPU.",
+     "D": "Un buffer en Bigtable no resuelve la falta de CPU de los workers.",
+     "E": "Un buffer en Spanner no resuelve la falta de CPU de los workers."
+    }
    }
   },
   {
@@ -1314,7 +1500,12 @@
     "answer": [
      "A"
     ],
-    "note": "Automatizar primero los pocos intents que cubren la mayoría de peticiones da el mayor beneficio y libera a los agentes para lo complejo."
+    "note": "Automatizar primero los pocos intents que cubren la mayoría de peticiones da el mayor beneficio y libera a los agentes para lo complejo.",
+    "why": {
+     "B": "Las peticiones complejas son más difíciles de automatizar y cubren menos volumen.",
+     "C": "Mezclar no prioriza lo que más ahorra.",
+     "D": "El número de veces que aparece una palabra no es un criterio útil."
+    }
    }
   },
   {
@@ -1348,7 +1539,12 @@
     "answer": [
      "D"
     ],
-    "note": "Media móvil de 30 s calculada cada 5 s: ventana deslizante de 30 s con periodo de 5 s, emitiendo al cerrar cada ventana."
+    "note": "Media móvil de 30 s calculada cada 5 s: ventana deslizante de 30 s con periodo de 5 s, emitiendo al cerrar cada ventana.",
+    "why": {
+     "A": "Una ventana fija de 5 segundos no usa los últimos 30 segundos.",
+     "B": "Una ventana fija de 30 segundos solo emite cada 30 segundos.",
+     "C": "La ventana debe durar 30 segundos con periodo de 5, no durar 5."
+    }
    }
   },
   {
@@ -1382,7 +1578,12 @@
     "answer": [
      "B"
     ],
-    "note": "Terraform define la infraestructura (GPUs, SSD, red) y Cloud Build automatiza el despliegue con las imágenes más recientes."
+    "note": "Terraform define la infraestructura (GPUs, SSD, red) y Cloud Build automatiza el despliegue con las imágenes más recientes.",
+    "why": {
+     "A": "Scripts de arranque no gestionan bien la infraestructura ni los despliegues.",
+     "C": "No asegura usar la última imagen ni provisiona la infraestructura de forma reproducible.",
+     "D": "Dataflow no despliega contenedores en GKE."
+    }
    }
   },
   {
@@ -1416,7 +1617,12 @@
     "answer": [
      "B"
     ],
-    "note": "Un snapshot antes del despliegue y un Seek a ese snapshot permiten volver a recibir mensajes confirmados por error."
+    "note": "Un snapshot antes del despliegue y un Seek a ese snapshot permiten volver a recibir mensajes confirmados por error.",
+    "why": {
+     "A": "Probar en local ayuda, pero no permite recuperar mensajes si falla en producción.",
+     "C": "Un timestamp de Cloud Build no recupera los mensajes confirmados por error.",
+     "D": "Los mensajes confirmados por error no van a la cola de mensajes fallidos."
+    }
    }
   },
   {
@@ -1450,7 +1656,12 @@
     "answer": [
      "B"
     ],
-    "note": "Spanner con transacciones de lectura-escritura con bloqueo da ACID y SQL. Las lecturas obsoletas (stale) sacrifican consistencia."
+    "note": "Spanner con transacciones de lectura-escritura con bloqueo da ACID y SQL. Las lecturas obsoletas (stale) sacrifican consistencia.",
+    "why": {
+     "A": "Las lecturas obsoletas sacrifican la consistencia.",
+     "C": "BigQuery no es una base transaccional.",
+     "D": "Cloud SQL es regional y las consultas federadas no aportan ACID."
+    }
    }
   },
   {
@@ -1484,7 +1695,12 @@
     "answer": [
      "C"
     ],
-    "note": "Sin internet, las dependencias se dejan en un bucket accesible desde la VPC (acceso privado a Google) y la acción de inicialización las coge de ahí."
+    "note": "Sin internet, las dependencias se dejan en un bucket accesible desde la VPC (acceso privado a Google) y la acción de inicialización las coge de ahí.",
+    "why": {
+     "A": "Cloud SQL Proxy no tiene que ver con instalar dependencias.",
+     "B": "Un túnel SSH a internet incumple la política de seguridad.",
+     "D": "Network User no da acceso a internet ni a las dependencias."
+    }
    }
   },
   {
@@ -1518,7 +1734,12 @@
     "answer": [
      "A"
     ],
-    "note": "Con parámetros por defecto, el primer paso es ajustar hiperparámetros (C, kernel, gamma)."
+    "note": "Con parámetros por defecto, el primer paso es ajustar hiperparámetros (C, kernel, gamma).",
+    "why": {
+     "B": "Las redes neuronales no son siempre mejores que un SVM.",
+     "C": "El AUC en producción no suele mejorar solo; suele empeorar.",
+     "D": "Escalar las predicciones no cambia el orden, así que no cambia el AUC."
+    }
    }
   },
   {
@@ -1552,7 +1773,12 @@
     "answer": [
      "A"
     ],
-    "note": "Orden por clave, buscar un offset concreto y cientos de topics pub/sub son rasgos propios de Kafka."
+    "note": "Orden por clave, buscar un offset concreto y cientos de topics pub/sub son rasgos propios de Kafka.",
+    "why": {
+     "B": "Cloud Storage no es un sistema de mensajería.",
+     "C": "Dataflow procesa datos; no es un sistema de mensajería.",
+     "D": "Firebase Cloud Messaging envía notificaciones a apps, no es un bus de datos."
+    }
    }
   },
   {
@@ -1586,7 +1812,12 @@
     "answer": [
      "D"
     ],
-    "note": "Cloud Composer es Airflow gestionado sobre GKE; con Shared VPC, el entorno se crea en el proyecto de servicio usando la red del proyecto host."
+    "note": "Cloud Composer es Airflow gestionado sobre GKE; con Shared VPC, el entorno se crea en el proyecto de servicio usando la red del proyecto host.",
+    "why": {
+     "A": "Dataflow procesa datos; no orquesta flujos de trabajo.",
+     "B": "Los scripts propios no son un servicio gestionado.",
+     "C": "Los recursos de Composer van en el proyecto de servicio, no en el host."
+    }
    }
   },
   {
@@ -1620,7 +1851,12 @@
     "answer": [
      "B"
     ],
-    "note": "Cloud SQL con alta disponibilidad hace failover automático a la réplica en espera. La recuperación point-in-time requiere intervención manual."
+    "note": "Cloud SQL con alta disponibilidad hace failover automático a la réplica en espera. La recuperación point-in-time requiere intervención manual.",
+    "why": {
+     "A": "La recuperación a un punto en el tiempo exige intervención manual.",
+     "C": "Bigtable no es ACID entre filas.",
+     "D": "BigQuery no es una base transaccional."
+    }
    }
   },
   {
@@ -1654,7 +1890,12 @@
     "answer": [
      "B"
     ],
-    "note": "BigQuery es serverless, accesible con SQL y puedes guardar resultados grandes en tablas de destino."
+    "note": "BigQuery es serverless, accesible con SQL y puedes guardar resultados grandes en tablas de destino.",
+    "why": {
+     "A": "Cloud SQL no está pensado para analítica sobre más de 10 TB.",
+     "C": "Un clúster MySQL propio exige mucho mantenimiento.",
+     "D": "Spanner es transaccional y caro para consultas analíticas."
+    }
    }
   },
   {
@@ -1688,7 +1929,12 @@
     "answer": [
      "A"
     ],
-    "note": "Suscripción push de Pub/Sub que dispara una Cloud Function: serverless, sin servidores encendidos esperando."
+    "note": "Suscripción push de Pub/Sub que dispara una Cloud Function: serverless, sin servidores encendidos esperando.",
+    "why": {
+     "B": "Una VM encendida consume más recursos que una función.",
+     "C": "Construir una cola en una base NoSQL es reinventar Pub/Sub.",
+     "D": "Composer es caro y lento para lanzar trabajos por mensaje."
+    }
    }
   },
   {
@@ -1722,7 +1968,12 @@
     "answer": [
      "D"
     ],
-    "note": "Dialogflow es low-code, admite texto y voz, y se entrena definiendo intents a partir de las consultas más comunes."
+    "note": "Dialogflow es low-code, admite texto y voz, y se entrena definiendo intents a partir de las consultas más comunes.",
+    "why": {
+     "A": "Exige programar y no da entrenamiento por intents.",
+     "B": "Exige programar y gestionar una VM.",
+     "C": "Dialogflow ya gestiona voz; no hace falta Speech-to-Text aparte."
+    }
    }
   },
   {
@@ -1756,7 +2007,12 @@
     "answer": [
      "D"
     ],
-    "note": "El cifrado con preservación de formato (FPE) de DLP es reversible: se puede descifrar para quien esté autorizado. Un hash no se puede revertir."
+    "note": "El cifrado con preservación de formato (FPE) de DLP es reversible: se puede descifrar para quien esté autorizado. Un hash no se puede revertir.",
+    "why": {
+     "A": "Guardar las claves en una tabla de BigQuery es poco seguro.",
+     "B": "La seguridad por columna no oculta el valor; solo controla quién lo ve.",
+     "C": "Un hash no se puede revertir, así que no se puede ver el valor original."
+    }
    }
   },
   {
@@ -1790,7 +2046,12 @@
     "answer": [
      "D"
     ],
-    "note": "Según la respuesta clásica: varias cuentas de servicio por grupo, con acceso granular. Compartir una sola cuenta entre todos no permite controlar quién ve qué."
+    "note": "Según la respuesta clásica: varias cuentas de servicio por grupo, con acceso granular. Compartir una sola cuenta entre todos no permite controlar quién ve qué.",
+    "why": {
+     "A": "Dar roles a cada empleado y compartir una cuenta de servicio no cumple el mínimo privilegio.",
+     "B": "Dar cuentas de servicio a usuarios humanos va contra las buenas prácticas.",
+     "C": "Compartir una sola cuenta de servicio no permite controlar ni auditar el acceso."
+    }
    }
   }
  ]
