@@ -1,0 +1,1223 @@
+{
+ "id": 12,
+ "title": "Examen 12",
+ "source": "https://skillcertpro.com/google-professional-data-engineer-practice-test/12/",
+ "questions": [
+  {
+   "n": 1,
+   "text": "A data warehouse team is concerned that some data sources may have poor quality controls. They do not want to bring incorrect or invalid data into the data warehouse. What could they do to understand the scope of the problem before starting to write ETL code?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Load all source data into a data lake and then load it to the data warehouse."
+    },
+    {
+     "key": "B",
+     "text": "Perform a data quality assessment on the source data after it is extracted from the source system. These should include checks for ranges of values in each attribute, distribution of values in each attribute, counts of the number of invalid and missing values, and other checks on source data."
+    },
+    {
+     "key": "C",
+     "text": "Have administrators of the source systems produce a data quality verification before exporting the data."
+    },
+    {
+     "key": "D",
+     "text": "Load the data into the data warehouse and log any records that fail integrity or consistency checks."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Calidad de datos",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Evaluar la calidad de los datos extraídos (rangos, distribuciones, inválidos y nulos) muestra el alcance del problema antes de escribir el ETL.",
+    "why": {
+     "A": "Cargar todo sin evaluar antes no dice cuál es el alcance del problema.",
+     "C": "Depender de otros equipos no da una visión fiable ni homogénea de la calidad.",
+     "D": "Cargar primero en el almacén es justo lo que se quiere evitar."
+    }
+   }
+  },
+  {
+   "n": 2,
+   "text": "The online retailer has a Google App Engine-based application and wants to allow customers to transact directly through it, in addition to managing shopping transactions and analyzing data from multiple datasets via a business intelligence tool. They have a preference to utilize only one database for this purpose. The question is, which Google Cloud database would be the most appropriate option?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Cloud SQL"
+    },
+    {
+     "key": "B",
+     "text": "BigQuery"
+    },
+    {
+     "key": "C",
+     "text": "Cloud BigTable"
+    },
+    {
+     "key": "D",
+     "text": "Cloud Datastore"
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Cloud SQL/Spanner",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Una sola base para transacciones de la tienda y para consultas desde una herramienta de BI: Cloud SQL.",
+    "why": {
+     "B": "BigQuery es analítico; no sirve para las transacciones de la tienda.",
+     "C": "Bigtable no tiene transacciones entre filas ni SQL para herramientas de BI.",
+     "D": "Datastore no se conecta bien a herramientas de BI con SQL."
+    }
+   }
+  },
+  {
+   "n": 3,
+   "text": "Your organization is setting up data pipelines for their campaign and needs to periodically identify the inputs and timings for all Google Cloud Pub/Sub streaming data. To achieve this, engineers are using windowing and transformation in Google Cloud Dataflow. However, during testing, they encounter a problem where the Cloud Dataflow job fails for all streaming inserts. What is the most likely cause of this issue?",
+   "options": [
+    {
+     "key": "A",
+     "text": "The job fails because a global windowing function has not been applied, causing the job to fail during pipeline creation."
+    },
+    {
+     "key": "B",
+     "text": "The job fails because the engineers have not assigned the timestamp for the data"
+    },
+    {
+     "key": "C",
+     "text": "The job fails because a non-global windowing function has not been applied, causing the job to fail during pipeline creation."
+    },
+    {
+     "key": "D",
+     "text": "The job fails because the triggers have not been set to handle data coming in late."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Dataflow",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Con datos sin límite (streaming), agrupar sin una ventana no global hace fallar el pipeline al construirlo.",
+    "why": {
+     "A": "Es al revés: falla porque se usa la ventana global, sin una ventana no global.",
+     "B": "Pub/Sub asigna marcas de tiempo automáticamente; no es la causa del fallo.",
+     "D": "Sin triggers para datos tardíos se pierden datos, pero el trabajo no falla."
+    }
+   }
+  },
+  {
+   "n": 4,
+   "text": "You have a real-time monitoring application that streams data to Bigtable. It is not performing as well as expected. You use a row key that starts with a unique ID of each source system. Each source system sends 500K of data per minute and that is written to one row. There are approximately 200 column families, each having on average 10 columns. What could be the cause of the poor performance?",
+   "options": [
+    {
+     "key": "A",
+     "text": "10 columns per column family is exceeds the recommended 5 columns maximum per column family"
+    },
+    {
+     "key": "B",
+     "text": "200 column families exceeds the recommended 100 column family limit"
+    },
+    {
+     "key": "C",
+     "text": "500K is more data than Bigtable can efficiently ingest per row"
+    },
+    {
+     "key": "D",
+     "text": "Row keys should not start with a unique ID"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Bigtable",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Bigtable recomienda pocas familias de columnas (el límite práctico es unas 100); 200 degradan el rendimiento.",
+    "why": {
+     "A": "No existe ese límite de 5 columnas por familia.",
+     "C": "500 KB por fila está bien dentro de los límites de Bigtable.",
+     "D": "Empezar la clave por un ID único reparte bien las escrituras."
+    }
+   }
+  },
+  {
+   "n": 5,
+   "text": "What is the recommended approach for an organization to share aggregate data from their Google BigQuery dataset containing user-level tables with other Google Cloud projects, while still maintaining control over access to the original user-level data and minimizing storage and analysis costs for other projects?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Should they create dataViewer Identity and Access Management (IAM) roles on the dataset to enable sharing."
+    },
+    {
+     "key": "B",
+     "text": "Should they create and share a new dataset and table that contains the aggregate results."
+    },
+    {
+     "key": "C",
+     "text": "Should they create and share an authorized view that provides the aggregate results."
+    },
+    {
+     "key": "D",
+     "text": "Should they create and share a new dataset and view that provides the aggregate results."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "BigQuery",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Una vista autorizada comparte solo los agregados sin dar acceso a los datos por usuario, y cada proyecto paga sus consultas.",
+    "why": {
+     "A": "Dar dataViewer sobre el dataset expone los datos de cada usuario.",
+     "B": "Una tabla con los agregados duplica almacenamiento y hay que mantenerla actualizada.",
+     "D": "Una vista normal en otro dataset no da acceso sin permisos sobre los datos originales; tiene que estar autorizada."
+    }
+   }
+  },
+  {
+   "n": 6,
+   "text": "Where is the recommended location to store data that is subject to government regulations mandating an auditable record of access to certain types of data, assuming all expiring logs are correctly archived?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Should the data be stored in a BigQuery dataset that is viewable only by authorized personnel, with the Data Access log used to provide auditability."
+    },
+    {
+     "key": "B",
+     "text": "Should the data be encrypted on Cloud Storage with user-supplied encryption keys, and each authorized user given a separate decryption key."
+    },
+    {
+     "key": "C",
+     "text": "Should the data be stored in Cloud SQL, with separate database user names to each user, and the Cloud SQL Admin activity logs used to provide auditability."
+    },
+    {
+     "key": "D",
+     "text": "Should the data be stored in a bucket on Cloud Storage that is accessible only by an AppEngine service that collects user information and logs the access before providing a link to the bucket."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "IAM/Seguridad",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Los Data Access logs de BigQuery registran quién lee los datos, que es lo que pide la auditoría.",
+    "why": {
+     "B": "Repartir claves de cifrado no deja un registro auditable de quién accede.",
+     "C": "Los Admin Activity logs registran cambios de configuración, no lecturas de datos.",
+     "D": "Construir un servicio propio para registrar accesos es más trabajo y menos fiable que los Data Access logs."
+    }
+   }
+  },
+  {
+   "n": 7,
+   "text": "A team of data analysts are proficient in using SQL but not programming in Java, Python, or other programming languages. They want to experiment with building machine learning models trained on relational data. They have approximately 1 TB of data to work with. What would you recommend they use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Cloud TPUs"
+    },
+    {
+     "key": "B",
+     "text": "BigQuery ML"
+    },
+    {
+     "key": "C",
+     "text": "Bigtable"
+    },
+    {
+     "key": "D",
+     "text": "Cloud Fusion"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "ML",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "BigQuery ML entrena modelos con SQL sobre los datos que ya están en BigQuery.",
+    "why": {
+     "A": "Las TPU son hardware y exigen programar.",
+     "C": "Bigtable no hace ML ni se consulta con SQL estándar.",
+     "D": "Data Fusion es ETL, no entrena modelos."
+    }
+   }
+  },
+  {
+   "n": 8,
+   "text": "Messages are unexpectedly accumulating in service using Cloud Pub/Sub. A developer unfamiliar with Cloud Pub/Sub has asked for our help in diagnosing the problem. What would you point out with respect to how messages are removed from Cloud Pub/Sub topics?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Once at least one subscriber for each subscription has acknowledged the message it will be deleted from storage."
+    },
+    {
+     "key": "B",
+     "text": "Once at least one subscriber for each bucket has acknowledged the message it will be deleted from storage."
+    },
+    {
+     "key": "C",
+     "text": "Once at least one subscriber for each topic has acknowledged the message it will be deleted from storage."
+    },
+    {
+     "key": "D",
+     "text": "Once at least one subscriber for any subscription has acknowledged the message it will be deleted from storage."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Pub/Sub",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Cada suscripción tiene su copia del mensaje; se borra cuando todas las suscripciones lo han confirmado.",
+    "why": {
+     "B": "Pub/Sub no tiene buckets.",
+     "C": "Se borra cuando lo confirman todas las suscripciones, no una por topic.",
+     "D": "Con que una suscripción confirme no basta: cada suscripción tiene su copia."
+    }
+   }
+  },
+  {
+   "n": 9,
+   "text": "A data pipeline uses Cloud Pub/Sub for ingesting data. The data is stored in topics and a Dataflow workflow reads from a subscription to that topic, processes the data, and writes output to BigQuery. What is the recommended way to authenticate when reading data from Cloud Pub/Sub?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Custom role"
+    },
+    {
+     "key": "B",
+     "text": "Google Workspace Identity"
+    },
+    {
+     "key": "C",
+     "text": "Basic role"
+    },
+    {
+     "key": "D",
+     "text": "Use service accounts"
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "IAM/Seguridad",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Los procesos como Dataflow se autentican con cuentas de servicio.",
+    "why": {
+     "A": "Un rol personalizado da permisos, pero no es una identidad para autenticarse.",
+     "B": "Las identidades de Workspace son de personas, no de procesos.",
+     "C": "Los roles básicos dan permisos de más y no son una identidad."
+    }
+   }
+  },
+  {
+   "n": 10,
+   "text": "When using Cloud Data Fusion you receive an error that a Dataproc operation failed and the user is not authorized to act as a service account. What would you do to correct this problem?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Create a Cloud Dataproc cluster before starting Cloud Data Fusion."
+    },
+    {
+     "key": "B",
+     "text": "Ensure both Cloud Data Fusion and Cloud Dataproc are running in the same zone."
+    },
+    {
+     "key": "C",
+     "text": "Grant the Service Account User role to Cloud Data Fusion."
+    },
+    {
+     "key": "D",
+     "text": "Grant the Service Account User role to Cloud Dataproc."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Data Fusion",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "La cuenta de servicio de Data Fusion necesita Service Account User para actuar como la cuenta de Dataproc.",
+    "why": {
+     "A": "Data Fusion crea sus propios clústeres; crearlo antes no arregla los permisos.",
+     "B": "La zona no tiene que ver con un error de autorización.",
+     "D": "El permiso lo necesita la cuenta de Data Fusion, no Dataproc."
+    }
+   }
+  },
+  {
+   "n": 11,
+   "text": "You work for a game developer that is using Cloud Firestore and needs to regularly create backups. You‘d like to issue a command and have it return immediately while the backup runs in the background. You want the backup file to be stored in a Cloud Storage bucket named game-ds-backup. What command would you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "gsutil datastore export gs://game-ds-backup"
+    },
+    {
+     "key": "B",
+     "text": "gsutil datastore export gs://game-ds-backup --async"
+    },
+    {
+     "key": "C",
+     "text": "gcloud datastore export gs://game-ds-backup --async"
+    },
+    {
+     "key": "D",
+     "text": "gcloud datastore backup gs://game-ds-backup"
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Bases de datos",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "gcloud datastore export con --async devuelve el control al momento y deja la exportación en segundo plano.",
+    "why": {
+     "A": "El comando es de gcloud, no de gsutil, y sin --async se queda esperando.",
+     "B": "El comando es de gcloud, no de gsutil.",
+     "D": "El subcomando es export, no backup, y sin --async se queda esperando."
+    }
+   }
+  },
+  {
+   "n": 12,
+   "text": "A new workload has been deployed to Cloud Dataproc, which is configured with an autoscaling policy. You are noticing a FetchFailedException is occurring intermittently. What would be the most likely cause of this problem?",
+   "options": [
+    {
+     "key": "A",
+     "text": "You are using Google Cloud Storage instead of local storage for persistent storage."
+    },
+    {
+     "key": "B",
+     "text": "The autoscaling policy is adding nodes too fast and data is being dropped."
+    },
+    {
+     "key": "C",
+     "text": "The autoscaling policy is scaling down and shuffle data is lost when a node is decommissioned."
+    },
+    {
+     "key": "D",
+     "text": "You are using a GCS bucket with improper access controls."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Dataproc",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Al reducir nodos se pierden datos de shuffle que estaban en ellos, y Spark lanza FetchFailedException.",
+    "why": {
+     "A": "Usar Cloud Storage es lo recomendado y no causa este error.",
+     "B": "Añadir nodos no hace perder datos.",
+     "D": "Un problema de permisos daría errores de acceso constantes, no intermitentes."
+    }
+   }
+  },
+  {
+   "n": 13,
+   "text": "A Cloud Dataproc cluster is experiencing a higher than normal workload and you‘d like to add several preemptible VMs as worker nodes. What command would you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "The number of preemptible nodes in a Cloud Dataproc cluster cannot be changed once the cluster is created."
+    },
+    {
+     "key": "B",
+     "text": "gcloud dataproc clusters update with the --preemptible-vms parameter"
+    },
+    {
+     "key": "C",
+     "text": "gcloud dataproc clusters update with the --num-secondary-workers parameter"
+    },
+    {
+     "key": "D",
+     "text": "gcloud dataproc clusters update with the --num-workers parameter"
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Dataproc",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Los preemptibles son workers secundarios: se añaden con gcloud dataproc clusters update --num-secondary-workers.",
+    "why": {
+     "A": "Sí se pueden cambiar los workers secundarios después de crear el clúster.",
+     "B": "Ese parámetro no existe.",
+     "D": "--num-workers cambia los workers principales, que no son preemptibles."
+    }
+   }
+  },
+  {
+   "n": 14,
+   "text": "To avoid hot-spotting in your Bigtable clusters, you have designed a row key that uses a UUID prefix. This is not working as expected and there is hot-spotting when writing data to Bigtable. What could be the cause of the hot-spotting?",
+   "options": [
+    {
+     "key": "A",
+     "text": "The name of the row key column is too long."
+    },
+    {
+     "key": "B",
+     "text": "You have chosen a type of UUID that has sequentially ordered strings."
+    },
+    {
+     "key": "C",
+     "text": "You have incorrectly configured column families."
+    },
+    {
+     "key": "D",
+     "text": "Secondary indexes are slowing write operations."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Bigtable",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Algunos tipos de UUID (como la versión 1) empiezan por la hora y son secuenciales, así que concentran las escrituras.",
+    "why": {
+     "A": "La longitud del nombre de columna no causa hotspots.",
+     "C": "Las familias de columnas no deciden en qué nodo se escribe.",
+     "D": "Bigtable no tiene índices secundarios."
+    }
+   }
+  },
+  {
+   "n": 15,
+   "text": "You are consulting to a company developing an IoT application that analyzes data from sensors deployed on drones. The application depends on a database that can write large volumes of data at low latency. The company has used Hadoop HBase in the past but wants to migrate to a managed database service. What service would you recommend?",
+   "options": [
+    {
+     "key": "A",
+     "text": "BigQuery"
+    },
+    {
+     "key": "B",
+     "text": "Cloud Firestore"
+    },
+    {
+     "key": "C",
+     "text": "Cloud Spanner"
+    },
+    {
+     "key": "D",
+     "text": "Bigtable"
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "Bigtable",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Bigtable es compatible con la API de HBase y está pensado para escrituras masivas de baja latencia.",
+    "why": {
+     "A": "BigQuery es analítico; no da escrituras de baja latencia.",
+     "B": "Firestore no está pensado para escrituras masivas de telemetría.",
+     "C": "Spanner es relacional; migrar desde HBase obliga a reescribir y es más caro."
+    }
+   }
+  },
+  {
+   "n": 16,
+   "text": "A insurance claim review company provides expert opinion on contested insurance claims. The company uses Google Cloud for it‘s data analysis pipelines. Clients of the company upload documents to Cloud Storage. When a file is uploaded, the company wants to immediately move the files to a Classified Data bucket if the file contains personally identifying information. What method would you recommend to accomplish this?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Create a quarantine bucket for uploading, use Cloud Scheduler to run a job to run hourly that will call the Data Loss Prevention API to apply infotypes to detect PII. If PII is detected, move file to the Classified Data bucket."
+    },
+    {
+     "key": "B",
+     "text": "Create a quarantine bucket for uploading, once a file is uploaded trigger a Cloud Function to call the Data Loss Prevention API to apply infotypes to detect PII. If PII is detected, move file to the Classified Data bucket."
+    },
+    {
+     "key": "C",
+     "text": "Create a quarantine bucket for uploading, once a file is uploaded trigger a Cloud Function to call a custom built machine learning model trained to detect PII. If PII is detected, move the file to the Classified Data bucket."
+    },
+    {
+     "key": "D",
+     "text": "Create a quarantine bucket for uploading, use Cloud Scheduler to run a job to run hourly that will call a custom built machine learning model trained to detect PII. If PII is detected, move file to the Classified Data bucket."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Gobierno de datos",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Una función que se dispara al subir el fichero y llama a DLP detecta la PII al momento, sin entrenar modelos.",
+    "why": {
+     "A": "Ejecutarlo cada hora no es inmediato; la función debe dispararse al subir el fichero.",
+     "C": "Entrenar un modelo propio es innecesario: DLP ya detecta PII.",
+     "D": "Un modelo propio es innecesario y ejecutarlo cada hora no es inmediato."
+    }
+   }
+  },
+  {
+   "n": 17,
+   "text": "A team of socio-economic researchers is analyzing documents as part of a research study. The documents have had personally identifying information redacted. The researchers are concerned that someone with access to the data may be able to use quasi-identifiers, such as age and postal code, to re-identify some individuals. How can the researchers quantify that risk?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Apply the re-identification infotype to each document with quasi-identifiers to calculate the level of risk."
+    },
+    {
+     "key": "B",
+     "text": "Run a custom machine learning model trained to estimate the re-identification risk."
+    },
+    {
+     "key": "C",
+     "text": "Use counts of the number of occurrences of quasi-identifiers identified using Data Loss Prevention infotypes."
+    },
+    {
+     "key": "D",
+     "text": "Run a re-identification risk analysis using the Data Loss Prevention service."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "Gobierno de datos",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "DLP tiene análisis de riesgo de reidentificación (k-anonimato, l-diversidad) sobre cuasi-identificadores.",
+    "why": {
+     "A": "No existe un infotype de reidentificación.",
+     "B": "Un modelo propio es innecesario: DLP ya lo calcula.",
+     "C": "Contar ocurrencias no mide el riesgo de reidentificación."
+    }
+   }
+  },
+  {
+   "n": 18,
+   "text": "A financial services company wants to use BigQuery for data warehousing and analytics. The company is required to ensure encryption keys are stored and managed in a key management system thats deployed outside of a public cloud. They want to minimize the management overhead of key management while remaining in compliance. What would you recommend they do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Use external data sources with BigQuery and encrypt the external data sources outside of Google Cloud"
+    },
+    {
+     "key": "B",
+     "text": "Use Cloud EKM for external key management"
+    },
+    {
+     "key": "C",
+     "text": "Use Data Catalog for external data management, specifically keys"
+    },
+    {
+     "key": "D",
+     "text": "Use Dataproc for external data management, specifically keys"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "IAM/Seguridad",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Cloud EKM usa claves guardadas en un gestor externo a Google y se integra con BigQuery sin gestión extra.",
+    "why": {
+     "A": "Cifrar fuera los datos no protege lo que se guarda en Google Cloud y añade gestión.",
+     "C": "Data Catalog gestiona metadatos, no claves de cifrado.",
+     "D": "Dataproc procesa datos; no gestiona claves."
+    }
+   }
+  },
+  {
+   "n": 19,
+   "text": "You are in the process of creating lifecycle policies to manage objects stored in Cloud storage. Which of the following are lifecycle conditions you can use in your policies? (Choose 3)",
+   "options": [
+    {
+     "key": "A",
+     "text": "Age"
+    },
+    {
+     "key": "B",
+     "text": "File size"
+    },
+    {
+     "key": "C",
+     "text": "Matches Storage Class"
+    },
+    {
+     "key": "D",
+     "text": "File type"
+    },
+    {
+     "key": "E",
+     "text": "Is Live"
+    }
+   ],
+   "correct": [
+    "A",
+    "C",
+    "E"
+   ],
+   "multi": true,
+   "topic": "Storage",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A",
+     "C",
+     "E"
+    ],
+    "note": "Age, matchesStorageClass e isLive son condiciones reales del ciclo de vida de Cloud Storage.",
+    "why": {
+     "B": "El tamaño no es una condición del ciclo de vida.",
+     "D": "El tipo de fichero no es una condición del ciclo de vida."
+    }
+   }
+  },
+  {
+   "n": 20,
+   "text": "The CTO of your company is concerned about the costs of running data pipelines, especially some large batch processing jobs. The jobs do not have to be run on a fixed schedule and the CTO is willing to wait longer for jobs to complete if it can reduce costs. You are using Cloud Dataflow for most pipelines and would like to cut costs but not make any more changes than necessary. What would you recommend?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Use Dataflow Shuffle"
+    },
+    {
+     "key": "B",
+     "text": "Use a different Apache Beam Runner"
+    },
+    {
+     "key": "C",
+     "text": "Use Dataflow FlexRS"
+    },
+    {
+     "key": "D",
+     "text": "Use Dataflow Streaming Engine"
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Dataflow",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "FlexRS abarata los trabajos batch usando recursos flexibles a cambio de que tarden más en empezar.",
+    "why": {
+     "A": "Dataflow Shuffle mejora el rendimiento, pero no es la opción de ahorro a cambio de esperar.",
+     "B": "Cambiar de runner supone muchos más cambios.",
+     "D": "Streaming Engine es para trabajos en streaming, no para abaratar batch."
+    }
+   }
+  },
+  {
+   "n": 21,
+   "text": "To avoid hot‑spotting in your Bigtable clusters, you have designed a row key that uses a UUID prefix. This is not working as expected and there is hot‑spotting when writing data to Bigtable. What could be the cause of the hot‑spotting?",
+   "options": [
+    {
+     "key": "A",
+     "text": "You have chosen a type of UUID that has sequentially ordered strings."
+    },
+    {
+     "key": "B",
+     "text": "You have incorrectly configured column families."
+    },
+    {
+     "key": "C",
+     "text": "Secondary indexes are slowing write operations."
+    },
+    {
+     "key": "D",
+     "text": "The name of the row key column is too long."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Bigtable",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Algunos tipos de UUID (como la versión 1) empiezan por la hora y son secuenciales, así que concentran las escrituras.",
+    "why": {
+     "B": "Las familias de columnas no deciden en qué nodo se escribe.",
+     "C": "Bigtable no tiene índices secundarios.",
+     "D": "La longitud del nombre de columna no causa hotspots."
+    }
+   }
+  },
+  {
+   "n": 22,
+   "text": "A team of analysts working with healthcare data have analyzed data in a BigQuery dataset for personally identifiable information. They want to store the results of the analysis in a managed service that will make it easy for them to retrieving information about the PII analysis at later times. What service would you recommend?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Cloud Spanner"
+    },
+    {
+     "key": "B",
+     "text": "Data Loss Prevention"
+    },
+    {
+     "key": "C",
+     "text": "BigQuery"
+    },
+    {
+     "key": "D",
+     "text": "Data Catalog"
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "Gobierno de datos",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Data Catalog (hoy Dataplex Catalog) guarda metadatos y etiquetas, como los resultados de un análisis de PII, para consultarlos después.",
+    "why": {
+     "A": "Spanner es una base transaccional; no está pensada para metadatos.",
+     "B": "DLP detecta la PII, pero no es el sitio donde se guardan y consultan esos resultados.",
+     "C": "BigQuery puede guardar los datos, pero no es un catálogo de metadatos para buscar resultados."
+    }
+   }
+  },
+  {
+   "n": 23,
+   "text": "You are training a deep learning model for a classification task. The precision and recall of the model is quite low. What could you do to improve the precision and recall scores?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Use more training instances"
+    },
+    {
+     "key": "B",
+     "text": "Use dropout"
+    },
+    {
+     "key": "C",
+     "text": "Use L1 regularization"
+    },
+    {
+     "key": "D",
+     "text": "Use L2 regularization"
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "ML",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Precisión y recall bajos indican que el modelo no aprende bien (subajuste): más ejemplos de entrenamiento ayudan. La regularización solo combate el sobreajuste.",
+    "why": {
+     "B": "Dropout combate el sobreajuste; si el modelo no aprende, empeora.",
+     "C": "L1 combate el sobreajuste; no ayuda a un modelo que no aprende.",
+     "D": "L2 combate el sobreajuste; no ayuda a un modelo que no aprende."
+    }
+   }
+  },
+  {
+   "n": 24,
+   "text": "You are developing a data pipeline that will run several data transformation programs on Compute Engine virtual machines. You do not want to use your credentials for authenticating and authorizing these programs. You want to follow Google Cloud recommended practices, how would you authenticate and authorize the data transformation programs?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Create a Gmail account and use that account to create an IAM group. Store the password for the group in Secret Manager."
+    },
+    {
+     "key": "B",
+     "text": "Create a Gmail account and use that account to create an IAM user. Store the password for the account in Secret Manager."
+    },
+    {
+     "key": "C",
+     "text": "Create a service account and assign roles to the service account that are needed to execute the data transformation programs. Use Google managed keys to store both public and private portion of the service account keys."
+    },
+    {
+     "key": "D",
+     "text": "Create a service account and assign roles to the service account that are needed to execute the data transformation programs. Use Secret Manager to store service account keys."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "IAM/Seguridad",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Cuenta de servicio con los roles necesarios y claves gestionadas por Google (no descargas claves). Lo ideal hoy es adjuntar la cuenta de servicio a la VM.",
+    "why": {
+     "A": "Una cuenta de Gmail no sirve para autenticar programas, y los grupos no tienen contraseña.",
+     "B": "Usar una cuenta de usuario para programas va contra las buenas prácticas: para eso están las cuentas de servicio.",
+     "D": "Descargar claves y guardarlas en Secret Manager añade riesgo; mejor que Google las gestione."
+    }
+   }
+  },
+  {
+   "n": 25,
+   "text": "You are uploading several hundred files to Google Cloud using gsutil rsynch. The set of files fails to fully upload. You‘d rather not reload files that were successfully uploaded. What command would you use to resume the rsynch operation?",
+   "options": [
+    {
+     "key": "A",
+     "text": "The same command that was used initially. Gsutil rsynch will automatically resume."
+    },
+    {
+     "key": "B",
+     "text": "The gsutil rsynch resume command"
+    },
+    {
+     "key": "C",
+     "text": "The same command that was used initially and the --resume parameter."
+    },
+    {
+     "key": "D",
+     "text": "The same command that was used initially and the --upload parameter."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Storage",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "rsync compara origen y destino, así que repetir el mismo comando solo copia lo que falta.",
+    "why": {
+     "B": "Ese comando no existe.",
+     "C": "rsync no tiene parámetro --resume; repetir el comando ya salta lo copiado.",
+     "D": "rsync no tiene parámetro --upload."
+    }
+   }
+  },
+  {
+   "n": 26,
+   "text": "A BigQuery data warehouse needs to access some data in Cloud Storage using external tables. Which of the following is not a supported file format for external tables based on files in Cloud Storage?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Avro"
+    },
+    {
+     "key": "B",
+     "text": "ORC"
+    },
+    {
+     "key": "C",
+     "text": "Firestore export files"
+    },
+    {
+     "key": "D",
+     "text": "Excel xlsx format"
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "BigQuery",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Las tablas externas admiten Avro, ORC, Parquet, CSV, JSON y exportaciones de Firestore/Datastore, pero no Excel.",
+    "why": {
+     "A": "Avro sí se admite en tablas externas.",
+     "B": "ORC sí se admite en tablas externas.",
+     "C": "Las exportaciones de Firestore sí se admiten en tablas externas."
+    }
+   }
+  },
+  {
+   "n": 27,
+   "text": "What technique is used in backpropagation to update parameters of a model during training?′",
+   "options": [
+    {
+     "key": "A",
+     "text": "L1 or Lasso Regression"
+    },
+    {
+     "key": "B",
+     "text": "L2 or Ridge Regression"
+    },
+    {
+     "key": "C",
+     "text": "Feature crosses"
+    },
+    {
+     "key": "D",
+     "text": "Gradient descent"
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "ML",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Backpropagation calcula los gradientes y el descenso de gradiente los usa para actualizar los pesos.",
+    "why": {
+     "A": "L1 es regularización, no el método que actualiza los parámetros.",
+     "B": "L2 es regularización, no el método que actualiza los parámetros.",
+     "C": "Los feature crosses crean features nuevas; no actualizan parámetros."
+    }
+   }
+  },
+  {
+   "n": 28,
+   "text": "A manufacturer of delivery drones is implementing a new data analysis pipeline to detect part failures before they occur. The drones have multiple sensors that send performance and environment data to an analytics pipeline. Currently, data is sent to a REST API endpoint. The REST API endpoint that receives data cannot always keep up with the pace data is arriving. When that happens, data is lost. Machine learning engineers have asked you to change the ingestion process to reduce this data loss. What would you do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Write data to a Cloud Pub/Sub topic instead of a REST API endpoint and have the ingestion application read from the topic."
+    },
+    {
+     "key": "B",
+     "text": "Write data to a Cloud Storage bucket instead of a REST API endpoint and have the ingestion application read from the bucket."
+    },
+    {
+     "key": "C",
+     "text": "Write data to a Cloud SQL Postgres database endpoint and have the ingestion application query the database."
+    },
+    {
+     "key": "D",
+     "text": "Create a Hadoop cluster in Compute Engine using managed instance groups and write data to an Hbase database and have the application query the database."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Pub/Sub",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Pub/Sub hace de buffer: guarda los mensajes hasta que la aplicación puede procesarlos, así no se pierden.",
+    "why": {
+     "B": "Cloud Storage no es una cola: la aplicación tendría que gestionar qué ficheros ya leyó.",
+     "C": "Una base de datos no está pensada como buffer de ingesta masiva.",
+     "D": "Montar Hadoop y HBase en VMs es mucha administración para un simple buffer."
+    }
+   }
+  },
+  {
+   "n": 29,
+   "text": "A developer tries to create a service account for a data pipeline but is unable to complete the operation. Which of the following could be the cause?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A policy has been applied to the resource hierarchy that enforces the  constraints/iam.disableServiceAccountKeyCreation constraint."
+    },
+    {
+     "key": "B",
+     "text": "The developer has not specified a properly configured deployment.yaml file. The yaml file should be corrected."
+    },
+    {
+     "key": "C",
+     "text": "The developer has not properly configured a Domain Name Services (DNS) A record. An A record should be added to DNS."
+    },
+    {
+     "key": "D",
+     "text": "A policy has been applied to an IAM group that disables the permission to create service accounts. That policy should be dropped."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "IAM/Seguridad",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Una política de organización en la jerarquía es la única causa plausible. Ojo: la restricción que impide crear cuentas de servicio es iam.disableServiceAccountCreation; la de la opción (KeyCreation) solo impide crear claves.",
+    "why": {
+     "B": "Las cuentas de servicio no dependen de un fichero deployment.yaml.",
+     "C": "Los registros DNS no tienen nada que ver con crear cuentas de servicio.",
+     "D": "Las políticas de organización se aplican a nodos de la jerarquía, no a grupos IAM."
+    }
+   }
+  },
+  {
+   "n": 30,
+   "text": "A manufacturer of delivery drones has been using a PostgreSQL database running in Compute Engine to store data. The company is growing and the database is not able to keep up with the ingestion of telemetry data from the drones. The CTO would like to use a managed database service that will provide low latency writes and scale to petabytes of data. The top priority is scalability and the CTO is willing to invest development time in changing the application if needed. What managed Google Cloud database service would you recommend?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Cloud SQL using PostgreSQL"
+    },
+    {
+     "key": "B",
+     "text": "Cloud Spanner"
+    },
+    {
+     "key": "C",
+     "text": "Cloud Bigtable"
+    },
+    {
+     "key": "D",
+     "text": "BigQuery"
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Bigtable",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Escrituras de baja latencia a escala de petabytes y disposición a cambiar la aplicación: Bigtable.",
+    "why": {
+     "A": "Cloud SQL no escala a petabytes.",
+     "B": "Spanner escala, pero es relacional y más caro; para escrituras de baja latencia a escala de PB encaja mejor Bigtable.",
+     "D": "BigQuery es analítico; no da escrituras de baja latencia."
+    }
+   }
+  },
+  {
+   "n": 31,
+   "text": "You are creating a set of Cloud Storage buckets for storing data that will be accessed by several different teams in your organization. The teams have different access requirements. You want to follow Google Cloud‘s recommended best practices. How would you implement access controls to objects and buckets?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Uniform bucket level access"
+    },
+    {
+     "key": "B",
+     "text": "Fine-grained access controls"
+    },
+    {
+     "key": "C",
+     "text": "Signed URLs"
+    },
+    {
+     "key": "D",
+     "text": "Signed policy documents"
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Storage",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Google recomienda el acceso uniforme a nivel de bucket, controlado con IAM. (En los exámenes 2 y 11 el banco daba las ACL por objeto; aquí acierta.)",
+    "why": {
+     "B": "El control fino por objeto (ACL) es más difícil de gestionar; Google recomienda el acceso uniforme.",
+     "C": "Las URL firmadas dan acceso temporal a terceros, no gestionan el acceso de equipos.",
+     "D": "Los documentos de política firmados son para subidas desde formularios, no para gestionar equipos."
+    }
+   }
+  }
+ ]
+}
