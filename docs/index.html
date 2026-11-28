@@ -89,7 +89,8 @@ main{padding-block:20px 120px;display:flex;flex-direction:column;gap:20px}
 .agree{border-radius:8px;padding:10px 12px;font-size:.92rem}
 .agree.yes{background:var(--ok-soft);color:var(--ok)}
 .agree.no{background:var(--warn-soft);color:var(--warn)}
-.why{display:block;margin-top:6px;font-size:.86rem;color:var(--muted)}
+.why{display:block;margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--bg);font-size:.9rem;color:var(--ink);border-left:3px solid var(--bad)}
+.why b{color:var(--bad)}
 .opt.cpick{border-style:dashed;border-color:var(--warn)}
 .fb{border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:12px;border:1px solid var(--line);background:var(--surface)}
 .fb .verdict{font-family:var(--f-display);font-weight:700;font-size:1.15rem}
@@ -272,7 +273,7 @@ async function renderExam(id){
   const multi = q.multi || q.correct.length>1;
 
   const whyMap = (q.nota && (q.nota.why || q.nota.why_not)) || {};
-  const whyFor = k => (checked && whyMap[k]) ? `<span class="why">${esc(whyMap[k])}</span>` : '';
+  const whyFor = k => (checked && whyMap[k]) ? `<span class="why"><b>${q.correct.includes(k)?'Según Claude no es correcta:':'Por qué no:'}</b> ${esc(whyMap[k])}</span>` : '';
   let opts = q.options.map(o => {
     let cls = 'opt' + (multi?' multi':'');
     if(checked){ cls += ' locked'; if(q.correct.includes(o.key)) cls+=' right'; else if(sel.includes(o.key)) cls+=' wrong'; if(q.nota && q.nota.agrees===false && (q.nota.answer||[]).includes(o.key) && !q.correct.includes(o.key)) cls+=' cpick'; }
