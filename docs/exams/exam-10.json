@@ -1090,7 +1090,7 @@
      "D",
      "E"
     ],
-    "note": "Creo que son la D y la E. O montas los ORC como tablas externas de Hive con el conector de Cloud Storage, o los copias al master y luego a HDFS con hadoop. Copiarlos a «cualquier nodo» (C) no los pone en HDFS. (En el examen 3 el banco da precisamente esas dos.)",
+    "note": "Creo que son la D y la E. La E copia los ORC al master y de ahí a HDFS con hadoop. La D monta los ORC como tablas externas de Hive con el conector de Cloud Storage: así ya usas Hive, aunque los datos siguen en Cloud Storage (esta versión recorta el «replicar a tablas nativas» que trae la original; ese paso es un simple INSERT ... SELECT a una tabla en HDFS). Copiarlos a «cualquier nodo» (C) los deja en el disco local de una máquina, no en HDFS, y Hive no puede usarlos. (En los exámenes 3, 6 y 16 el banco da precisamente E y D.)",
     "why": {
      "A": "gsutil no copia a HDFS; habría que pasar por un nodo y usar hadoop fs.",
      "B": "Pasar por BigQuery añade complejidad y coste sin necesidad.",
