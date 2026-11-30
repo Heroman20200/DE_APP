@@ -659,16 +659,17 @@ async function refreshFromCloud(){
 document.addEventListener('visibilitychange', refreshFromCloud);
 window.addEventListener('focus', refreshFromCloud);
 window.addEventListener('online', () => schedulePush());
-async function pullRemote(){
+// fresh = acabas de entrar con un usuario: se carga su progreso de la nube tal cual,
+// sin compararlo ni fusionarlo con lo de este dispositivo y sin escribir nada en la nube
+async function pullRemote(fresh){
   try{
     const doc = await sync.db.collection('progress').doc(sync.user).get();
     const remote = (doc.exists && doc.data().exams) || {};
-    // el progreso local de otro usuario no se mezcla (al entrar con un usuario, login() ya ha vaciado lo local)
-    store.exams = (store.owner && store.owner!==sync.user) ? remote : mergeExams(store.exams, remote);
+    store.exams = (fresh || (store.owner && store.owner!==sync.user)) ? remote : mergeExams(store.exams, remote);
     store.owner = sync.user;
     try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){}
     await Promise.all(Object.keys(store.exams).filter(id=>entry(+id)).map(id=>getExam(+id).catch(()=>null)));
-    await pushRemote();
+    if(fresh) sync.status='Progreso cargado de la nube ✓'; else await pushRemote();
   }catch(e){ sync.status='No se pudo leer la nube; sigues con el progreso de este dispositivo'; }
 }
 async function initSync(){
@@ -690,9 +691,9 @@ async function login(){
   const v = cleanUser(document.getElementById('user-box')?.value);
   if(!validUser(v)){ toast('Usa de 2 a 30 letras, números, punto, guion o guion bajo'); return; }
   sync.user=v; try{ localStorage.setItem(UKEY, v); }catch(e){}
-  // al entrar, el progreso sin usuario de este dispositivo se descarta: no se sube ni se mezcla
-  if(store.owner!==v){ store.exams = {}; store.owner = v; try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} }
-  sync.status='Sincronizando…'; render(); await pullRemote(); render(); toast('Hola, '+v);
+  // al entrar (vengas de otro usuario o sin usuario) lo de este dispositivo se descarta: no se sube ni se mezcla
+  store.exams = {}; store.owner = v; try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){}
+  sync.status='Sincronizando…'; render(); await pullRemote(true); render(); toast('Hola, '+v);
 }
 function logout(){
   clearTimeout(sync.timer); sync.user=null; sync.status='';
