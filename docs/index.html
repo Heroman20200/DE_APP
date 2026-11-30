@@ -120,7 +120,10 @@ main{padding-block:20px 120px;display:flex;flex-direction:column;gap:20px}
 .expl{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:6px}
 .expl .who{font-size:.78rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .expl p{margin:0}
-.actions{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+/* sticky (no fixed): queda en el flujo, así nunca tapa la última opción y evita el fallo de iOS Safari que deja las barras fixed a media pantalla */
+#app.qscreen{display:flex;flex-direction:column;min-height:calc(100vh - env(safe-area-inset-top,0px));min-height:calc(100dvh - env(safe-area-inset-top,0px))}
+#app.qscreen>main{flex:1 0 auto;padding-bottom:24px}
+.actions{position:sticky;bottom:0;z-index:5;margin-top:auto;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
 .actions .wrap{display:flex;gap:10px;padding-block:10px}
 .btn{border:1.5px solid var(--line);background:var(--surface);padding:12px 16px;border-radius:10px;font-weight:600}
 .btn.primary{flex:1;background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
@@ -209,6 +212,7 @@ window.addEventListener('hashchange', render);
 async function render(){
   const h = location.hash.slice(1);
   let m;
+  $app.classList.remove('qscreen');
   ui.sheet=false; ui.confirmReset=false; if(!keepUi){ ui.confirmRestart=false; ui.confirmFinish=false; } keepUi=false;
   if((m = h.match(/^exam-(\d+)$/))) return renderExam(+m[1]);
   if((m = h.match(/^result-(\d+)$/))) return renderResult(+m[1]);
@@ -461,6 +465,7 @@ async function renderExam(id){
     </div></nav>
     ${ui.sheet ? sheetView(id, exam) : ''}`;
   $app.dataset.exam = id;
+  $app.classList.add('qscreen');
 }
 
 function sheetView(id, exam){
