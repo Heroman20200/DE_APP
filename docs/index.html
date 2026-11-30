@@ -663,7 +663,7 @@ async function pullRemote(){
   try{
     const doc = await sync.db.collection('progress').doc(sync.user).get();
     const remote = (doc.exists && doc.data().exams) || {};
-    // el progreso local de otro usuario no se mezcla; el progreso sin usuario sí se suma
+    // el progreso local de otro usuario no se mezcla (al entrar con un usuario, login() ya ha vaciado lo local)
     store.exams = (store.owner && store.owner!==sync.user) ? remote : mergeExams(store.exams, remote);
     store.owner = sync.user;
     try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){}
@@ -690,6 +690,8 @@ async function login(){
   const v = cleanUser(document.getElementById('user-box')?.value);
   if(!validUser(v)){ toast('Usa de 2 a 30 letras, números, punto, guion o guion bajo'); return; }
   sync.user=v; try{ localStorage.setItem(UKEY, v); }catch(e){}
+  // al entrar, el progreso sin usuario de este dispositivo se descarta: no se sube ni se mezcla
+  if(store.owner!==v){ store.exams = {}; store.owner = v; try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} }
   sync.status='Sincronizando…'; render(); await pullRemote(); render(); toast('Hola, '+v);
 }
 function logout(){
