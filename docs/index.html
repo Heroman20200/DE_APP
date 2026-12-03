@@ -78,6 +78,9 @@ main{padding-block:20px 120px;display:flex;flex-direction:column;gap:20px}
 .qhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .qtext{font-size:1.08rem;line-height:1.55;margin:0;white-space:pre-wrap}
 .opts{display:flex;flex-direction:column;gap:10px}
+.qtools{margin-left:auto;display:flex;gap:4px;align-items:center}
+.qtools .iconbtn{min-height:44px}
+.clearbtn{color:var(--bad)}
 .opt{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start;padding:14px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--surface);cursor:pointer}
 .opt input{position:absolute;opacity:0;pointer-events:none}
 .opt .k{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-family:var(--f-mono);font-weight:500}
@@ -454,7 +457,7 @@ async function renderExam(id){
       <div class="meter" style="border-radius:0;height:3px"><i class="g" style="width:${s.ok/N*100}%"></i><i class="r" style="width:${s.bad/N*100}%"></i></div></header>
     <main class="wrap">
       <div class="qhead"><span class="mono muted">Pregunta ${q.n}</span>${q.from?`<span class="chip na">${esc(q.from)}</span>`:''}${q.topic?`<span class="chip new">${esc(q.topic)}</span>`:''}${multi?`<span class="chip prog">Elige ${q.correct.length}</span>`:''}${exam.sample?'<span class="chip sample">Ejemplo</span>':''}
-        <button class="iconbtn" style="margin-left:auto" data-act="flag" aria-pressed="${!!p.flagged[q.n]}">${p.flagged[q.n]?'★ Destacado':'☆ Destacar'}</button></div>
+        <span class="qtools">${(sel.length && !p.finished) ? `<button class="iconbtn clearbtn" data-act="clear" aria-label="Limpiar respuesta: dejar la pregunta sin responder">✕ Limpiar</button>` : ''}<button class="iconbtn" data-act="flag" aria-pressed="${!!p.flagged[q.n]}">${p.flagged[q.n]?'★ Destacado':'☆ Destacar'}</button></span></div>
       <p class="qtext">${esc(q.text)}</p>
       <div class="opts" id="opts">${opts}</div>
       ${fb}
@@ -549,6 +552,7 @@ $app.addEventListener('click', async e => {
     case 'check': { const q = exam.questions[p.current-1]; markChecked(id, q, p); p.updated=Date.now(); save(); renderExam(id); setTimeout(()=>document.getElementById('fb')?.scrollIntoView({behavior:'smooth',block:'nearest'}),30); break; }
     case 'next': if(p.current<exam.questions.length){ p.current++; save(); renderExam(id); scrollTo(0,0);} break;
     case 'prev': if(p.current>1){ p.current--; save(); renderExam(id); scrollTo(0,0);} break;
+    case 'clear': { if(p.finished) break; const n = exam.questions[p.current-1].n; delete p.answers[n]; delete p.checked[n]; touch(p, n); p.updated=Date.now(); save(); renderExam(id); toast('Respuesta borrada'); break; }
     case 'flag': { const n = exam.questions[p.current-1].n; p.flagged[n] ? delete p.flagged[n] : p.flagged[n]=true; touch(p, n); p.updated=Date.now(); save(); renderExam(id); break; }
     case 'sheet': ui.sheet=true; renderExam(id); break;
     case 'close': ui.sheet=false; ui.confirmReset=false; renderExam(id); break;
