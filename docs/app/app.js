@@ -512,13 +512,20 @@ const validUser = v => /^[a-z0-9._-]{2,30}$/.test(v);
 function schedulePush(){ if(!sync.user || !sync.db) return; clearTimeout(sync.timer); sync.status='Guardando…'; sync.timer=setTimeout(pushRemote, 1200); }
 // Antes de guardar se lee lo que hay en la nube y se fusiona pregunta a pregunta,
 // así un dispositivo nunca pisa lo que otro ha respondido después.
+// lee el progreso de la nube; si aún no está en la colección actual, lo busca en la antigua (C.legacyCollection)
+async function readRemote(){
+  let doc = await sync.db.collection(C.collection).doc(sync.user).get();
+  if(!doc.exists && C.legacyCollection) doc = await sync.db.collection(C.legacyCollection).doc(sync.user).get();
+  return (doc.exists && doc.data().exams) || {};
+}
 async function pushRemote(){
   if(!sync.user || !sync.db) return;
   const ref = sync.db.collection(C.collection).doc(sync.user);
   try{
     let merged;
     await sync.db.runTransaction(async tx => {
-      const doc = await tx.get(ref);
+      let doc = await tx.get(ref);
+      if(!doc.exists && C.legacyCollection) doc = await tx.get(sync.db.collection(C.legacyCollection).doc(sync.user));
       const remote = (doc.exists && doc.data().exams) || {};
       merged = mergeExams(store.exams, remote);
       tx.set(ref, {exams: merged, updated: Date.now()});
@@ -576,8 +583,7 @@ async function refreshFromCloud(){
   if(!sync.user || !sync.db || document.visibilityState!=='visible' || Date.now()-lastPull < 5000) return;
   lastPull = Date.now();
   try{
-    const doc = await sync.db.collection(C.collection).doc(sync.user).get();
-    const remote = (doc.exists && doc.data().exams) || {};
+    const remote = await readRemote();
     if(applyMerged(remote)){
       await Promise.all(Object.keys(store.exams).filter(id=>entry(+id)).map(id=>getExam(+id).catch(()=>null)));
       const y = scrollY; await render(); scrollTo(0, y);
@@ -591,8 +597,7 @@ window.addEventListener('online', () => schedulePush());
 // sin compararlo ni fusionarlo con lo de este dispositivo y sin escribir nada en la nube
 async function pullRemote(fresh){
   try{
-    const doc = await sync.db.collection(C.collection).doc(sync.user).get();
-    const remote = (doc.exists && doc.data().exams) || {};
+    const remote = await readRemote();
     store.exams = (fresh || (store.owner && store.owner!==sync.user)) ? remote : mergeExams(store.exams, remote);
     store.owner = sync.user;
     try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){}
