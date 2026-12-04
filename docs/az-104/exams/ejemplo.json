@@ -2,16 +2,16 @@
  "id": 1,
  "title": "Examen de ejemplo",
  "sample": true,
- "source": "Preguntas de ejemplo para probar los tipos de pregunta de Azure",
+ "source": "Preguntas de ejemplo (en inglés, como en el banco) para probar los tipos de pregunta de Azure",
  "questions": [
   {
    "n": 1,
    "series": "rdp-vm1",
-   "text": "Tienes una suscripción de Azure con una red virtual VNet1 y una máquina virtual VM1 que ejecuta Windows Server. VM1 no tiene IP pública.\n\nLos administradores deben poder conectarse a VM1 por RDP desde internet sin asignarle una IP pública.\n\nSolución: implementas Azure Bastion en VNet1.\n\n¿Cumple la solución el objetivo?",
+   "text": "You have an Azure subscription that contains a virtual network named VNet1 and a virtual machine named VM1 that runs Windows Server. VM1 does not have a public IP address.\n\nAdministrators must be able to connect to VM1 by using RDP from the internet without assigning a public IP address to VM1.\n\nNote: This question is part of a series of questions that present the same scenario. Each question in the series contains a unique solution that might meet the stated goals.\n\nSolution: You deploy Azure Bastion to VNet1.\n\nDoes this meet the goal?",
    "options": [
     {
      "key": "A",
-     "text": "Sí"
+     "text": "Yes"
     },
     {
      "key": "B",
@@ -34,11 +34,11 @@
   {
    "n": 2,
    "series": "rdp-vm1",
-   "text": "Tienes una suscripción de Azure con una red virtual VNet1 y una máquina virtual VM1 que ejecuta Windows Server. VM1 no tiene IP pública.\n\nLos administradores deben poder conectarse a VM1 por RDP desde internet sin asignarle una IP pública.\n\nSolución: creas una regla de entrada en el NSG de VM1 que permite el puerto 3389 desde Internet.\n\n¿Cumple la solución el objetivo?",
+   "text": "You have an Azure subscription that contains a virtual network named VNet1 and a virtual machine named VM1 that runs Windows Server. VM1 does not have a public IP address.\n\nAdministrators must be able to connect to VM1 by using RDP from the internet without assigning a public IP address to VM1.\n\nNote: This question is part of a series of questions that present the same scenario. Each question in the series contains a unique solution that might meet the stated goals.\n\nSolution: You create an inbound rule in the network security group of VM1 that allows port 3389 from the Internet.\n\nDoes this meet the goal?",
    "options": [
     {
      "key": "A",
-     "text": "Sí"
+     "text": "Yes"
     },
     {
      "key": "B",
@@ -61,15 +61,15 @@
   {
    "n": 3,
    "type": "hotspot",
-   "text": "Tienes los siguientes recursos en un grupo de recursos RG1:\n\n- Un bloqueo ReadOnly en RG1.\n- Una cuenta de almacenamiento storage1 en RG1.\n\nEl usuario User1 tiene el rol Owner en la suscripción.\n\nPara cada afirmación, elige la opción correcta.",
+   "text": "You have a resource group named RG1 that has:\n\n- A ReadOnly lock on RG1.\n- A storage account named storage1.\n\nA user named User1 has the Owner role for the subscription.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
    "boxes": [
     {
      "key": "1",
-     "label": "User1 puede añadir una etiqueta a storage1",
+     "label": "User1 can add a tag to storage1",
      "options": [
       {
        "key": "A",
-       "text": "Sí"
+       "text": "Yes"
       },
       {
        "key": "B",
@@ -79,11 +79,11 @@
     },
     {
      "key": "2",
-     "label": "User1 puede eliminar el bloqueo de RG1",
+     "label": "User1 can remove the lock from RG1",
      "options": [
       {
        "key": "A",
-       "text": "Sí"
+       "text": "Yes"
       },
       {
        "key": "B",
@@ -93,11 +93,11 @@
     },
     {
      "key": "3",
-     "label": "User1 puede crear una máquina virtual en RG1",
+     "label": "User1 can create a virtual machine in RG1",
      "options": [
       {
        "key": "A",
-       "text": "Sí"
+       "text": "Yes"
       },
       {
        "key": "B",
@@ -125,7 +125,7 @@
   {
    "n": 4,
    "type": "dragdrop",
-   "text": "Tienes que proteger varios recursos. Relaciona cada requisito con el servicio que debes usar. Cada servicio se puede usar una vez, varias o ninguna.",
+   "text": "You need to protect several resources. Match each requirement to the service you should use. Each service may be used once, more than once, or not at all.",
    "options": [
     {
      "key": "A",
@@ -137,7 +137,7 @@
     },
     {
      "key": "C",
-     "text": "Eliminación temporal de blobs"
+     "text": "Blob soft delete"
     },
     {
      "key": "D",
@@ -147,15 +147,15 @@
    "boxes": [
     {
      "key": "1",
-     "label": "Restaurar un archivo borrado de una VM de hace dos semanas"
+     "label": "Restore a file deleted from a VM two weeks ago"
     },
     {
      "key": "2",
-     "label": "Levantar las VMs en otra región si cae West Europe"
+     "label": "Bring the VMs up in another region if West Europe fails"
     },
     {
      "key": "3",
-     "label": "Recuperar un blob borrado por error ayer"
+     "label": "Recover a blob that was deleted by mistake yesterday"
     }
    ],
    "correct": [
@@ -177,27 +177,27 @@
   {
    "n": 5,
    "type": "order",
-   "text": "Tienes que permitir que los administradores se conecten por RDP a VMs sin IP pública de VNet1 usando Azure Bastion. VNet1 tiene espacio de direcciones libre.\n\n¿Qué tres acciones debes realizar en orden?",
+   "text": "You need to allow administrators to connect by using RDP to VMs in VNet1 that have no public IP addresses by using Azure Bastion. VNet1 has free address space.\n\nWhich three actions should you perform in sequence?",
    "options": [
     {
      "key": "A",
-     "text": "Crear una subred llamada AzureBastionSubnet con un prefijo /26 o mayor"
+     "text": "Create a subnet named AzureBastionSubnet with a /26 or larger prefix"
     },
     {
      "key": "B",
-     "text": "Crear el recurso Azure Bastion en VNet1 con una IP pública Standard"
+     "text": "Create an Azure Bastion resource in VNet1 with a Standard public IP address"
     },
     {
      "key": "C",
-     "text": "Conectarte a la VM desde el portal con la opción Bastion"
+     "text": "Connect to the VM from the Azure portal by using the Bastion option"
     },
     {
      "key": "D",
-     "text": "Asignar una IP pública a cada VM"
+     "text": "Assign a public IP address to each VM"
     },
     {
      "key": "E",
-     "text": "Crear una puerta de enlace VPN"
+     "text": "Create a VPN gateway"
     }
    ],
    "correct": [
@@ -218,9 +218,9 @@
   },
   {
    "n": 6,
-   "case": "Contoso tiene una sede en Madrid y otra en Lisboa. Toda la infraestructura está en una suscripción de Azure en la región West Europe.\n\nRequisitos:\n- Los datos de facturación deben guardarse en un almacenamiento que siga disponible si cae una zona de la región.\n- Los archivos de facturas antiguos (más de 180 días sin modificar) deben costar lo mínimo posible.\n- Los auditores externos deben poder leer un contenedor durante 7 días sin recibir las claves de la cuenta.",
-   "caseTitle": "Caso práctico: Contoso",
-   "text": "¿Qué redundancia debes configurar para la cuenta de almacenamiento de facturación con el menor coste posible?",
+   "case": "Contoso has offices in Madrid and Lisbon. All the infrastructure is in one Azure subscription in the West Europe region.\n\nRequirements:\n- Billing data must be stored in storage that remains available if a zone in the region fails.\n- Old invoice files (not modified for more than 180 days) must cost as little as possible.\n- External auditors must be able to read a container for 7 days without receiving the account keys.",
+   "caseTitle": "Case study: Contoso",
+   "text": "Which redundancy option should you configure for the billing storage account to meet the requirements at the lowest cost?",
    "options": [
     {
      "key": "A",
@@ -254,25 +254,25 @@
   },
   {
    "n": 7,
-   "case": "Contoso tiene una sede en Madrid y otra en Lisboa. Toda la infraestructura está en una suscripción de Azure en la región West Europe.\n\nRequisitos:\n- Los datos de facturación deben guardarse en un almacenamiento que siga disponible si cae una zona de la región.\n- Los archivos de facturas antiguos (más de 180 días sin modificar) deben costar lo mínimo posible.\n- Los auditores externos deben poder leer un contenedor durante 7 días sin recibir las claves de la cuenta.",
-   "caseTitle": "Caso práctico: Contoso",
-   "text": "¿Qué dos acciones debes realizar para cumplir los requisitos de las facturas antiguas y de los auditores? Cada respuesta correcta es parte de la solución.",
+   "case": "Contoso has offices in Madrid and Lisbon. All the infrastructure is in one Azure subscription in the West Europe region.\n\nRequirements:\n- Billing data must be stored in storage that remains available if a zone in the region fails.\n- Old invoice files (not modified for more than 180 days) must cost as little as possible.\n- External auditors must be able to read a container for 7 days without receiving the account keys.",
+   "caseTitle": "Case study: Contoso",
+   "text": "Which two actions should you perform to meet the requirements for the old invoices and the auditors? Each correct answer presents part of the solution.",
    "options": [
     {
      "key": "A",
-     "text": "Crear una regla de administración del ciclo de vida que mueva los blobs al nivel Archive a los 180 días sin modificar"
+     "text": "Create a lifecycle management rule that moves blobs to the Archive tier 180 days after last modification"
     },
     {
      "key": "B",
-     "text": "Compartir con los auditores la clave de acceso key1"
+     "text": "Share the key1 access key with the auditors"
     },
     {
      "key": "C",
-     "text": "Generar una SAS de solo lectura que caduque a los 7 días"
+     "text": "Generate a read-only SAS that expires after 7 days"
     },
     {
      "key": "D",
-     "text": "Cambiar el nivel de acceso predeterminado de la cuenta a Cool"
+     "text": "Change the default access tier of the account to Cool"
     }
    ],
    "correct": [
