@@ -1,1 +1,20 @@
-[{"id": 1, "title": "Examen de ejemplo", "file": "ejemplo.json", "count": 7, "sample": true}]
+[
+ {
+  "id": 1,
+  "title": "Examen 1",
+  "file": "exam-01.json",
+  "count": 60
+ },
+ {
+  "id": 2,
+  "title": "Examen 2",
+  "file": "exam-02.json",
+  "count": 60
+ },
+ {
+  "id": 3,
+  "title": "Examen 3",
+  "file": "exam-03.json",
+  "count": 60
+ }
+]

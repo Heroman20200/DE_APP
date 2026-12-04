@@ -325,7 +325,7 @@ async function renderExam(id){
       ${q.case?`<details class="case"${locked?'':' open'}><summary>${esc(q.caseTitle||'Caso práctico')}</summary><p class="qtext">${esc(q.case)}</p></details>`:''}
       ${q.series?`<div class="series-note">Esta pregunta forma parte de una serie con el mismo escenario y distintas soluciones. En el examen real no podrás volver a ella una vez respondida.</div>`:''}
       <p class="qtext">${esc(q.text)}</p>
-      ${(q.images||[]).map(u=>`<a class="qimg" href="${esc(imgSrc(u))}" target="_blank" rel="noopener"><img src="${esc(imgSrc(u))}" alt="Imagen de la pregunta" loading="lazy"></a>`).join('')}
+      ${(q.images||[]).map(u=>`<a class="qimg" href="${esc(imgSrc(u))}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><img src="${esc(imgSrc(u))}" referrerpolicy="no-referrer" alt="Imagen de la pregunta" loading="lazy"></a>`).join('')}
       <div class="opts" id="opts">${opts}</div>
       ${fb}
     </main>
