@@ -28,7 +28,9 @@ window.CERT = {
   // claves de siempre: así se conserva el progreso que ya había en este dispositivo
   storageKey: 'gcpde-progress-v1',
   apselKey: 'gcpde-apsel',
-  collection: 'progress',
+  collection: 'progress_gcp_de',
+  // colección anterior: solo se lee si el usuario aún no tiene documento en la nueva
+  legacyCollection: 'progress',
   pass: {pct: 70, official: false, label: '70% (estimado, Google no publica la nota)'}
 };
 </script>
