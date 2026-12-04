@@ -1,7 +1,9 @@
-# Formato de los exámenes
+# Formato de los exámenes de AZ-104
 
 Un archivo por examen: `exam-01.json`, `exam-02.json`, ..., más `index.json`.
 Los exámenes se mantienen tal cual en el banco (numerados desde 1), sin mezclar preguntas, con su orden y numeración.
+
+`ejemplo.json` es un examen de ejemplo con un caso de cada tipo de pregunta. Cuando llegue el primer examen real, se quita de `index.json` (o se borra).
 
 ## index.json
 ```json
@@ -14,20 +16,61 @@ Los exámenes se mantienen tal cual en el banco (numerados desde 1), sin mezclar
   "id": 1,
   "title": "Examen 1",
   "source": "url de la página",
-  "questions": [
-    {
-      "n": 1,
-      "text": "enunciado",
-      "options": [{"key":"A","text":"..."},{"key":"B","text":"..."}],
-      "correct": ["B"],
-      "multi": false,
-      "nota": {"agrees": true, "answer": ["B"], "note": "nota breve en español"},
-      "topic": "BigQuery"
-    }
-  ]
+  "questions": [ ...preguntas... ]
 }
 ```
 
-- `correct`: respuesta(s) del banco, siempre lista. `multi: true` si hay varias.
-- `nota.answer`: la respuesta que la explicación considera correcta. Si difiere del banco, `agrees: false` y la nota explica por qué.
-- `topic` (opcional): Identidades y gobierno (Entra ID, RBAC, Azure Policy), Almacenamiento, Proceso (VMs, App Service, contenedores), Redes, Supervisión y copias de seguridad, etc.
+## Campos comunes a todas las preguntas
+- `n`: número de la pregunta en el banco.
+- `text`: enunciado. Los saltos de línea (`\n`) se respetan.
+- `type` (opcional): `choice` (por defecto), `hotspot`, `dragdrop` u `order`. Ver abajo.
+- `correct`: respuesta del banco, siempre lista.
+- `nota`: `{"agrees": true, "answer": [...], "note": "nota breve en español"}`. `answer` usa el mismo formato que `correct`. Si difiere del banco, `agrees: false` y la nota explica por qué.
+- `topic` (opcional): uno de los dominios de `temas.json` para que funcione el Repaso: `Identidades y gobierno`, `Almacenamiento`, `Proceso`, `Redes`, `Supervisión y copias de seguridad`. También vale un subtema de la lista `temas` de cada dominio (por ejemplo `RBAC`, `Azure Policy`, `VNet`, `Azure Backup`).
+- `images` (opcional): lista de imágenes del enunciado (capturas, tablas, exhibits). URL completa o ruta relativa a `exams/` (por ejemplo `img/e01-q12.png`).
+- `case` y `caseTitle` (opcionales): texto de un caso práctico que comparten varias preguntas. Se muestra plegable encima del enunciado.
+- `series` (opcional): identificador común de las preguntas de una serie "¿Cumple la solución el objetivo?". Muestra el aviso de serie.
+
+## Tipos de pregunta
+
+### choice: opción única o múltiple (por defecto)
+```json
+{"n":1,"text":"...","options":[{"key":"A","text":"..."},{"key":"B","text":"..."}],"correct":["B"],"multi":false}
+```
+`multi: true` si hay varias respuestas correctas.
+
+### Series Sí/No
+Son preguntas `choice` normales con dos opciones y el campo `series`:
+```json
+{"n":5,"series":"vm1-rdp","text":"Escenario...\n\nSolución: ...\n\n¿Cumple la solución el objetivo?",
+ "options":[{"key":"A","text":"Sí"},{"key":"B","text":"No"}],"correct":["B"],"multi":false}
+```
+
+### hotspot: una opción en cada casilla
+Cada casilla (desplegable o afirmación Sí/No) tiene sus opciones. La respuesta es `"casilla:opción"` por casilla.
+```json
+{"n":7,"type":"hotspot","text":"...",
+ "boxes":[
+   {"key":"1","label":"User1 puede crear una VM en RG1","options":[{"key":"A","text":"Sí"},{"key":"B","text":"No"}]},
+   {"key":"2","label":"Tipo de redundancia","options":[{"key":"A","text":"LRS"},{"key":"B","text":"ZRS"},{"key":"C","text":"GRS"}]}],
+ "correct":["1:B","2:B"]}
+```
+
+### dragdrop: colocar valores en huecos
+Igual que hotspot, pero todas las casillas comparten la lista `options` (los valores que se arrastran). Una casilla puede llevar su propia lista si hace falta.
+```json
+{"n":8,"type":"dragdrop","text":"...",
+ "options":[{"key":"A","text":"Azure Backup"},{"key":"B","text":"Site Recovery"}],
+ "boxes":[{"key":"1","label":"Restaurar un archivo"},{"key":"2","label":"Conmutar a otra región"}],
+ "correct":["1:A","2:B"]}
+```
+
+### order: poner acciones en orden
+`options` son todas las acciones disponibles (incluidas las que sobran) y `correct` es la secuencia correcta, en orden. Cuenta el orden.
+```json
+{"n":9,"type":"order","text":"¿Qué tres acciones debes realizar en orden?",
+ "options":[{"key":"A","text":"..."},{"key":"B","text":"..."},{"key":"C","text":"..."},{"key":"D","text":"..."}],
+ "correct":["C","A","D"]}
+```
+
+Hotspot, dragdrop y order cuentan como acierto solo si todas las casillas o posiciones son correctas.
