@@ -18,31 +18,69 @@ if(/^#(exam-\d+|result-\d+|repaso|apuntes)$/.test(location.hash)) location.repla
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&family=Space+Grotesk:wght@500;700&display=swap">
 <link rel="stylesheet" href="app/app.css">
 <style>
-.certs{display:flex;flex-direction:column;gap:14px}
-.cert{--ca:var(--accent);display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--ca);border-radius:var(--r);color:var(--ink);text-decoration:none}
+.secs{display:flex;flex-direction:column;gap:12px}
+.sec{--sa:var(--accent);background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--sa);border-radius:var(--r);overflow:hidden}
+.sec>summary{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:14px 16px;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none}
+.sec>summary::-webkit-details-marker{display:none}
+.sec>summary:hover{background:color-mix(in srgb,var(--sa) 7%,var(--surface))}
+.sec>summary:focus-visible{outline:2px solid var(--sa);outline-offset:-2px}
+.sec .mark{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--sa) 14%,var(--surface));color:var(--sa);font-family:var(--f-display);font-weight:700;font-size:.95rem;letter-spacing:.02em}
+.sec .t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.sec h2{font-size:1.15rem}
+.sec .chev{font-size:1.5rem;line-height:1;color:var(--sa);transition:transform .2s}
+.sec[open] .chev{transform:rotate(90deg)}
+.sec .body{display:flex;flex-direction:column;gap:10px;padding:0 12px 12px}
+.sec.soon>summary .mark{background:var(--bg);color:var(--muted)}
+.sec .empty{margin:0;padding:12px 14px;border:1px dashed var(--line);border-radius:10px;font-size:.92rem}
+.badge{align-self:start;font-family:var(--f-mono);font-size:.72rem;padding:2px 8px;border-radius:999px;background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.cert{--ca:var(--sa);display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:12px 14px;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none}
 .cert:hover{background:color-mix(in srgb,var(--ca) 8%,var(--surface))}
-.cert .logo{width:52px;height:52px;border-radius:12px;box-shadow:0 0 0 1px var(--line)}
-.cert .t{display:flex;flex-direction:column;gap:4px;min-width:0}
-.cert strong{font-family:var(--f-display);font-size:1.15rem}
-.cert .go{font-size:1.6rem;color:var(--ca);line-height:1}
-.cert.de{--ca:#1a73e8}.cert.az{--ca:#0078d4}
-@media (prefers-color-scheme: dark){.cert.de{--ca:#8ab4f8}.cert.az{--ca:#5fb2f2}}
+.cert .logo{width:44px;height:44px;border-radius:10px;box-shadow:0 0 0 1px var(--line)}
+.cert .t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.cert strong{font-family:var(--f-display);font-size:1.05rem}
+.cert .go{font-size:1.5rem;color:var(--ca);line-height:1}
+.sec.gcp{--sa:#1a73e8}.sec.az{--sa:#0078d4}.sec.aws{--sa:#c76e00}.sec.dgt{--sa:#c62828}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sec.gcp{--sa:#8ab4f8}:root:not([data-theme="light"]) .sec.az{--sa:#5fb2f2}:root:not([data-theme="light"]) .sec.aws{--sa:#ffb84d}:root:not([data-theme="light"]) .sec.dgt{--sa:#f28b82}}
+:root[data-theme="dark"] .sec.gcp{--sa:#8ab4f8}:root[data-theme="dark"] .sec.az{--sa:#5fb2f2}:root[data-theme="dark"] .sec.aws{--sa:#ffb84d}:root[data-theme="dark"] .sec.dgt{--sa:#f28b82}
+@media (prefers-reduced-motion: reduce){.sec .chev{transition:none}}
 </style>
 </head>
 <body>
 <header class="bar"><div class="wrap"><h1>Práctica de certificaciones</h1></div></header>
 <main class="wrap">
-  <p class="muted" style="margin:0">Elige la certificación que quieres practicar. Cada una guarda su propio progreso.</p>
-  <nav class="certs" aria-label="Certificaciones">
-    <a class="cert de" href="data-engineer/" data-key="gcpde-progress-v1" data-code="GCP PDE" data-exams="data-engineer/exams/index.json">
-      <img class="logo" src="data-engineer/icon.svg" alt="" width="52" height="52">
-      <span class="t"><strong>Data Engineer</strong><span class="muted" style="font-size:.9rem">Google Cloud Professional Data Engineer</span><span class="mono muted info"></span></span>
-      <span class="go" aria-hidden="true">›</span></a>
-    <a class="cert az" href="az-104/" data-key="az104-progress-v1" data-code="AZ-104" data-exams="az-104/exams/index.json">
-      <img class="logo" src="az-104/icon.svg" alt="" width="52" height="52">
-      <span class="t"><strong>AZ-104</strong><span class="muted" style="font-size:.9rem">Microsoft Azure Administrator</span><span class="mono muted info"></span></span>
-      <span class="go" aria-hidden="true">›</span></a>
-  </nav>
+  <p class="muted" style="margin:0">Elige una sección para ver sus certificaciones. Cada certificación guarda su propio progreso.</p>
+  <div class="secs">
+  <details class="sec gcp" data-sec="gcp">
+    <summary><span class="mark" aria-hidden="true">GC</span><span class="t"><h2>Google Cloud</h2><span class="muted" style="font-size:.9rem">1 certificación</span></span><span class="chev" aria-hidden="true">›</span></summary>
+    <div class="body">
+      <a class="cert" href="data-engineer/" data-key="gcpde-progress-v1" data-code="GCP PDE" data-exams="data-engineer/exams/index.json">
+        <img class="logo" src="data-engineer/icon.svg" alt="" width="44" height="44">
+        <span class="t"><strong>Data Engineer</strong><span class="muted" style="font-size:.88rem">Google Cloud Professional Data Engineer</span><span class="mono muted info"></span></span>
+        <span class="go" aria-hidden="true">›</span></a>
+    </div>
+  </details>
+  <details class="sec az" data-sec="azure">
+    <summary><span class="mark" aria-hidden="true">Az</span><span class="t"><h2>Azure</h2><span class="muted" style="font-size:.9rem">1 certificación</span></span><span class="chev" aria-hidden="true">›</span></summary>
+    <div class="body">
+      <a class="cert" href="az-104/" data-key="az104-progress-v1" data-code="AZ-104" data-exams="az-104/exams/index.json">
+        <img class="logo" src="az-104/icon.svg" alt="" width="44" height="44">
+        <span class="t"><strong>AZ-104</strong><span class="muted" style="font-size:.88rem">Microsoft Azure Administrator</span><span class="mono muted info"></span></span>
+        <span class="go" aria-hidden="true">›</span></a>
+    </div>
+  </details>
+  <details class="sec aws soon" data-sec="aws">
+    <summary><span class="mark" aria-hidden="true">AWS</span><span class="t"><h2>AWS</h2><span class="muted" style="font-size:.9rem">Próximamente</span></span><span class="chev" aria-hidden="true">›</span></summary>
+    <div class="body">
+      <p class="empty muted">Todavía no hay certificaciones en esta sección. Próximamente.</p>
+    </div>
+  </details>
+  <details class="sec dgt soon" data-sec="dgt">
+    <summary><span class="mark" aria-hidden="true">DGT</span><span class="t"><h2>DGT</h2><span class="muted" style="font-size:.9rem">Próximamente</span></span><span class="chev" aria-hidden="true">›</span></summary>
+    <div class="body">
+      <p class="empty muted">Todavía no hay certificaciones en esta sección. Próximamente.</p>
+    </div>
+  </details>
+  </div>
 </main>
 <script>
 (() => {
@@ -59,6 +97,19 @@ if(/^#(exam-\d+|result-\d+|repaso|apuntes)$/.test(location.hash)) location.repla
       if(done) parts.push(pl(done, 'terminado')); else if(started) parts.push(pl(started, 'empezado'));
       if(last === a.dataset.code) parts.push('último usado');
       info.textContent = parts.join(' · ');
+    });
+  }
+  // secciones: recordar cuáles están abiertas; la primera vez, abrir la de la última certificación usada
+  const secs = [...document.querySelectorAll('.sec')];
+  let open = null; try{ open = JSON.parse(localStorage.getItem('home-open-secs')); }catch(e){}
+  if(!Array.isArray(open)){
+    const lastSec = last && document.querySelector(`.cert[data-code="${CSS.escape(last)}"]`)?.closest('.sec');
+    open = lastSec ? [lastSec.dataset.sec] : [];
+  }
+  for(const d of secs){
+    d.open = open.includes(d.dataset.sec);
+    d.addEventListener('toggle', () => {
+      try{ localStorage.setItem('home-open-secs', JSON.stringify(secs.filter(x => x.open).map(x => x.dataset.sec))); }catch(e){}
     });
   }
   if('serviceWorker' in navigator && location.protocol === 'https:'){ navigator.serviceWorker.register('sw.js').catch(() => {}); }
