@@ -12,6 +12,13 @@ let ui = { sheet:false, confirmReset:false, confirmRestart:false, confirmFinish:
 /* ---------- storage ---------- */
 function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {exams:{}, last:null}; }catch(e){ return {exams:{}, last:null}; } }
 let store = load();
+// C.resetOnce = {flag, ids}: borra una vez el progreso de esos exámenes (p. ej. el examen de ejemplo que antes ocupaba el 1).
+// Se hace como un "empezar de cero" para que la nube tampoco lo vuelva a traer.
+if(C.resetOnce && !(store.flags||{})[C.resetOnce.flag]){
+  for(const id of C.resetOnce.ids){ if(store.exams[id]) store.exams[id] = {answers:{}, checked:{}, flagged:{}, current:1, updated:Date.now(), reset:Date.now(), attempts:[]}; }
+  (store.flags ||= {})[C.resetOnce.flag] = Date.now();
+  try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){}
+}
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} schedulePush(); }
 // marca cuándo cambió cada pregunta, para fusionar bien el progreso de varios dispositivos
 function touch(p, n){ (p.t ||= {})[n] = Date.now(); }
@@ -96,16 +103,19 @@ function renderHome(tab){
     if(!index.length) html += `<div class="note-box">Todavía no hay exámenes de ${esc(C.code)}. Aparecerán aquí en cuanto se añadan.</div>`;
     if(inProgress){
       const [id,p] = inProgress;
-      html += `<button class="resume" data-go="exam-${id}"><div><b>Continuar Examen ${id}</b><span>Pregunta ${p.current} de ${entry(+id).count}</span></div><span class="go" aria-hidden="true">›</span></button>`;
+      html += `<button class="resume" data-go="exam-${id}"><div><b>Continuar ${esc(entry(+id).title)}</b><span>Pregunta ${p.current} de ${entry(+id).count}</span></div><span class="go" aria-hidden="true">›</span></button>`;
     }
     html += `<div class="list">`;
-    for(let id=1; id<=TOTAL_EXAMS; id++){
+    // los exámenes de ejemplo (sample) van primero, fuera de la numeración del banco
+    const ids = [...index.filter(e=>e.sample && (e.id<1 || e.id>TOTAL_EXAMS)).map(e=>e.id)];
+    for(let id=1; id<=TOTAL_EXAMS; id++) ids.push(id);
+    for(const id of ids){
       const e = entry(id);
       if(!e){ html += `<button class="row" disabled><span class="num">${id}</span><span class="t"><strong>Examen ${id}</strong><span class="muted" style="font-size:.85rem">Aún no extraído del banco</span></span><span class="chip na">Pendiente</span></button>`; continue; }
       const s = stats(id); const pe = store.exams[id]; const att = attemptsOf(pe); const fin = !!(pe && pe.finished);
       const la = att.slice(-1)[0];
       const chip = fin ? (la ? `<span class="chip ${notaCls(la.ok,la.total)}">${la.pct}%</span>` : `<span class="chip ${notaCls(s.ok,s.total)}">${Math.round(s.ok/s.total*100)}%</span>`) : s.done===0 ? (att.length?`<span class="chip retry">Intento ${att.length+1}</span>`:'<span class="chip new">Nuevo</span>') : s.done<s.total ? `<span class="chip prog">${s.done}/${s.total}</span>` : `<span class="chip ${notaCls(s.ok,s.total)}">${Math.round(s.ok/s.total*100)}%</span>`;
-      html += `<button class="row" data-go="${fin || (s.done===s.total&&s.total)? 'result-'+id : 'exam-'+id}"><span class="num">${id}</span><span class="t"><strong>${esc(e.title)} ${e.sample?'<span class="chip sample">Ejemplo</span>':''}</strong>
+      html += `<button class="row" data-go="${fin || (s.done===s.total&&s.total)? 'result-'+id : 'exam-'+id}"><span class="num">${e.sample?'·':id}</span><span class="t"><strong>${esc(e.title)} ${e.sample?'<span class="chip sample">Ejemplo</span>':''}</strong>
         <span class="mono muted">${s.total} preguntas${s.done? ` · ${s.ok} bien · ${s.bad} mal`:''}${att.length? ` · hecho ${att.length} ${att.length===1?'vez':'veces'}`:''}</span>
         <span class="meter"><i class="g" style="width:${s.total?s.ok/s.total*100:0}%"></i><i class="r" style="width:${s.total?s.bad/s.total*100:0}%"></i></span></span>${chip}</button>`;
     }
@@ -325,7 +335,7 @@ async function renderExam(id){
       ${q.case?`<details class="case"${locked?'':' open'}><summary>${esc(q.caseTitle||'Caso práctico')}</summary><p class="qtext">${esc(q.case)}</p></details>`:''}
       ${q.series?`<div class="series-note">Esta pregunta forma parte de una serie con el mismo escenario y distintas soluciones. En el examen real no podrás volver a ella una vez respondida.</div>`:''}
       <p class="qtext">${esc(q.text)}</p>
-      ${(q.images||[]).map(u=>`<a class="qimg" href="${esc(imgSrc(u))}" target="_blank" rel="noopener"><img src="${esc(imgSrc(u))}" alt="Imagen de la pregunta" loading="lazy"></a>`).join('')}
+      ${(q.images||[]).map(u=>`<a class="qimg" href="${esc(imgSrc(u))}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><img src="${esc(imgSrc(u))}" alt="Imagen de la pregunta" loading="lazy" referrerpolicy="no-referrer"></a>`).join('')}
       <div class="opts" id="opts">${opts}</div>
       ${fb}
     </main>

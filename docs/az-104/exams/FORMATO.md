@@ -5,7 +5,7 @@ Los exámenes se mantienen tal cual en el banco (numerados desde 1), sin mezclar
 
 **Idioma**: enunciados, opciones, casillas y casos prácticos van en el idioma original del banco (inglés), sin traducir. Solo `nota.note` va en español.
 
-`ejemplo.json` es un examen de ejemplo con un caso de cada tipo de pregunta. Cuando llegue el primer examen real, se quita de `index.json` (o se borra).
+Un examen de ejemplo se puede listar con `"sample": true` y un id fuera de 1..totalExams (por ejemplo 90): sale el primero, fuera de la numeración.
 
 ## index.json
 ```json
