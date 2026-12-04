@@ -1,0 +1,2656 @@
+{
+ "id": 5,
+ "title": "Examen 5",
+ "source": "https://www.examprepper.co/exam/45/1",
+ "questions": [
+  {
+   "n": 1,
+   "series": "sc50c21",
+   "text": "You have an Azure virtual machine named VM1. VM1 was deployed by using a custom Azure Resource Manager template named ARM1.json.\nYou receive a notification that VM1 will be affected by maintenance.\nYou need to move VM1 to a different host immediately.\nSolution: From the Redeploy blade, you click Redeploy.\nDoes this meet the goal?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Yes"
+    },
+    {
+     "key": "B",
+     "text": "No"
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Redeploy apaga la VM, la lleva a otro nodo de Azure y la vuelve a encender, que es justo lo que se pide."
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 2,
+   "series": "sc50c21",
+   "text": "You have an Azure virtual machine named VM1. VM1 was deployed by using a custom Azure Resource Manager template named ARM1.json.\nYou receive a notification that VM1 will be affected by maintenance.\nYou need to move VM1 to a different host immediately.\nSolution: From the Update management blade, you click Enable.\nDoes this meet the goal?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Yes"
+    },
+    {
+     "key": "B",
+     "text": "No"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Habilitar Update Management solo prepara la gestión de parches; no mueve la VM a otro host."
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 3,
+   "text": "You have an Azure subscription that contains a web app named webapp1.\nYou need to add a custom domain named www.contoso.com to webapp1.\nWhat should you do first?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Create a DNS record"
+    },
+    {
+     "key": "B",
+     "text": "Add a connection string"
+    },
+    {
+     "key": "C",
+     "text": "Upload a certificate."
+    },
+    {
+     "key": "D",
+     "text": "Stop webapp1."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Antes de añadir el dominio personalizado hay que crear el registro DNS (CNAME o A más el TXT de verificación), porque App Service comprueba que el dominio es tuyo.",
+    "why": {
+     "B": "Una cadena de conexión no tiene nada que ver con los dominios.",
+     "C": "El certificado se sube después, para el enlace TLS, y no es obligatorio para añadir el dominio.",
+     "D": "No hace falta detener la aplicación."
+    }
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 4,
+   "series": "s86088b",
+   "text": "You deploy an Azure Kubernetes Service (AKS) cluster named AKS1.\nYou need to deploy a YAML file to AKS1.\nSolution: From Azure CLI, you run the kubectl client.\nDoes this meet the goal?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Yes"
+    },
+    {
+     "key": "B",
+     "text": "No"
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "kubectl es el cliente de Kubernetes y kubectl apply -f despliega el archivo YAML en AKS1."
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 5,
+   "series": "s72b9fa",
+   "text": "You have an Azure subscription that contains the resources shown in the following table.\n[Imagen 1]\n\nVM1 connects to VNET1.\nYou need to connect VM1 to VNET2.\nSolution: You move VM1 to RG2, and then you add a new network interface to VM1.\nDoes this meet the goal?",
+   "images": [
+    "https://www.examtopics.com/assets/media/exam-media/04223/0025300001.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "Yes"
+    },
+    {
+     "key": "B",
+     "text": "No"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "VM1 está en West US y VNET2 en East Asia. Mover la VM de grupo de recursos no cambia su región, y una NIC solo puede conectarse a una red virtual de su misma región."
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 6,
+   "series": "s72b9fa",
+   "text": "You have an Azure subscription that contains the resources shown in the following table.\n[Imagen 1]\n\nVM1 connects to VNET1.\nYou need to connect VM1 to VNET2.\nSolution: You delete VM1. You recreate VM1, and then you create a new network interface for VM1 and connect it to VNET2.\nDoes this meet the goal?",
+   "images": [
+    "https://www.examtopics.com/assets/media/exam-media/04223/0025400001.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "Yes"
+    },
+    {
+     "key": "B",
+     "text": "No"
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Al recrear VM1 en la región de VNET2 se le puede crear una NIC conectada a VNET2. Es la única forma, porque una VM no puede cambiar de región ni conectarse a una red de otra región."
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 7,
+   "text": "You have an Azure subscription named Subscription1 that contains the quotas shown in the following table.\n[Imagen 1]\n\nYou deploy virtual machines to Subscription1 as shown in the following table.\n[Imagen 2]\n\nYou plan to deploy the virtual machines shown in the following table.\n[Imagen 3]\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://www.examtopics.com/assets/media/exam-media/04223/0025700001.png",
+    "https://www.examtopics.com/assets/media/exam-media/04223/0025700002.png",
+    "https://www.examtopics.com/assets/media/exam-media/04223/0025700003.png"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "You can deploy VM3 to West US.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "You can deploy VM4 to West US.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    },
+    {
+     "key": "3",
+     "label": "You can deploy VM5 to West US.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:A",
+    "2:B",
+    "3:B"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:A",
+     "2:B",
+     "3:B"
+    ],
+    "note": "La cuota cuenta los vCPU de las VM asignadas y también de las desasignadas, así que ya se usan 18 de los 20 regionales (VM1 con 2 y VM2 con 16). VM3 añade 1 y cabe; VM4 (4) y VM5 (16) superan el total regional de 20."
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 8,
+   "text": "You have an Azure subscription that contains an Azure Availability Set named WEBPROD-AS-USE2 as shown in the following exhibit.\n[Imagen 1]\n\nYou add 14 virtual machines to WEBPROD-AS-USE2.\nUse the drop-down menus to select the answer choice that completes each statement based on the information presented in the graphic.\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://www.examtopics.com/assets/media/exam-media/04223/0025900001.png"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "When Microsoft performs planned maintenance in East US 2, the maximum number of unavailable virtual machines will be [answer choice].",
+     "options": [
+      {
+       "key": "A",
+       "text": "2"
+      },
+      {
+       "key": "B",
+       "text": "7"
+      },
+      {
+       "key": "C",
+       "text": "10"
+      },
+      {
+       "key": "D",
+       "text": "14"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "If the server rack in the Azure datacenter that hosts WEBPROD-AS-USE2 experiences a power failure, the maximum number of unavailable virtual machines will be [answer choice].",
+     "options": [
+      {
+       "key": "A",
+       "text": "2"
+      },
+      {
+       "key": "B",
+       "text": "7"
+      },
+      {
+       "key": "C",
+       "text": "10"
+      },
+      {
+       "key": "D",
+       "text": "14"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:A",
+    "2:B"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:A",
+     "2:B"
+    ],
+    "note": "Las 14 VM se reparten en 10 dominios de actualización, así que como mucho hay 2 en el mismo y el mantenimiento afecta a un dominio cada vez. Con 2 dominios de error, cada rack aloja 7 VM, que son las que caen si falla uno."
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 9,
+   "text": "You deploy an Azure Kubernetes Service (AKS) cluster named Cluster1 that uses the IP addresses shown in the following table.\n[Imagen 1]\n\nYou need to provide internet users with access to the applications that run in Cluster1.\nWhich IP address should you include in the DNS record for Cluster1?",
+   "images": [
+    "https://www.examtopics.com/assets/media/exam-media/04223/0026200001.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "131.107.2.1"
+    },
+    {
+     "key": "B",
+     "text": "10.0.10.11"
+    },
+    {
+     "key": "C",
+     "text": "172.17.7.1"
+    },
+    {
+     "key": "D",
+     "text": "192.168.10.2"
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Los usuarios de Internet entran por la IP pública del front-end del equilibrador de carga, 131.107.2.1.",
+    "why": {
+     "B": "10.0.10.11 es la IP privada de un nodo, no accesible desde Internet.",
+     "C": "172.17.7.1 es la dirección del puente de Docker, interna del nodo.",
+     "D": "192.168.10.2 es el servicio DNS interno de Kubernetes."
+    }
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 10,
+   "text": "You have a deployment template named Template1 that is used to deploy 10 Azure web apps.\nYou need to identify what to deploy before you deploy Template1. The solution must minimize Azure costs.\nWhat should you identify?",
+   "options": [
+    {
+     "key": "A",
+     "text": "five Azure Application Gateways"
+    },
+    {
+     "key": "B",
+     "text": "one App Service plan"
+    },
+    {
+     "key": "C",
+     "text": "10 App Service plans"
+    },
+    {
+     "key": "D",
+     "text": "one Azure Traffic Manager"
+    },
+    {
+     "key": "E",
+     "text": "one Azure Application Gateway"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Las aplicaciones web se ejecutan dentro de un plan de App Service y un solo plan puede alojar las 10, que es lo más barato.",
+    "why": {
+     "A": "Application Gateway no es necesario para desplegar aplicaciones web.",
+     "C": "Diez planes cuestan más que uno.",
+     "D": "Traffic Manager no es necesario para desplegarlas.",
+     "E": "Application Gateway no es necesario para desplegarlas."
+    }
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 11,
+   "text": "You plan to deploy an Azure container instance by using the following Azure Resource Manager template.\n[Imagen 1]\n\nUse the drop-down menus to select the answer choice that completes each statement based on the information presented in the template.\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://www.examtopics.com/assets/media/exam-media/04223/0026400001.png"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "Internet users [answer choice].",
+     "options": [
+      {
+       "key": "A",
+       "text": "can connect to the container from any device"
+      },
+      {
+       "key": "B",
+       "text": "cannot connect to the container"
+      },
+      {
+       "key": "C",
+       "text": "can only connect to the container from devices that run Windows"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "If Internet Information Services (IIS) in the container fail, [answer choice].",
+     "options": [
+      {
+       "key": "A",
+       "text": "the container will restart automatically"
+      },
+      {
+       "key": "B",
+       "text": "the container will only restart manually"
+      },
+      {
+       "key": "C",
+       "text": "the container must be redeployed"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:A",
+    "2:A"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:A",
+     "2:A"
+    ],
+    "note": "El grupo tiene una IP pública con el puerto 80 abierto, así que se accede desde cualquier dispositivo; que el contenedor sea Windows no limita a los clientes. Con restartPolicy OnFailure el contenedor se reinicia solo si falla."
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 12,
+   "text": "You have an Azure subscription that contains a virtual machine named VM1. VM1 hosts a line-of-business application that is available 24 hours a day. VM1 has one network interface and one managed disk. VM1 uses the D4s v3 size.\nYou plan to make the following changes to VM1:\n• Change the size to D8s v3.\n• Add a 500-GB managed disk.\n• Add the Puppet Agent extension.\n• Enable Desired State Configuration Management.\nWhich change will cause downtime for VM1?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Enable Desired State Configuration Management"
+    },
+    {
+     "key": "B",
+     "text": "Add a 500-GB managed disk"
+    },
+    {
+     "key": "C",
+     "text": "Change the size to D8s v3"
+    },
+    {
+     "key": "D",
+     "text": "Add the Puppet Agent extension"
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Cambiar el tamaño de una VM en ejecución la reinicia, así que provoca tiempo de inactividad.",
+    "why": {
+     "A": "DSC se aplica sin reiniciar la VM.",
+     "B": "Un disco de datos se puede añadir en caliente.",
+     "D": "Las extensiones se instalan sin reiniciar la VM."
+    }
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 13,
+   "series": "s86088b",
+   "text": "You deploy an Azure Kubernetes Service (AKS) cluster named AKS1.\nYou need to deploy a YAML file to AKS1.\nSolution: From Azure CLI, you run azcopy.\nDoes this meet the goal?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Yes"
+    },
+    {
+     "key": "B",
+     "text": "No"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "AzCopy copia datos a Azure Storage; no despliega archivos YAML en Kubernetes."
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 14,
+   "text": "You have an Azure subscription named Subscription1 that has the following providers registered:\n• Authorization\n• Automation\n• Resources\n• Compute\n• KeyVault\n• Network\n• Storage\n• Billing\n• Web\nSubscription1 contains an Azure virtual machine named VM1 that has the following configurations:\n• Private IP address: 10.0.0.4 (dynamic)\n• Network security group (NSG): NSG1\n• Public IP address: None\n• Availability set: AVSet\n• Subnet: 10.0.0.0/24\n• Managed disks: No\n• Location: East US\nYou need to record all the successful and failed connection attempts to VM1.\nWhich three actions should you perform? Each correct answer presents part of the solution.\nNOTE: Each correct selection is worth one point.",
+   "options": [
+    {
+     "key": "A",
+     "text": "Enable Azure Network Watcher in the East US Azure region."
+    },
+    {
+     "key": "B",
+     "text": "Add an Azure Network Watcher connection monitor."
+    },
+    {
+     "key": "C",
+     "text": "Register the MicrosoftLogAnalytics provider."
+    },
+    {
+     "key": "D",
+     "text": "Create an Azure Storage account."
+    },
+    {
+     "key": "E",
+     "text": "Register the Microsoft.Insights resource provider."
+    },
+    {
+     "key": "F",
+     "text": "Enable Azure Network Watcher flow logs."
+    }
+   ],
+   "correct": [
+    "D",
+    "E",
+    "F"
+   ],
+   "multi": true,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D",
+     "E",
+     "F"
+    ],
+    "note": "Para registrar las conexiones permitidas y denegadas se usan los registros de flujo de NSG de Network Watcher. Necesitan una cuenta de almacenamiento donde guardarse y el proveedor Microsoft.Insights registrado.",
+    "why": {
+     "A": "Network Watcher se habilita solo en la región al crear una red virtual.",
+     "B": "El monitor de conexión comprueba la conectividad, pero no registra todos los intentos.",
+     "C": "Log Analytics no es obligatorio para los registros de flujo."
+    }
+   },
+   "topic": "Supervisión y copias de seguridad"
+  },
+  {
+   "n": 15,
+   "text": "You need to deploy an Azure virtual machine scale set that contains five instances as quickly as possible.\nWhat should you do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Deploy five virtual machines. Modify the Availability Zones settings for each virtual machine."
+    },
+    {
+     "key": "B",
+     "text": "Deploy five virtual machines. Modify the Size setting for each virtual machine."
+    },
+    {
+     "key": "C",
+     "text": "Deploy one virtual machine scale set that is set to VM (virtual machines) orchestration mode."
+    },
+    {
+     "key": "D",
+     "text": "Deploy one virtual machine scale set that is set to ScaleSetVM orchestration mode."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Un único conjunto de escalado crea las cinco instancias de golpe, sin configurar cada VM por separado.",
+    "why": {
+     "A": "Crear cinco VM por separado es más lento.",
+     "B": "Crear cinco VM por separado es más lento.",
+     "C": "Según el banco, el modo de orquestación con VM individuales es más lento para crear las cinco instancias."
+    }
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 16,
+   "text": "You plan to create the Azure web apps shown in the following table.\n[Imagen 1]\n\nWhat is the minimum number of App Service plans you should create for the web apps?",
+   "images": [
+    "https://www.examtopics.com/assets/media/exam-media/04223/0026900001.jpg"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "1"
+    },
+    {
+     "key": "B",
+     "text": "2"
+    },
+    {
+     "key": "C",
+     "text": "3"
+    },
+    {
+     "key": "D",
+     "text": "4"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": ".NET Core 3.1 y ASP.NET 4.8 pueden ir en un plan Windows, y PHP y Ruby en un plan Linux. Ruby solo existe en Linux y ASP.NET 4.8 solo en Windows, así que hacen falta dos planes.",
+    "why": {
+     "A": "Un solo plan no puede ser Windows y Linux a la vez.",
+     "C": "Basta con un plan Windows y uno Linux.",
+     "D": "Basta con un plan Windows y uno Linux."
+    }
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 17,
+   "series": "s4e6c11",
+   "text": "You have an Azure subscription named Subscription1. Subscription1 contains a resource group named RG1. RG1 contains resources that were deployed by using templates.\nYou need to view the date and time when the resources were created in RG1.\nSolution: From the Subscriptions blade, you select the subscription, and then click Programmatic deployment.\nDoes this meet the goal?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Yes"
+    },
+    {
+     "key": "B",
+     "text": "No"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "La implementación programática sirve para habilitar elementos de Marketplace; no muestra cuándo se crearon los recursos."
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 18,
+   "series": "s72b9fa",
+   "text": "You have an Azure subscription that contains the resources shown in the following table.\n[Imagen 1]\n\nVM1 connects to VNET1.\nYou need to connect VM1 to VNET2.\nSolution: You create a new network interface, and then you add the network interface to VM1.\nDoes this meet the goal?",
+   "images": [
+    "https://www.examtopics.com/assets/media/exam-media/04223/0027400001.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "Yes"
+    },
+    {
+     "key": "B",
+     "text": "No"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Una NIC tiene que estar en la misma región que la VM, y VNET2 está en otra región, así que una NIC nueva no puede conectar VM1 a VNET2."
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 19,
+   "text": "You have an Azure subscription named Subscription1 that contains the following resource group:\n• Name: RG1\n• Region: West US\n• Tag: `tag1`: `value1`\nYou assign an Azure policy named Policy1 to Subscription1 by using the following configurations:\n• Exclusions: None\n• Policy definition: Append a tag and its value to resources\n• Assignment name: Policy1\n• Parameters:\n• Tag name: tag2\n\nTag value: value2 -\n\nAfter Policy1 is assigned, you create a storage account that has the following configuration:\n• Name: storage1\n• Location: West US\n• Resource group: RG1\n• Tags: `tag3`: `value3`\nYou need to identify which tags are assigned to each resource.\nWhat should you identify? To answer, select the appropriate options in the answer area.\nNOTE: Each correct selection is worth one point.",
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "Tags assigned to RG1:",
+     "options": [
+      {
+       "key": "A",
+       "text": "\"tag1\": \"value1\" only"
+      },
+      {
+       "key": "B",
+       "text": "\"tag2\": \"value2\" only"
+      },
+      {
+       "key": "C",
+       "text": "\"tag1\": \"value1\" and \"tag2\": \"value2\""
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "Tags assigned to storage1:",
+     "options": [
+      {
+       "key": "A",
+       "text": "\"tag3\": \"value3\" only"
+      },
+      {
+       "key": "B",
+       "text": "\"tag1\": \"value1\" and \"tag3\": \"value3\" only"
+      },
+      {
+       "key": "C",
+       "text": "\"tag2\": \"value2\" and \"tag3\": \"value3\" only"
+      },
+      {
+       "key": "D",
+       "text": "\"tag1\": \"value1\", \"tag2\": \"value2\", and \"tag3\": \"value3\""
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:A",
+    "2:C"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:A",
+     "2:C"
+    ],
+    "note": "La directiva Append a tag solo actúa sobre recursos nuevos o actualizados, y no sobre grupos de recursos, así que RG1 se queda con tag1. storage1 recibe su propia etiqueta tag3 más tag2 de la directiva; las etiquetas del grupo no se heredan."
+   },
+   "topic": "Identidades y gobierno"
+  },
+  {
+   "n": 20,
+   "text": "You have an Azure subscription named Subscription1.\nIn Subscription1, you create an alert rule named Alert1.\nThe Alert1 action group is configured as shown in the following exhibit.\n[Imagen 1]\n\nAlert1 alert criteria triggered every minute.\nUse the drop-down menus to select the answer choice that completes each statement based on the information presented in the graphic.\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://www.examtopics.com/assets/media/exam-media/04223/0028100001.jpg"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "The number of email messages that Alert1 will send in an hour is",
+     "options": [
+      {
+       "key": "A",
+       "text": "0"
+      },
+      {
+       "key": "B",
+       "text": "4"
+      },
+      {
+       "key": "C",
+       "text": "6"
+      },
+      {
+       "key": "D",
+       "text": "12"
+      },
+      {
+       "key": "E",
+       "text": "60"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "The number of SMS messages that Alert2 will send in an hour is",
+     "options": [
+      {
+       "key": "A",
+       "text": "0"
+      },
+      {
+       "key": "B",
+       "text": "4"
+      },
+      {
+       "key": "C",
+       "text": "6"
+      },
+      {
+       "key": "D",
+       "text": "12"
+      },
+      {
+       "key": "E",
+       "text": "60"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:E",
+    "2:D"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:E",
+     "2:D"
+    ],
+    "note": "El límite de correo es de 100 por hora, así que se envían los 60. Los SMS están limitados a uno cada cinco minutos, que son 12 por hora."
+   },
+   "topic": "Supervisión y copias de seguridad"
+  },
+  {
+   "n": 21,
+   "series": "s356e4a",
+   "text": "You have an Azure virtual machine named VM1 that runs Windows Server 2016.\nYou need to create an alert in Azure when more than two error events are logged to the System event log on VM1 within an hour.\nSolution: You create an Azure storage account and configure shared access signatures (SASs). You install the Microsoft Monitoring Agent on VM1. You create an\nalert in Azure Monitor and specify the storage account as the source.\nDoes that meet the goal?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Yes"
+    },
+    {
+     "key": "B",
+     "text": "No"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Una cuenta de almacenamiento con SAS no es origen de una alerta sobre eventos; los eventos tienen que ir a un área de trabajo de Log Analytics."
+   },
+   "topic": "Supervisión y copias de seguridad"
+  },
+  {
+   "n": 22,
+   "text": "You have an Azure Kubernetes Service (AKS) cluster named AKS1.\nYou need to configure cluster autoscaler for AKS1.\nWhich two tools should you use? Each correct answer presents a complete solution.\nNOTE: Each correct selection is worth one point.",
+   "options": [
+    {
+     "key": "A",
+     "text": "the kubectl command"
+    },
+    {
+     "key": "B",
+     "text": "the az aks command"
+    },
+    {
+     "key": "C",
+     "text": "the Set-AzVm cmdlet"
+    },
+    {
+     "key": "D",
+     "text": "the Azure portal"
+    },
+    {
+     "key": "E",
+     "text": "the Set-AzAks cmdlet"
+    }
+   ],
+   "correct": [
+    "B",
+    "D"
+   ],
+   "multi": true,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B",
+     "D"
+    ],
+    "note": "El escalador automático del clúster se configura con az aks (update --enable-cluster-autoscaler) o desde el portal.",
+    "why": {
+     "A": "kubectl gestiona objetos dentro del clúster, pero no el escalador de nodos.",
+     "C": "Set-AzVm es para máquinas virtuales.",
+     "E": "Set-AzAks no habilita el escalador automático."
+    }
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 23,
+   "text": "You create the following resources in an Azure subscription:\n• An Azure Container Registry instance named Registry1\n• An Azure Kubernetes Service (AKS) cluster named Cluster1\nYou create a container image named App1 on your administrative workstation.\nYou need to deploy App1 to Cluster1.\nWhat should you do first?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Run the docker push command."
+    },
+    {
+     "key": "B",
+     "text": "Create an App Service plan."
+    },
+    {
+     "key": "C",
+     "text": "Run the az acr build command."
+    },
+    {
+     "key": "D",
+     "text": "Run the az aks create command."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "La imagen ya existe en la estación de trabajo, así que primero hay que subirla al registro con docker push para que AKS pueda usarla.",
+    "why": {
+     "B": "App Service no participa en el despliegue en AKS.",
+     "C": "az acr build compila a partir del código fuente, pero la imagen ya está creada.",
+     "D": "El clúster ya existe."
+    }
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 24,
+   "series": "s4e6c11",
+   "text": "You have an Azure subscription named Subscription1. Subscription1 contains a resource group named RG1. RG1 contains resources that were deployed by using templates.\nYou need to view the date and time when the resources were created in RG1.\nSolution: From the Subscriptions blade, you select the subscription, and then click Resource providers.\nDoes this meet the goal?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Yes"
+    },
+    {
+     "key": "B",
+     "text": "No"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Resource providers muestra los proveedores registrados, no las fechas de creación de los recursos."
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 25,
+   "series": "s4e6c11",
+   "text": "You have an Azure subscription named Subscription1. Subscription1 contains a resource group named RG1. RG1 contains resources that were deployed by using templates.\nYou need to view the date and time when the resources were created in RG1.\nSolution: From the RG1 blade, you click Automation script.\nDoes this meet the goal?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Yes"
+    },
+    {
+     "key": "B",
+     "text": "No"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Automation script (Exportar plantilla) muestra la plantilla, pero no cuándo se desplegaron los recursos."
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 26,
+   "series": "s4e6c11",
+   "text": "You have an Azure subscription named Subscription1. Subscription1 contains a resource group named RG1. RG1 contains resources that were deployed by using templates.\nYou need to view the date and time when the resources were created in RG1.\nSolution: From the RG1 blade, you click Deployments.\nDoes this meet the goal?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Yes"
+    },
+    {
+     "key": "B",
+     "text": "No"
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "La sección Deployments del grupo de recursos muestra cada implementación con su fecha y hora."
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 27,
+   "text": "You have an Azure subscription named Subscription1.\nYou deploy a Linux virtual machine named VM1 to Subscription1.\nYou need to monitor the metrics and the logs of VM1.\nWhat should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Azure HDInsight"
+    },
+    {
+     "key": "B",
+     "text": "Linux Diagnostic Extension (LAD) 3.0"
+    },
+    {
+     "key": "C",
+     "text": "the AzurePerformanceDiagnostics extension"
+    },
+    {
+     "key": "D",
+     "text": "Azure Analysis Services"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "La extensión de diagnóstico de Linux (LAD) recopila métricas y registros de una VM Linux.",
+    "why": {
+     "A": "HDInsight es un servicio de análisis de big data.",
+     "C": "AzurePerformanceDiagnostics es para diagnosticar rendimiento en Windows, no para supervisar.",
+     "D": "Analysis Services es un servicio de modelos analíticos."
+    }
+   },
+   "topic": "Supervisión y copias de seguridad"
+  },
+  {
+   "n": 28,
+   "text": "You have an Azure subscription named Subscription1. Subscription1 contains a virtual machine named VM1.\nYou install and configure a web server and a DNS server on VM1.\nVM1 has the effective network security rules shown in the following exhibit:\n[Imagen 1]\n\nUse the drop-down menus to select the answer choice that completes each statement based on the information presented in the graphic.\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://www.examtopics.com/assets/media/exam-media/04223/0029000001.jpg"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "Internet users [answer choice].",
+     "options": [
+      {
+       "key": "A",
+       "text": "can connect to only the DNS server on VM1"
+      },
+      {
+       "key": "B",
+       "text": "can connect to only the web server on VM1"
+      },
+      {
+       "key": "C",
+       "text": "can connect to the web server and the DNS server on VM1"
+      },
+      {
+       "key": "D",
+       "text": "cannot connect to the web server and the DNS server on VM1"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "If you delete Rule2, Internet users [answer choice].",
+     "options": [
+      {
+       "key": "A",
+       "text": "can connect to only the DNS server on VM1"
+      },
+      {
+       "key": "B",
+       "text": "can connect to only the web server on VM1"
+      },
+      {
+       "key": "C",
+       "text": "can connect to the web server and the DNS server on VM1"
+      },
+      {
+       "key": "D",
+       "text": "cannot connect to the web server and the DNS server on VM1"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:B",
+    "2:C"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:B",
+     "2:C"
+    ],
+    "note": "Rule2 (prioridad 100) deniega los puertos 50-60, donde está DNS (53). Rule1 permite 50-500, donde está la web (80). Si se borra Rule2, Rule1 permite los dos."
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 29,
+   "text": "You plan to deploy three Azure virtual machines named VM1, VM2, and VM3. The virtual machines will host a web app named App1.\nYou need to ensure that at least two virtual machines are available if a single Azure datacenter becomes unavailable.\nWhat should you deploy?",
+   "options": [
+    {
+     "key": "A",
+     "text": "all three virtual machines in a single Availability Zone"
+    },
+    {
+     "key": "B",
+     "text": "all virtual machines in a single Availability Set"
+    },
+    {
+     "key": "C",
+     "text": "each virtual machine in a separate Availability Zone"
+    },
+    {
+     "key": "D",
+     "text": "each virtual machine in a separate Availability Set"
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Las zonas de disponibilidad son centros de datos separados; con una VM en cada zona, la caída de uno deja dos VM funcionando.",
+    "why": {
+     "A": "Una sola zona cae entera si falla su centro de datos.",
+     "B": "Un conjunto de disponibilidad está dentro de un solo centro de datos.",
+     "D": "Los conjuntos de disponibilidad no protegen contra la caída de un centro de datos."
+    }
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 30,
+   "text": "You have an Azure virtual machine named VM1 that runs Windows Server 2019.\nYou save VM1 as a template named Template1 to the Azure Resource Manager library.\nYou plan to deploy a virtual machine named VM2 from Template1.\nWhat can you configure during the deployment of VM2?",
+   "options": [
+    {
+     "key": "A",
+     "text": "operating system"
+    },
+    {
+     "key": "B",
+     "text": "administrator username"
+    },
+    {
+     "key": "C",
+     "text": "virtual machine size"
+    },
+    {
+     "key": "D",
+     "text": "resource group"
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Al desplegar desde una plantilla guardada se elige la suscripción y el grupo de recursos; el resto está fijado en la plantilla.",
+    "why": {
+     "A": "El sistema operativo lo define la plantilla.",
+     "B": "El nombre de administrador lo define la plantilla.",
+     "C": "El tamaño de la VM lo define la plantilla."
+    }
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 31,
+   "text": "You have an Azure subscription that contains an Azure virtual machine named VM1. VM1 runs a financial reporting app named App1 that does not support multiple active instances.\nAt the end of each month, CPU usage for VM1 peaks when App1 runs.\nYou need to create a scheduled runbook to increase the processor performance of VM1 at the end of each month.\nWhat task should you include in the runbook?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Add the Azure Performance Diagnostics agent to VM1."
+    },
+    {
+     "key": "B",
+     "text": "Modify the VM size property of VM1."
+    },
+    {
+     "key": "C",
+     "text": "Add VM1 to a scale set."
+    },
+    {
+     "key": "D",
+     "text": "Increase the vCPU quota for the subscription."
+    },
+    {
+     "key": "E",
+     "text": "Add a Desired State Configuration (DSC) extension to VM1."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Como la app no admite varias instancias, hay que escalar verticalmente cambiando el tamaño de la VM desde el runbook.",
+    "why": {
+     "A": "El agente de diagnóstico no mejora el rendimiento.",
+     "C": "Un conjunto de escalado añade instancias, que la app no admite.",
+     "D": "Subir la cuota no cambia la VM.",
+     "E": "DSC configura el sistema, no cambia la CPU disponible."
+    }
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 32,
+   "text": "You plan to deploy several Azure virtual machines that will run Windows Server 2019 in a virtual machine scale set by using an Azure Resource Manager template.\nYou need to ensure that NGINX is available on all the virtual machines after they are deployed.\nWhat should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Deployment Center in Azure App Service"
+    },
+    {
+     "key": "B",
+     "text": "A Desired State Configuration (DSC) extension"
+    },
+    {
+     "key": "C",
+     "text": "the New-AzConfigurationAssignment cmdlet"
+    },
+    {
+     "key": "D",
+     "text": "a Microsoft Intune device configuration profile"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "La extensión DSC aplica una configuración que instala y mantiene NGINX en cada VM del conjunto de escalado.",
+    "why": {
+     "A": "Deployment Center es para App Service.",
+     "C": "New-AzConfigurationAssignment es para configuraciones de mantenimiento.",
+     "D": "Intune gestiona dispositivos, no configura VM del conjunto."
+    }
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 33,
+   "text": "You have an Azure virtual machine named VM1 that runs Windows Server 2019. The VM was deployed using default drive settings.\nYou sign in to VM1 as a user named User1 and perform the following actions:\n• Create files on drive C.\n• Create files on drive D.\n• Modify the screen saver timeout.\n• Change the desktop background.\nYou plan to redeploy VM1.\nWhich changes will be lost after you redeploy VM1?",
+   "options": [
+    {
+     "key": "A",
+     "text": "the modified screen saver timeout"
+    },
+    {
+     "key": "B",
+     "text": "the new desktop background"
+    },
+    {
+     "key": "C",
+     "text": "the new files on drive D"
+    },
+    {
+     "key": "D",
+     "text": "the new files on drive C"
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "La unidad D es el disco temporal: al redeplegar la VM pasa a otro host y ese disco se pierde. El resto está en el disco del sistema operativo y se conserva.",
+    "why": {
+     "A": "El protector de pantalla se guarda en el perfil, en el disco del sistema.",
+     "B": "El fondo de escritorio se guarda en el perfil, en el disco del sistema.",
+     "D": "Los archivos de C están en el disco del sistema operativo, que se conserva."
+    }
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 34,
+   "text": "You have an Azure subscription.\nYou have an on-premises virtual machine named VM1. The settings for VM1 are shown in the exhibit. (Click the Exhibit tab.)\n[Imagen 1]\n\nYou need to ensure that you can use the disks attached to VM1 as a template for Azure virtual machines.\nWhat should you modify on VM1?",
+   "images": [
+    "https://www.examtopics.com/assets/media/exam-media/04223/0030300001.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "the memory"
+    },
+    {
+     "key": "B",
+     "text": "the network adapters"
+    },
+    {
+     "key": "C",
+     "text": "the hard drive"
+    },
+    {
+     "key": "D",
+     "text": "the processor"
+    },
+    {
+     "key": "E",
+     "text": "Integration Services"
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Azure solo admite discos VHD; VM1 usa un disco VHDX, que hay que convertir a VHD.",
+    "why": {
+     "A": "La memoria no impide usar el disco en Azure.",
+     "B": "Los adaptadores de red no impiden usar el disco.",
+     "D": "El procesador no impide usar el disco.",
+     "E": "Integration Services no impide usar el disco como plantilla."
+    }
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 35,
+   "text": "You have an Azure subscription named Subscription1 that is used by several departments at your company. Subscription1 contains the resources in the following table:\n[Imagen 1]\n\nAnother administrator deploys a virtual machine named VM1 and an Azure Storage account named storage2 by using a single Azure Resource Manager template.\nYou need to view the template used for the deployment.\nFrom which blade can you view the template that was used for the deployment?",
+   "images": [
+    "https://www.examtopics.com/assets/media/exam-media/04223/0030700001.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "VM1"
+    },
+    {
+     "key": "B",
+     "text": "RG1"
+    },
+    {
+     "key": "C",
+     "text": "storage2"
+    },
+    {
+     "key": "D",
+     "text": "container1"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Las implementaciones se registran en el grupo de recursos; en RG1 > Deployments se ve la plantilla usada.",
+    "why": {
+     "A": "La VM no muestra la plantilla de la implementación.",
+     "C": "La cuenta de almacenamiento no muestra la plantilla de la implementación.",
+     "D": "Un contenedor no tiene implementaciones."
+    }
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 36,
+   "text": "You have an Azure web app named App1. App1 has the deployment slots shown in the following table:\n[Imagen 1]\n\nIn webapp1-test, you test several changes to App1.\nYou back up App1.\nYou swap webapp1-test for webapp1-prod and discover that App1 is experiencing performance issues.\nYou need to revert to the previous version of App1 as quickly as possible.\nWhat should you do?",
+   "images": [
+    "https://www.examtopics.com/assets/media/exam-media/04223/0030900002.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "Redeploy App1"
+    },
+    {
+     "key": "B",
+     "text": "Swap the slots"
+    },
+    {
+     "key": "C",
+     "text": "Clone App1"
+    },
+    {
+     "key": "D",
+     "text": "Restore the backup of App1"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Tras un intercambio, la versión anterior queda en el slot de pruebas; volver a intercambiar los slots es lo más rápido.",
+    "why": {
+     "A": "Volver a desplegar es más lento.",
+     "C": "Clonar crea otra app; no restaura la anterior.",
+     "D": "Restaurar una copia es más lento que el intercambio."
+    }
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 37,
+   "text": "You download an Azure Resource Manager template based on an existing virtual machine. The template will be used to deploy 100 virtual machines.\nYou need to modify the template to reference an administrative password. You must prevent the password from being stored in plain text.\nWhat should you create to store the password?",
+   "options": [
+    {
+     "key": "A",
+     "text": "an Azure Key Vault and an access policy"
+    },
+    {
+     "key": "B",
+     "text": "an Azure Storage account and an access policy"
+    },
+    {
+     "key": "C",
+     "text": "a Recovery Services vault and a backup policy"
+    },
+    {
+     "key": "D",
+     "text": "Azure Active Directory (AD) Identity Protection and an Azure policy"
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "La contraseña se guarda como secreto en Key Vault y la plantilla la referencia; la directiva de acceso permite que Resource Manager la lea en el despliegue.",
+    "why": {
+     "B": "Una cuenta de almacenamiento no está pensada para guardar secretos.",
+     "C": "Un almacén de Recovery Services es para copias de seguridad.",
+     "D": "Identity Protection no guarda contraseñas."
+    }
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 38,
+   "text": "You plan to back up an Azure virtual machine named VM1.\nYou discover that the Backup Pre-Check status displays a status of Warning.\nWhat is a possible cause of the Warning status?",
+   "options": [
+    {
+     "key": "A",
+     "text": "VM1 is stopped."
+    },
+    {
+     "key": "B",
+     "text": "VM1 does not have the latest version of the Azure VM Agent (WaAppAgent.exe) installed."
+    },
+    {
+     "key": "C",
+     "text": "VM1 has an unmanaged disk."
+    },
+    {
+     "key": "D",
+     "text": "A Recovery Services vault is unavailable."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "La comprobación previa da Warning cuando el agente de VM no está actualizado, entre otras causas leves.",
+    "why": {
+     "A": "Una VM detenida se puede copiar y no da ese aviso.",
+     "C": "Los discos no administrados son compatibles con la copia de seguridad.",
+     "D": "Si no hubiera almacén no habría nada que comprobar."
+    }
+   },
+   "topic": "Supervisión y copias de seguridad"
+  },
+  {
+   "n": 39,
+   "series": "sc50c21",
+   "text": "You have an Azure virtual machine named VM1. VM1 was deployed by using a custom Azure Resource Manager template named ARM1.json.\nYou receive a notification that VM1 will be affected by maintenance.\nYou need to move VM1 to a different host immediately.\nSolution: From the Overview blade, you move the virtual machine to a different resource group.\nDoes this meet the goal?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Yes"
+    },
+    {
+     "key": "B",
+     "text": "No"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Mover la VM a otro grupo de recursos no la cambia de host."
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 40,
+   "text": "You have an Azure subscription.\nYou plan to use Azure Resource Manager templates to deploy 50 Azure virtual machines that will be part of the same availability set.\nYou need to ensure that as many virtual machines as possible are available if the fabric fails or during servicing.\nHow should you configure the template? To answer, select the appropriate options in the answer area.\nNOTE: Each correct selection is worth one point.",
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "platformFaultDomainCount",
+     "options": [
+      {
+       "key": "A",
+       "text": "0"
+      },
+      {
+       "key": "B",
+       "text": "1"
+      },
+      {
+       "key": "C",
+       "text": "2"
+      },
+      {
+       "key": "D",
+       "text": "3"
+      },
+      {
+       "key": "E",
+       "text": "4"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "platformUpdateDomainCount",
+     "options": [
+      {
+       "key": "A",
+       "text": "10"
+      },
+      {
+       "key": "B",
+       "text": "20"
+      },
+      {
+       "key": "C",
+       "text": "25"
+      },
+      {
+       "key": "D",
+       "text": "30"
+      },
+      {
+       "key": "E",
+       "text": "40"
+      },
+      {
+       "key": "F",
+       "text": "50"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:D",
+    "2:B"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:D",
+     "2:B"
+    ],
+    "note": "El máximo en un conjunto de disponibilidad es 3 dominios de error y 20 de actualización; con los máximos, cada fallo o mantenimiento afecta a menos VM."
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 41,
+   "series": "s356e4a",
+   "text": "You have an Azure virtual machine named VM1 that runs Windows Server 2016.\nYou need to create an alert in Azure when more than two error events are logged to the System event log on VM1 within an hour.\nSolution: You create an Azure Log Analytics workspace and configure the Agent configuration settings. You install the Microsoft Monitoring Agent on VM1. You create an alert in Azure Monitor and specify the Log Analytics workspace as the source.\nDoes this meet the goal?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Yes"
+    },
+    {
+     "key": "B",
+     "text": "No"
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Con el agente de Log Analytics enviando el registro del sistema al área de trabajo, se puede crear una alerta de registro sobre esos eventos."
+   },
+   "topic": "Supervisión y copias de seguridad"
+  },
+  {
+   "n": 42,
+   "text": "You plan to deploy several Azure virtual machines that will run Windows Server 2019 in a virtual machine scale set by using an Azure Resource Manager template.\nYou need to ensure that NGINX is available on all the virtual machines after they are deployed.\nWhat should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "the New-AzConfigurationAssignment cmdlet"
+    },
+    {
+     "key": "B",
+     "text": "a Desired State Configuration (DSC) extension"
+    },
+    {
+     "key": "C",
+     "text": "Azure Active Directory (Azure AD) Application Proxy"
+    },
+    {
+     "key": "D",
+     "text": "Azure Application Insights"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "La extensión DSC aplica una configuración que instala NGINX en cada VM del conjunto de escalado.",
+    "why": {
+     "A": "New-AzConfigurationAssignment es para configuraciones de mantenimiento.",
+     "C": "Application Proxy publica aplicaciones; no instala software.",
+     "D": "Application Insights supervisa aplicaciones; no instala software."
+    }
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 43,
+   "text": "You have an Azure subscription that contains the resources shown in the following table.\n[Imagen 1]\n\nIn Azure Cloud Shell, you need to create a virtual machine by using an Azure Resource Manager (ARM) template.\nHow should you complete the command? To answer, select the appropriate options in the answer area.\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://www.examtopics.com/assets/media/exam-media/04223/0032200001.png"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "Cmdlet",
+     "options": [
+      {
+       "key": "A",
+       "text": "New-AzVm"
+      },
+      {
+       "key": "B",
+       "text": "New-AzResource"
+      },
+      {
+       "key": "C",
+       "text": "New-AzTemplateSpec"
+      },
+      {
+       "key": "D",
+       "text": "New-AzResourceGroupDeployment"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "Scope parameter",
+     "options": [
+      {
+       "key": "A",
+       "text": "-Tag Tag1"
+      },
+      {
+       "key": "B",
+       "text": "-ResourceGroupName RG1"
+      },
+      {
+       "key": "C",
+       "text": "-GroupName ManagementGroup1"
+      },
+      {
+       "key": "D",
+       "text": "-Subscription 9c8bc1cd-7655-4c66-b3ea-a8ee101d8f75"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:D",
+    "2:B"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:D",
+     "2:B"
+    ],
+    "note": "Una VM se despliega en un grupo de recursos, así que se usa New-AzResourceGroupDeployment con -ResourceGroupName RG1."
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 44,
+   "series": "s86088b",
+   "text": "You deploy an Azure Kubernetes Service (AKS) cluster named AKS1.\nYou need to deploy a YAML file to AKS1.\nSolution: From Azure Cloud Shell, you run az aks.\nDoes this meet the goal?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Yes"
+    },
+    {
+     "key": "B",
+     "text": "No"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "az aks gestiona el clúster, pero para desplegar un YAML se usa kubectl apply."
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 45,
+   "text": "You have the App Service plans shown in the following table.\n[Imagen 1]\n\nYou plan to create the Azure web apps shown in the following table.\n[Imagen 2]\n\nYou need to identify which App Service plans can be used for the web apps.\nWhat should you identify? To answer, select the appropriate options in the answer area.\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://www.examtopics.com/assets/media/exam-media/04223/0023600001.png",
+    "https://www.examtopics.com/assets/media/exam-media/04223/0023700001.png"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "WebApp1:",
+     "options": [
+      {
+       "key": "A",
+       "text": "ASP1 only"
+      },
+      {
+       "key": "B",
+       "text": "ASP3 only"
+      },
+      {
+       "key": "C",
+       "text": "ASP1 and ASP2 only"
+      },
+      {
+       "key": "D",
+       "text": "ASP1 and ASP3 only"
+      },
+      {
+       "key": "E",
+       "text": "ASP1, ASP2, and ASP3"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "WebApp2:",
+     "options": [
+      {
+       "key": "A",
+       "text": "ASP1 only"
+      },
+      {
+       "key": "B",
+       "text": "ASP3 only"
+      },
+      {
+       "key": "C",
+       "text": "ASP1 and ASP2 only"
+      },
+      {
+       "key": "D",
+       "text": "ASP1 and ASP3 only"
+      },
+      {
+       "key": "E",
+       "text": "ASP1, ASP2, and ASP3"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:D",
+    "2:A"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:D",
+     "2:A"
+    ],
+    "note": "El plan tiene que estar en la misma región que la app (West US), lo que descarta ASP2. .NET Core funciona en Windows y en Linux, así que WebApp1 puede ir en ASP1 o ASP3. ASP.NET 4.7 solo va en Windows, así que WebApp2 solo puede ir en ASP1."
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 46,
+   "series": "s356e4a",
+   "text": "You have an Azure virtual machine named VM1 that runs Windows Server 2016.\nYou need to create an alert in Azure when more than two error events are logged to the System event log on VM1 within an hour.\nSolution: You create an Azure Log Analytics workspace and configure the data settings. You add the Microsoft Monitoring Agent VM extension to VM1. You create\nan alert in Azure Monitor and specify the Log Analytics workspace as the source.\nDoes this meet the goal?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Yes"
+    },
+    {
+     "key": "B",
+     "text": "No"
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "La extensión de VM del agente de Log Analytics envía los eventos al área de trabajo, y con eso se crea la alerta."
+   },
+   "topic": "Supervisión y copias de seguridad"
+  },
+  {
+   "n": 47,
+   "series": "s356e4a",
+   "text": "You have an Azure virtual machine named VM1 that runs Windows Server 2016.\nYou need to create an alert in Azure when more than two error events are logged to the System event log on VM1 within an hour.\nSolution: You create an Azure Log Analytics workspace and configure the data settings. You install the Microsoft Monitoring Agent on VM1. You create an alert in\nAzure Monitor and specify the Log Analytics workspace as the source.\nDoes this meet the goal?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Yes"
+    },
+    {
+     "key": "B",
+     "text": "No"
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Con el agente instalado y el área de trabajo recopilando el registro del sistema, se puede alertar sobre esos eventos."
+   },
+   "topic": "Supervisión y copias de seguridad"
+  },
+  {
+   "n": 48,
+   "text": "You have an Azure subscription that contains the resources shown in the following table.\n[Imagen 1]\n\nAll virtual machines run Windows Server 2016.\nOn VM1, you back up a folder named Folder1 as shown in the following exhibit.\n[Imagen 2]\n\nYou plan to restore the backup to a different virtual machine.\nYou need to restore the backup to VM2.\nWhat should you do first?",
+   "images": [
+    "https://www.examtopics.com/assets/media/exam-media/04223/0032600001.png",
+    "https://www.examtopics.com/assets/media/exam-media/04223/0032600002.jpg"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "From VM1, install the Windows Server Backup feature."
+    },
+    {
+     "key": "B",
+     "text": "From VM2, install the Microsoft Azure Recovery Services Agent."
+    },
+    {
+     "key": "C",
+     "text": "From VM1, install the Microsoft Azure Recovery Services Agent."
+    },
+    {
+     "key": "D",
+     "text": "From VM2, install the Windows Server Backup feature."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "La copia de Folder1 se hizo con el agente MARS. Para restaurarla en VM2, primero hay que instalar el agente MARS en VM2 y registrarlo en el almacén.",
+    "why": {
+     "A": "Windows Server Backup no restaura copias del agente MARS.",
+     "C": "VM1 ya tiene el agente, porque hizo la copia.",
+     "D": "Windows Server Backup no restaura copias del agente MARS."
+    }
+   },
+   "topic": "Supervisión y copias de seguridad"
+  },
+  {
+   "n": 49,
+   "text": "You have an Azure subscription.\nYou need to use an Azure Resource Manager (ARM) template to create a virtual machine that will have multiple data disks.\nHow should you complete the template? To answer, select the appropriate options in the answer area.\nNOTE: Each correct selection is worth one point.\n[Imagen 1]",
+   "images": [
+    "https://www.examtopics.com/assets/media/exam-media/04223/0032800001.png"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "Property before the dataDisks object",
+     "options": [
+      {
+       "key": "A",
+       "text": "\"copy\":["
+      },
+      {
+       "key": "B",
+       "text": "\"copyIndex\":["
+      },
+      {
+       "key": "C",
+       "text": "\"dependsOn\":["
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "Value of lun",
+     "options": [
+      {
+       "key": "A",
+       "text": "\"[copy"
+      },
+      {
+       "key": "B",
+       "text": "\"[copyIndex"
+      },
+      {
+       "key": "C",
+       "text": "\"[dependsOn"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:A",
+    "2:B"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:A",
+     "2:B"
+    ],
+    "note": "La propiedad copy dentro de storageProfile crea varios discos de datos, y copyIndex('dataDisks') da a cada uno su número de LUN."
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 50,
+   "series": "s0cb84a",
+   "text": "You have an Azure subscription named Subscription1 that contains the resources shown in the following table.\n[Imagen 1]\n\nSubscription1 also includes a virtual network named VNET2. VM1 connects to a virtual network named VNET2 by using a network interface named NIC1.\nYou need to create a new network interface named NIC2 for VM1.\nSolution: You create NIC2 in RG2 and West US.\nDoes this meet the goal?",
+   "images": [
+    "https://www.examtopics.com/assets/media/exam-media/04223/0033200001.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "Yes"
+    },
+    {
+     "key": "B",
+     "text": "No"
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "La NIC tiene que estar en la misma región y suscripción que la VM y la red virtual; el grupo de recursos puede ser otro. NIC2 en West US cumple."
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 51,
+   "text": "You have an Azure App Service app named WebApp1 that contains two folders named Folder1 and Folder2.\nYou need to configure a daily backup of WebApp1. The solution must ensure that Folder2 is excluded from the backup.\nWhat should you create first, and what should you use to exclude Folder2? To answer, select the appropriate options in the answer area.\nNOTE: Each correct selection is worth one point.",
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "First create:",
+     "options": [
+      {
+       "key": "A",
+       "text": "An Azure Storage account"
+      },
+      {
+       "key": "B",
+       "text": "A Backup vault"
+      },
+      {
+       "key": "C",
+       "text": "A Recovery Services vault"
+      },
+      {
+       "key": "D",
+       "text": "A resource group"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "To exclude Folder2, use:",
+     "options": [
+      {
+       "key": "A",
+       "text": "A _backup.filter file"
+      },
+      {
+       "key": "B",
+       "text": "A backup policy"
+      },
+      {
+       "key": "C",
+       "text": "A lock"
+      },
+      {
+       "key": "D",
+       "text": "A WebJob"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:A",
+    "2:A"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:A",
+     "2:A"
+    ],
+    "note": "La copia de seguridad de App Service se guarda en una cuenta de almacenamiento, que hay que crear primero. Para excluir carpetas se usa un archivo _backup.filter en la raíz."
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 52,
+   "text": "You plan to deploy several Azure virtual machines that will run Windows Server 2019 in a virtual machine scale set by using an Azure Resource Manager template.\nYou need to ensure that NGINX is available on all the virtual machines after they are deployed.\nWhat should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "the Publish-AzVMDscConfiguration cmdlet"
+    },
+    {
+     "key": "B",
+     "text": "Azure Application Insights"
+    },
+    {
+     "key": "C",
+     "text": "Azure Custom Script Extension"
+    },
+    {
+     "key": "D",
+     "text": "a Microsoft Endpoint Manager device configuration profile"
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "La extensión Custom Script ejecuta un script tras el despliegue de cada VM para instalar NGINX.",
+    "why": {
+     "A": "Publish-AzVMDscConfiguration solo sube la configuración DSC; no la aplica.",
+     "B": "Application Insights supervisa aplicaciones; no instala software.",
+     "D": "Endpoint Manager gestiona dispositivos, no VM del conjunto de escalado."
+    }
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 53,
+   "text": "You create a virtual machine scale set named Scale1. Scale1 is configured as shown in the following exhibit.\n[Imagen 1]\n\nUse the drop-down menus to select the answer choice that completes each statement based on the information presented in the graphic.\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://www.examtopics.com/assets/media/exam-media/04223/0024000001.png"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "If Scale1 is utilized at 85 percent for six minutes after it is deployed, Scale1 will be running [answer choice].",
+     "options": [
+      {
+       "key": "A",
+       "text": "2 virtual machines"
+      },
+      {
+       "key": "B",
+       "text": "4 virtual machines"
+      },
+      {
+       "key": "C",
+       "text": "6 virtual machines"
+      },
+      {
+       "key": "D",
+       "text": "10 virtual machines"
+      },
+      {
+       "key": "E",
+       "text": "20 virtual machines"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "If Scale1 is first utilized at 25 percent for six minutes after it is deployed, and then utilized at 50 percent for six minutes, Scale1 will be running [answer choice].",
+     "options": [
+      {
+       "key": "A",
+       "text": "2 virtual machines"
+      },
+      {
+       "key": "B",
+       "text": "4 virtual machines"
+      },
+      {
+       "key": "C",
+       "text": "6 virtual machines"
+      },
+      {
+       "key": "D",
+       "text": "8 virtual machines"
+      },
+      {
+       "key": "E",
+       "text": "10 virtual machines"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:C",
+    "2:A"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:C",
+     "2:A"
+    ],
+    "note": "Empieza con 4. Por encima del 80 % durante 5 minutos suma 2, así que quedan 6. Por debajo del 30 % resta 4, pero el mínimo es 2, así que baja a 2; al 50 % no se cumple ninguna regla y se queda en 2."
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 54,
+   "text": "You have an Azure subscription. The subscription contains a virtual machine that runs Windows 10.\nYou need to join the virtual machine to an Active Directory domain.\nHow should you complete the Azure Resource Manager (ARM) template? To answer, select the appropriate options in the answer area.\nNOTE: Each correct selection is worth one point.\n[Imagen 1]",
+   "images": [
+    "https://www.examtopics.com/assets/media/exam-media/04223/0034000001.jpg"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "type",
+     "options": [
+      {
+       "key": "A",
+       "text": "\"Extensions\","
+      },
+      {
+       "key": "B",
+       "text": "\"Microsoft.Compute/VirtualMachines\","
+      },
+      {
+       "key": "C",
+       "text": "\"Microsoft.Compute/virtualMachines/extensions\","
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "Section that holds Password",
+     "options": [
+      {
+       "key": "A",
+       "text": "\"ProtectedSettings\":{"
+      },
+      {
+       "key": "B",
+       "text": "\"Settings\":{"
+      },
+      {
+       "key": "C",
+       "text": "\"Statuses\":{"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:C",
+    "2:A"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:C",
+     "2:A"
+    ],
+    "note": "La unión al dominio se hace con la extensión JsonADDomainExtension, un recurso de tipo virtualMachines/extensions. La contraseña va en ProtectedSettings para que se guarde cifrada."
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 55,
+   "text": "You have an Azure subscription that contains three virtual machines named VM1, VM2, and VM3. All the virtual machines are in an availability set named AVSet1.\n\nYou need to scale up VM1 to a new virtual machine size, but the intended size is unavailable.\n\nWhat should you do first?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Create a proximity placement group."
+    },
+    {
+     "key": "B",
+     "text": "Deallocate VM1."
+    },
+    {
+     "key": "C",
+     "text": "Convert AvSet1 into a managed availability set."
+    },
+    {
+     "key": "D",
+     "text": "Shut down VM3 and VM3."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Si el tamaño no está disponible en el clúster de hardware actual, hay que desasignar la VM para que pueda asignarse en otro clúster con ese tamaño.",
+    "why": {
+     "A": "Un grupo de proximidad no hace disponible el tamaño.",
+     "C": "Convertir el conjunto a administrado no cambia los tamaños disponibles.",
+     "D": "Apagar otras VM no hace falta según la respuesta del banco."
+    }
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 56,
+   "text": "You are creating an Azure Kubernetes Services (AKS) cluster as shown in the following exhibit.\n\n[Imagen 1]\n\nUse the drop-down menus to select the answer choice that completes each statement based on the information presented in the graphic.\n\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://img.examtopics.com/az-104/image593.png"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "To ensure that you can create Windows containers in AKS1, you must [answer choice].",
+     "options": [
+      {
+       "key": "A",
+       "text": "enable virtual nodes"
+      },
+      {
+       "key": "B",
+       "text": "increase the number of node pools"
+      },
+      {
+       "key": "C",
+       "text": "modify the Kubernetes version setting"
+      },
+      {
+       "key": "D",
+       "text": "modify the Network configuration setting"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "To ensure that you can integrate AKS1 with an Azure container registry, you must modify the [answer choice] setting.",
+     "options": [
+      {
+       "key": "A",
+       "text": "AKS-managed Azure Active Directory"
+      },
+      {
+       "key": "B",
+       "text": "Authentication method"
+      },
+      {
+       "key": "C",
+       "text": "Authorized IP ranges"
+      },
+      {
+       "key": "D",
+       "text": "Kubernetes version"
+      },
+      {
+       "key": "E",
+       "text": "Network configuration"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:D",
+    "2:A"
+   ],
+   "nota": {
+    "agrees": false,
+    "answer": [
+     "1:D",
+     "2:B"
+    ],
+    "note": "Los nodos Windows requieren Azure CNI y el clúster usa kubenet, así que hay que cambiar la configuración de red. Creo que la segunda es Authentication method: en el portal la integración con un registro de contenedor solo se habilita con una identidad administrada, y el clúster usa una entidad de servicio. AKS-managed Azure AD sirve para el acceso de usuarios, no para extraer imágenes."
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 57,
+   "text": "You have an Azure subscription that contains an Azure Kubernetes Service (AKS) cluster named Cluster1. Cluster1 hosts a node pool named Pool1 that has four nodes.\n\nYou need to perform a coordinated upgrade of Cluster1. The solution must meet the following requirements:\n\n• Deploy two new nodes to perform the upgrade.\n• Minimize costs.\n\nHow should you complete the command? To answer, select the appropriate options in the answer area.\n\nNOTE: Each correct selection is worth one point.",
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "az aks nodepool",
+     "options": [
+      {
+       "key": "A",
+       "text": "add"
+      },
+      {
+       "key": "B",
+       "text": "get-updates"
+      },
+      {
+       "key": "C",
+       "text": "scale"
+      },
+      {
+       "key": "D",
+       "text": "updates"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "Parameter",
+     "options": [
+      {
+       "key": "A",
+       "text": "--max-count 2"
+      },
+      {
+       "key": "B",
+       "text": "--max-pods 2"
+      },
+      {
+       "key": "C",
+       "text": "--max-surge 2"
+      },
+      {
+       "key": "D",
+       "text": "--node-count 2"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:D",
+    "2:C"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:D",
+     "2:C"
+    ],
+    "note": "--max-surge 2 hace que la actualización cree dos nodos extra a la vez, como se pide, sin añadir más nodos de los necesarios."
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 58,
+   "text": "You have an Azure subscription.\n\nYou create the following file named Deploy.json.\n\n[Imagen 1]\n\nYou connect to the subscription and run the following commands.\n\n[Imagen 2]\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.\n\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://img.examtopics.com/az-104/image598.png",
+    "https://img.examtopics.com/az-104/image599.png"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "The commands will create four new resources.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "The commands will create storage accounts in the West US Azure region.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    },
+    {
+     "key": "3",
+     "label": "The first storage account that is created will have a prefix of 0.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:A",
+    "2:B",
+    "3:A"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:A",
+     "2:B",
+     "3:A"
+    ],
+    "note": "Se crean RG1 y tres cuentas de almacenamiento (copy con count 3), que son cuatro recursos. Las cuentas usan la ubicación del grupo, centralus, no el valor por defecto westus. copyIndex empieza en 0, así que la primera cuenta empieza por 0."
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 59,
+   "series": "sc58e12",
+   "text": "You have an Azure container registry named Registry1 that contains an image named image1.\n\nYou receive an error message when you attempt to deploy a container instance by using image1.\n\nYou need to be able to deploy a container instance by using image1.\n\nSolution: You set Admin user to Enable for Registry1.\n\nDoes this meet the goal?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Yes"
+    },
+    {
+     "key": "B",
+     "text": "No"
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Con el usuario administrador habilitado, Container Instances puede autenticarse en el registro con ese usuario y extraer image1."
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 60,
+   "text": "You have an Azure subscription that contains a resource group named RG1.\n\nYou plan to use an Azure Resource Manager (ARM) template named template1 to deploy resources. The solution must meet the following requirements:\n\n• Deploy new resources to RG1.\n• Remove all the existing resources from RG1 before deploying the new resources.\n\nHow should you complete the command? To answer, select the appropriate options in the answer area.\n\nNOTE: Each correct selection is worth one point.",
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "Parameter before RG1",
+     "options": [
+      {
+       "key": "A",
+       "text": "-Name"
+      },
+      {
+       "key": "B",
+       "text": "-QueryString"
+      },
+      {
+       "key": "C",
+       "text": "-ResourceGroupName"
+      },
+      {
+       "key": "D",
+       "text": "-Tag"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "-Mode",
+     "options": [
+      {
+       "key": "A",
+       "text": "All"
+      },
+      {
+       "key": "B",
+       "text": "Complete"
+      },
+      {
+       "key": "C",
+       "text": "Incremental"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:C",
+    "2:B"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:C",
+     "2:B"
+    ],
+    "note": "-ResourceGroupName RG1 indica el destino, y el modo Complete borra del grupo los recursos que no estén en la plantilla antes de desplegar los nuevos."
+   },
+   "topic": "Proceso"
+  }
+ ]
+}
