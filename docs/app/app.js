@@ -23,6 +23,20 @@ function prog(id){ return store.exams[id] || (store.exams[id] = {answers:{}, che
 /* ---------- helpers ---------- */
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const same = (a,b) => a.length===b.length && [...a].sort().join()==[...b].sort().join();
+/* tipos de pregunta: choice (por defecto, una o varias), hotspot y dragdrop (una opción por casilla,
+   respuestas "casilla:opción") y order (secuencia de pasos, cuenta el orden). Ver exams/FORMATO.md */
+const qtype = q => q.type || 'choice';
+const isBoxes = q => qtype(q)==='hotspot' || qtype(q)==='dragdrop';
+const boxOpts = (q, b) => (b.options && b.options.length) ? b.options : (q.options || []);
+function isRight(q, ans){ ans = ans || []; return qtype(q)==='order' ? ans.join('|')===q.correct.join('|') : same(ans, q.correct); }
+// cómo se muestra una respuesta guardada: A, B · 1: A, 2: C · C → A → D
+function fmtAns(q, arr){
+  arr = arr || []; if(!arr.length) return '-';
+  if(qtype(q)==='order') return arr.join(' → ');
+  if(isBoxes(q)) return (q.boxes||[]).map(b => { const v = arr.find(x=>x.split(':')[0]===String(b.key)); return `${b.key}: ${v ? v.split(':').slice(1).join(':') : '-'}`; }).join(' · ');
+  return arr.join(', ');
+}
+const imgSrc = u => /^(https?:|data:)/.test(u) ? u : 'exams/' + u;
 function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.hidden=false; clearTimeout(toast.h); toast.h=setTimeout(()=>t.hidden=true,2200); }
 function entry(id){ return index.find(e=>e.id===id); }
 
@@ -41,7 +55,7 @@ const notaVar = (ok, total) => ({'n-bad':'var(--bad)','n-mid':'var(--warn)','n-o
 function stats(id, exam){
   const p = store.exams[id]; const total = exam ? exam.questions.length : (entry(id)?.count || 0);
   let ok=0, bad=0;
-  if(p && exam){ for(const q of exam.questions){ if(p.checked[q.n]){ same(p.answers[q.n]||[], q.correct) ? ok++ : bad++; } } }
+  if(p && exam){ for(const q of exam.questions){ if(p.checked[q.n]){ isRight(q, p.answers[q.n]) ? ok++ : bad++; } } }
   else if(p){ for(const n in p.checked){ p.checked[n]==='ok'?ok++:bad++; } }
   return {ok, bad, done:ok+bad, total};
 }
@@ -78,6 +92,7 @@ function renderHome(tab){
     </div>`;
   if(tab==='exams'){
     html += accountSection();
+    if(C.examInfo) html += `<details class="note-box exam-info"><summary>Cómo es el examen ${esc(C.code)}</summary><ul>${C.examInfo.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`;
     if(!index.length) html += `<div class="note-box">Todavía no hay exámenes de ${esc(C.code)}. Aparecerán aquí en cuanto se añadan.</div>`;
     if(inProgress){
       const [id,p] = inProgress;
@@ -161,7 +176,7 @@ const isWeak = v => v.n>=3 && v.acc<0.7;
 function topicCard(t, v, weak){
   const tag = v.acc===null ? '<span class="chip na">Sin datos</span>' : v.n<3 ? '<span class="chip na">Pocos datos</span>' : weak ? '<span class="chip prog">Repasar</span>' : v.acc<0.8 ? '<span class="chip new">Regular</span>' : '<span class="chip done">Bien</span>';
   return `<div class="topic-card${weak?' weak':''}">
-    <div class="tc-head"><strong>${esc(t.area)}</strong>${tag}</div>
+    <div class="tc-head"><strong>${esc(t.area)}${t.peso?` <span class="mono muted" style="font-weight:400;font-size:.85rem">${esc(t.peso)}</span>`:''}</strong>${tag}</div>
     ${v.n?`<span class="mono muted">${v.ok} de ${v.n} bien · ${Math.round(v.acc*100)}%${v.bad?` · ${v.bad} por repasar`:''}</span><span class="meter"><i class="g" style="width:${v.acc*100}%"></i><i class="r" style="width:${(1-v.acc)*100}%"></i></span>`:'<span class="mono muted">Aún no has respondido preguntas de este tema</span>'}
     <details ${weak?'open':''}><summary>Explicación breve</summary><p>${esc(t.resumen)}</p><ul>${t.claves.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></details>
     <button class="btn${weak?' primary':''}" data-act="practice" data-area="${esc(t.area)}">Practicar 10 preguntas${v.bad?` (empieza por tus ${Math.min(v.bad,10)} falladas)`:''}</button>
@@ -220,7 +235,7 @@ function finishExam(id){
   toast('Examen terminado: intento '+p.attempts.length); renderResult(id);
 }
 function markChecked(id, q, p){
-  const r = same(p.answers[q.n]||[], q.correct)?'ok':'bad';
+  const r = isRight(q, p.answers[q.n])?'ok':'bad';
   p.checked[q.n] = r; touch(p, q.n);
   if(id===REPASO_ID && q.src){ (store.repasoHist ||= {})[q.src] = r; }
 }
@@ -240,7 +255,8 @@ function apuntesSection(){
   if(!cur) return `<div class="note-box">Todavía no hay apuntes para ${esc(C.code)}.</div>`;
   let html = `<nav class="ap-index" aria-label="Temas">${list.map(a=>`<button class="ap-chip${weak(a)?' weak':''}${a===cur?' on':''}" data-ap="${esc(a.area)}" aria-pressed="${a===cur}">${esc(a.area)}</button>`).join('')}</nav>`;
   html += `<section class="ap-sec${weak(cur)?' weak':''}">
-    <h2>${esc(cur.area)}${weak(cur)?' <span class="chip prog">Te cuesta</span>':''}</h2>
+    <h2>${esc(cur.area)}${cur.peso?` <span class="chip na">${esc(cur.peso)} del examen</span>`:''}${weak(cur)?' <span class="chip prog">Te cuesta</span>':''}</h2>
+    ${cur.intro?`<p class="muted" style="margin:0">${esc(cur.intro)}</p>`:''}
     <ul class="ap-list">${(cur.puntos||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
     ${(cur.pistas&&cur.pistas.length)?`<div class="ap-pistas">${cur.pistas.map(p=>`<div class="ap-pista"><span>Si ves</span> ${esc(p.si)} <span>→</span> <b>${esc(p.entonces)}</b></div>`).join('')}</div>`:''}
   </section>`;
@@ -260,19 +276,29 @@ async function renderExam(id){
   const sel = p.answers[q.n] || [];
   const checked = !!p.checked[q.n];
   const locked = checked || !!p.finished;
-  const isOk = checked && same(sel, q.correct);
+  const isOk = checked && isRight(q, sel);
   const s = stats(id, exam);
-  const multi = q.multi || q.correct.length>1;
+  const multi = qtype(q)==='choice' && (q.multi || q.correct.length>1);
 
   const whyMap = (q.nota && (q.nota.why || q.nota.why_not)) || {};
   const whyFor = k => (checked && whyMap[k]) ? `<span class="why"><b>${q.correct.includes(k)?'Según Claude no es correcta:':'Por qué no:'}</b> ${esc(whyMap[k])}</span>` : '';
-  let opts = q.options.map(o => {
-    let cls = 'opt' + (multi?' multi':'');
-    if(checked){ cls += ' locked'; if(q.correct.includes(o.key)) cls+=' right'; else if(sel.includes(o.key)) cls+=' wrong'; if(q.nota && q.nota.agrees===false && (q.nota.answer||[]).includes(o.key) && !q.correct.includes(o.key)) cls+=' cpick'; }
-    else if(p.finished){ cls += ' locked'; if(sel.includes(o.key)) cls += ' sel'; }
-    else if(sel.includes(o.key)) cls += ' sel';
-    return `<label class="${cls}"><input type="${multi?'checkbox':'radio'}" name="opt" value="${esc(o.key)}" ${sel.includes(o.key)?'checked':''} ${locked?'disabled':''}><span class="k">${esc(o.key)}</span><span>${esc(o.text)}${cls.includes('cpick')?' <span class="chip prog">Según Claude</span>':''}${whyFor(o.key)}</span></label>`;
-  }).join('');
+  const optView = (o, key, name, isMulti) => {
+    let cls = 'opt' + (isMulti?' multi':'');
+    if(checked){ cls += ' locked'; if(q.correct.includes(key)) cls+=' right'; else if(sel.includes(key)) cls+=' wrong'; if(q.nota && q.nota.agrees===false && (q.nota.answer||[]).includes(key) && !q.correct.includes(key)) cls+=' cpick'; }
+    else if(p.finished){ cls += ' locked'; if(sel.includes(key)) cls += ' sel'; }
+    else if(sel.includes(key)) cls += ' sel';
+    return `<label class="${cls}"><input type="${isMulti?'checkbox':'radio'}" name="${name}" value="${esc(key)}" ${sel.includes(key)?'checked':''} ${locked?'disabled':''}><span class="k">${esc(o.key)}</span><span>${esc(o.text)}${cls.includes('cpick')?' <span class="chip prog">Según Claude</span>':''}${whyFor(key)}</span></label>`;
+  };
+  let opts;
+  if(isBoxes(q)){
+    // una casilla por desplegable/hueco: se elige una opción en cada una
+    opts = (q.boxes||[]).map(b => `<fieldset class="hs-box"><legend><span class="mono">${esc(b.key)}</span> ${esc(b.label||'')}</legend>
+      ${boxOpts(q,b).map(o => optView(o, b.key+':'+o.key, 'opt-'+b.key, false)).join('')}</fieldset>`).join('');
+  } else if(qtype(q)==='order'){
+    opts = orderView(q, sel, checked, locked);
+  } else {
+    opts = q.options.map(o => optView(o, o.key, 'opt', multi)).join('');
+  }
 
   let fb = '';
   if(checked){
@@ -282,8 +308,8 @@ async function renderExam(id){
     const claudeAns = (c.answer && c.answer.length) ? c.answer : q.correct;
     fb = `<div class="fb ${isOk?'ok':'bad'}" id="fb">
       <div class="verdict">${isOk?'✓ Has acertado':'✗ Has fallado'}</div>
-      <div class="ans"><span>Tu respuesta: <b class="mono">${sel.map(esc).join(', ')||'-'}</b></span><span>Respuesta del banco: <b class="mono">${q.correct.map(esc).join(', ')}</b></span></div>
-      <div class="agree ${agrees?'yes':'no'}">${agrees?'Claude está de acuerdo con el banco':`Claude no está de acuerdo con el banco: cree que es la <b class="mono">${esc(claudeAns.join(', '))}</b>`}</div>
+      <div class="ans"><span>Tu respuesta: <b class="mono">${esc(fmtAns(q, sel))}</b></span><span>Respuesta del banco: <b class="mono">${esc(fmtAns(q, q.correct))}</b></span></div>
+      <div class="agree ${agrees?'yes':'no'}">${agrees?'Claude está de acuerdo con el banco':`Claude no está de acuerdo con el banco: cree que es la <b class="mono">${esc(fmtAns(q, claudeAns))}</b>`}</div>
       <div class="expl"><div class="who">Explicación de Claude</div>
       <p>${esc(note || 'Sin explicación todavía.')}</p></div></div>`;
   }
@@ -294,9 +320,12 @@ async function renderExam(id){
       <button class="iconbtn mono" data-act="sheet" aria-label="Ver todas las preguntas">${p.current}/${N}</button></div>
       <div class="meter" style="border-radius:0;height:3px"><i class="g" style="width:${s.ok/N*100}%"></i><i class="r" style="width:${s.bad/N*100}%"></i></div></header>
     <main class="wrap">
-      <div class="qhead"><span class="mono muted">Pregunta ${q.n}</span>${q.from?`<span class="chip na">${esc(q.from)}</span>`:''}${q.topic?`<span class="chip new">${esc(q.topic)}</span>`:''}${multi?`<span class="chip prog">Elige ${q.correct.length}</span>`:''}${exam.sample?'<span class="chip sample">Ejemplo</span>':''}
+      <div class="qhead"><span class="mono muted">Pregunta ${q.n}</span>${q.from?`<span class="chip na">${esc(q.from)}</span>`:''}${q.topic?`<span class="chip new">${esc(q.topic)}</span>`:''}${multi?`<span class="chip prog">Elige ${q.correct.length}</span>`:''}${typeChip(q)}${exam.sample?'<span class="chip sample">Ejemplo</span>':''}
         <span class="qtools">${(sel.length && !p.finished) ? `<button class="iconbtn clearbtn" data-act="clear" aria-label="Limpiar respuesta: dejar la pregunta sin responder">✕ Limpiar</button>` : ''}<button class="iconbtn" data-act="flag" aria-pressed="${!!p.flagged[q.n]}">${p.flagged[q.n]?'★ Destacado':'☆ Destacar'}</button></span></div>
+      ${q.case?`<details class="case"${locked?'':' open'}><summary>${esc(q.caseTitle||'Caso práctico')}</summary><p class="qtext">${esc(q.case)}</p></details>`:''}
+      ${q.series?`<div class="series-note">Esta pregunta forma parte de una serie con el mismo escenario y distintas soluciones. En el examen real no podrás volver a ella una vez respondida.</div>`:''}
       <p class="qtext">${esc(q.text)}</p>
+      ${(q.images||[]).map(u=>`<a class="qimg" href="${esc(imgSrc(u))}" target="_blank" rel="noopener"><img src="${esc(imgSrc(u))}" alt="Imagen de la pregunta" loading="lazy"></a>`).join('')}
       <div class="opts" id="opts">${opts}</div>
       ${fb}
     </main>
@@ -313,12 +342,36 @@ async function renderExam(id){
   $app.classList.add('qscreen');
 }
 
+function typeChip(q){
+  const t = qtype(q);
+  if(t==='hotspot') return '<span class="chip prog">Hotspot</span>';
+  if(t==='dragdrop') return '<span class="chip prog">Arrastrar y soltar</span>';
+  if(t==='order') return `<span class="chip prog">Ordena ${q.correct.length} pasos</span>`;
+  return q.series ? '<span class="chip prog">Serie Sí/No</span>' : '';
+}
+// ordenar: se tocan las acciones en el orden correcto; tocar una ya puesta la quita
+function orderView(q, sel, checked, locked){
+  const text = k => (q.options.find(o=>o.key===k)||{}).text || k;
+  const N = q.correct.length;
+  const slots = Array.from({length:N}, (_, i) => {
+    const k = sel[i];
+    let cls = 'ord-slot' + (k ? ' filled' : '');
+    if(checked) cls += k && q.correct[i]===k ? ' right' : ' wrong';
+    return k ? `<button class="${cls}" ${locked?'disabled':''} data-act="ord-del" data-k="${esc(k)}" aria-label="Quitar el paso ${i+1}"><span class="k">${i+1}</span><span>${esc(text(k))}</span>${locked?'':'<span class="x" aria-hidden="true">✕</span>'}</button>`
+      : `<div class="${cls}"><span class="k">${i+1}</span><span class="muted">${locked?'Sin responder':'Toca una acción de abajo'}</span></div>`;
+  }).join('');
+  const pool = q.options.filter(o=>!sel.includes(o.key));
+  const poolHtml = locked ? '' : `<div class="ord-pool"><div class="muted ord-h">Acciones disponibles</div>${pool.map(o=>`<button class="opt" data-act="ord-add" data-k="${esc(o.key)}" ${sel.length>=N?'disabled':''}><span class="k">${esc(o.key)}</span><span>${esc(o.text)}</span></button>`).join('')}</div>`;
+  const sol = checked && !isRight(q, sel) ? `<div class="ord-sol"><div class="muted ord-h">Orden del banco</div><ol>${q.correct.map(k=>`<li><b class="mono">${esc(k)}</b> ${esc(text(k))}</li>`).join('')}</ol></div>` : '';
+  return `<div class="muted ord-h">Tu orden</div><div class="ord-list">${slots}</div>${sol}${poolHtml}`;
+}
+
 const disagrees = q => !!(q.nota && q.nota.agrees===false);
 function sheetView(id, exam){
   const p = prog(id);
   const cells = exam.questions.map(q => {
     let c = 'cell';
-    if(p.checked[q.n]) c += same(p.answers[q.n]||[], q.correct)?' g':' r'; else if((p.answers[q.n]||[]).length) c+=' a';
+    if(p.checked[q.n]) c += isRight(q, p.answers[q.n])?' g':' r'; else if((p.answers[q.n]||[]).length) c+=' a';
     if(p.flagged[q.n]) c+=' f'; if(disagrees(q)) c+=' k'; if(q.n===p.current) c+=' cur';
     return `<button class="${c}" data-jump="${q.n}">${q.n}</button>`;
   }).join('');
@@ -337,7 +390,7 @@ async function renderResult(id){
   if(!exam){ go('home'); return; }
   const p = prog(id); const s = stats(id, exam); const N = exam.questions.length;
   store.last = 'result-'+id; save();
-  const wrong = exam.questions.filter(q => p.checked[q.n] && !same(p.answers[q.n]||[], q.correct));
+  const wrong = exam.questions.filter(q => p.checked[q.n] && !isRight(q, p.answers[q.n]));
   const pending = N - s.done;
   const unchecked = exam.questions.filter(q => !p.checked[q.n] && (p.answers[q.n]||[]).length);
   const flagged = exam.questions.filter(q=>p.flagged[q.n]);
@@ -384,7 +437,7 @@ function errorView(msg){ return `<main class="wrap"><div class="note-box"><b>No 
 
 /* ---------- events ---------- */
 $app.addEventListener('change', e => {
-  if(e.target.name!=='opt') return;
+  if(!String(e.target.name).startsWith('opt')) return;
   const id = +$app.dataset.exam; const exam = cache[id]; const p = prog(id); const q = exam.questions[p.current-1];
   if(p.finished){ renderExam(id); return; }
   p.answers[q.n] = [...document.querySelectorAll('#opts input:checked')].map(i=>i.value); touch(p, q.n);
@@ -404,6 +457,9 @@ $app.addEventListener('click', async e => {
     case 'check': { const q = exam.questions[p.current-1]; markChecked(id, q, p); p.updated=Date.now(); save(); renderExam(id); setTimeout(()=>document.getElementById('fb')?.scrollIntoView({behavior:'smooth',block:'nearest'}),30); break; }
     case 'next': if(p.current<exam.questions.length){ p.current++; save(); renderExam(id); scrollTo(0,0);} break;
     case 'prev': if(p.current>1){ p.current--; save(); renderExam(id); scrollTo(0,0);} break;
+    case 'ord-add': case 'ord-del': { if(p.finished) break; const q = exam.questions[p.current-1]; if(p.checked[q.n]) break;
+      const k = t.dataset.k; const a = (p.answers[q.n]||[]).filter(x=>x!==k); if(t.dataset.act==='ord-add' && a.length<q.correct.length) a.push(k);
+      p.answers[q.n] = a; touch(p, q.n); p.updated=Date.now(); save(); renderExam(id); break; }
     case 'clear': { if(p.finished) break; const n = exam.questions[p.current-1].n; delete p.answers[n]; delete p.checked[n]; touch(p, n); p.updated=Date.now(); save(); renderExam(id); toast('Respuesta borrada'); break; }
     case 'flag': { const n = exam.questions[p.current-1].n; p.flagged[n] ? delete p.flagged[n] : p.flagged[n]=true; touch(p, n); p.updated=Date.now(); save(); renderExam(id); break; }
     case 'sheet': ui.sheet=true; renderExam(id); break;
