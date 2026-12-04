@@ -3,6 +3,8 @@
 Un archivo por examen: `exam-01.json`, `exam-02.json`, ..., más `index.json`.
 Los exámenes se mantienen tal cual en el banco (numerados desde 1), sin mezclar preguntas, con su orden y numeración.
 
+**Idioma**: enunciados, opciones, casillas y casos prácticos van en el idioma original del banco (inglés), sin traducir. Solo `nota.note` va en español.
+
 `ejemplo.json` es un examen de ejemplo con un caso de cada tipo de pregunta. Cuando llegue el primer examen real, se quita de `index.json` (o se borra).
 
 ## index.json
@@ -42,8 +44,8 @@ Los exámenes se mantienen tal cual en el banco (numerados desde 1), sin mezclar
 ### Series Sí/No
 Son preguntas `choice` normales con dos opciones y el campo `series`:
 ```json
-{"n":5,"series":"vm1-rdp","text":"Escenario...\n\nSolución: ...\n\n¿Cumple la solución el objetivo?",
- "options":[{"key":"A","text":"Sí"},{"key":"B","text":"No"}],"correct":["B"],"multi":false}
+{"n":5,"series":"vm1-rdp","text":"Scenario...\n\nSolution: ...\n\nDoes this meet the goal?",
+ "options":[{"key":"A","text":"Yes"},{"key":"B","text":"No"}],"correct":["B"],"multi":false}
 ```
 
 ### hotspot: una opción en cada casilla
@@ -51,8 +53,8 @@ Cada casilla (desplegable o afirmación Sí/No) tiene sus opciones. La respuesta
 ```json
 {"n":7,"type":"hotspot","text":"...",
  "boxes":[
-   {"key":"1","label":"User1 puede crear una VM en RG1","options":[{"key":"A","text":"Sí"},{"key":"B","text":"No"}]},
-   {"key":"2","label":"Tipo de redundancia","options":[{"key":"A","text":"LRS"},{"key":"B","text":"ZRS"},{"key":"C","text":"GRS"}]}],
+   {"key":"1","label":"User1 can create a VM in RG1","options":[{"key":"A","text":"Yes"},{"key":"B","text":"No"}]},
+   {"key":"2","label":"Redundancy","options":[{"key":"A","text":"LRS"},{"key":"B","text":"ZRS"},{"key":"C","text":"GRS"}]}],
  "correct":["1:B","2:B"]}
 ```
 
