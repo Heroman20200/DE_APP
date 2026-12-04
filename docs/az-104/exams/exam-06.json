@@ -1,0 +1,3010 @@
+{
+ "id": 6,
+ "title": "Examen 6",
+ "source": "https://www.examprepper.co/exam/45/1",
+ "questions": [
+  {
+   "n": 1,
+   "text": "You have an Azure App Service web app named app1.\n\nYou configure autoscaling as shown in following exhibit.\n\n[Imagen 1]\n\nYou configure the autoscale rule criteria as shown in the following exhibit.\n\n[Imagen 2]\n\nUse the drop-down menus to select the answer choice that answers each question based on the information presented in the graphic.\n\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://img.examtopics.com/az-104/image604.png",
+    "https://img.examtopics.com/az-104/image605.png"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "After CPU usage has reached 80 percent for 15 minutes, [answer choice] will be running.",
+     "options": [
+      {
+       "key": "A",
+       "text": "1 instance"
+      },
+      {
+       "key": "B",
+       "text": "2 instances"
+      },
+      {
+       "key": "C",
+       "text": "3 instances"
+      },
+      {
+       "key": "D",
+       "text": "4 instances"
+      },
+      {
+       "key": "E",
+       "text": "5 instances"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "Once the first scale-out instance is created, the minimum time before an additional instance is created will be [answer choice].",
+     "options": [
+      {
+       "key": "A",
+       "text": "1 minute"
+      },
+      {
+       "key": "B",
+       "text": "5 minutes"
+      },
+      {
+       "key": "C",
+       "text": "10 minutes"
+      },
+      {
+       "key": "D",
+       "text": "15 minutes"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:B",
+    "2:D"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:B",
+     "2:D"
+    ],
+    "note": "Se parte de 1 instancia. La regla necesita 10 minutos por encima del 70 % para añadir una, y después hay 5 minutos de enfriamiento, tras los que vuelve a evaluar otros 10 minutos. Por eso a los 15 minutos hay 2 instancias y entre una ampliación y la siguiente pasan como mínimo 15 minutos."
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 2,
+   "text": "You have an Azure subscription.\n\nYou plan to deploy the Azure container instances shown in the following table.\n\n[Imagen 1]\n\nWhich instances can you deploy to a container group?",
+   "images": [
+    "https://img.examtopics.com/az-104/image643.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "Instance1 only"
+    },
+    {
+     "key": "B",
+     "text": "Instance2 only"
+    },
+    {
+     "key": "C",
+     "text": "Instance1 and Instance2 only"
+    },
+    {
+     "key": "D",
+     "text": "Instance3 and Instance4 only"
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Los grupos de contenedores solo admiten contenedores Linux, así que solo Instance3 e Instance4 pueden ir en un grupo.",
+    "why": {
+     "A": "Instance1 es Windows (Nano Server).",
+     "B": "Instance2 es Windows (Server Core).",
+     "C": "Instance1 e Instance2 son Windows."
+    }
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 3,
+   "text": "You have an Azure container registry named contoso2023 as shown in the following exhibit.\n\n[Imagen 1]\n\nYou need to enable contoso2023 to use a dedicated data endpoint.\n\nWhich two settings should you configure for contoso2023? To answer, select the appropriate settings in the answer area.\n\nNOTE: Each correct answer is worth one point.",
+   "images": [
+    "https://img.examtopics.com/az-104/image840.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "Overview"
+    },
+    {
+     "key": "B",
+     "text": "Activity log"
+    },
+    {
+     "key": "C",
+     "text": "Access control (IAM)"
+    },
+    {
+     "key": "D",
+     "text": "Tags"
+    },
+    {
+     "key": "E",
+     "text": "Quick start"
+    },
+    {
+     "key": "F",
+     "text": "Events"
+    },
+    {
+     "key": "G",
+     "text": "Access keys"
+    },
+    {
+     "key": "H",
+     "text": "Encryption"
+    },
+    {
+     "key": "I",
+     "text": "Identity"
+    },
+    {
+     "key": "J",
+     "text": "Networking"
+    },
+    {
+     "key": "K",
+     "text": "Microsoft Defender for Cloud"
+    },
+    {
+     "key": "L",
+     "text": "Properties"
+    },
+    {
+     "key": "M",
+     "text": "Locks"
+    },
+    {
+     "key": "N",
+     "text": "Repositories"
+    },
+    {
+     "key": "O",
+     "text": "Webhooks"
+    },
+    {
+     "key": "P",
+     "text": "Geo-replications"
+    },
+    {
+     "key": "Q",
+     "text": "Tasks"
+    },
+    {
+     "key": "R",
+     "text": "Connected registries (Preview)"
+    },
+    {
+     "key": "S",
+     "text": "Cache"
+    }
+   ],
+   "correct": [
+    "J",
+    "R"
+   ],
+   "multi": true,
+   "nota": {
+    "agrees": false,
+    "answer": [
+     "A",
+     "J"
+    ],
+    "note": "Creo que son Overview y Networking. El punto de conexión de datos dedicado solo existe en el SKU Premium y contoso2023 es Standard; el SKU se cambia desde Overview (Pricing plan > Update). Después se activa en Networking > Public access. Connected registries no tiene relación con el punto de conexión de datos.",
+    "why": {
+     "B": "El registro de actividad no cambia la configuración.",
+     "C": "IAM gestiona permisos, no la red ni el SKU.",
+     "D": "Las etiquetas no habilitan nada.",
+     "E": "Quick start solo muestra ayuda.",
+     "F": "Events configura suscripciones de eventos.",
+     "G": "Las claves de acceso no afectan al punto de conexión.",
+     "H": "El cifrado no tiene relación.",
+     "I": "La identidad no tiene relación.",
+     "K": "Defender no tiene relación.",
+     "L": "Properties no habilita el punto de conexión de datos.",
+     "M": "Los bloqueos no tienen relación.",
+     "N": "Los repositorios no tienen relación.",
+     "O": "Los webhooks no tienen relación.",
+     "P": "La georreplicación no habilita el punto de conexión dedicado.",
+     "Q": "Las tareas no tienen relación.",
+     "R": "Los registros conectados son para entornos locales, no para el punto de conexión de datos.",
+     "S": "La caché no tiene relación."
+    }
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 4,
+   "text": "You plan to automate the deployment of a virtual machine scale set that uses the Windows Server 2016 Datacenter image.\nYou need to ensure that when the scale set virtual machines are provisioned, they have web server components installed.\nWhich two actions should you perform? Each correct answer presents part of the solution.\nNOTE: Each correct selection is worth one point.",
+   "options": [
+    {
+     "key": "A",
+     "text": "Upload a configuration script"
+    },
+    {
+     "key": "B",
+     "text": "Create an automation account"
+    },
+    {
+     "key": "C",
+     "text": "Create an Azure policy"
+    },
+    {
+     "key": "D",
+     "text": "Modify the extensionProfile section of the Azure Resource Manager template"
+    },
+    {
+     "key": "E",
+     "text": "Create a new virtual machine scale set in the Azure portal"
+    }
+   ],
+   "correct": [
+    "A",
+    "D"
+   ],
+   "multi": true,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A",
+     "D"
+    ],
+    "note": "Se sube un script de configuración (DSC o de script personalizado) y se referencia en la sección extensionProfile de la plantilla, para que cada VM del conjunto lo ejecute al aprovisionarse.",
+    "why": {
+     "B": "Una cuenta de Automation no es necesaria para esto.",
+     "C": "Una directiva no instala componentes en las VM.",
+     "E": "Crear el conjunto en el portal no automatiza la instalación."
+    }
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 5,
+   "text": "You have an Azure subscription that has the public IP addresses shown in the following table.\n\n[Imagen 1]\n\nYou plan to deploy an Instance of Azure Firewall Premium named FW1.\n\nWhich IP addresses can you use?",
+   "images": [
+    "https://img.examtopics.com/az-104/image653.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "IP2 only"
+    },
+    {
+     "key": "B",
+     "text": "IP1 and IP2 only"
+    },
+    {
+     "key": "C",
+     "text": "IP1, IP2, and IP5 only"
+    },
+    {
+     "key": "D",
+     "text": "IP1, IP2, IP4, and IP5 only"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Según el banco, Azure Firewall necesita direcciones IPv4 públicas estáticas con SKU Standard, que son IP1 e IP2.",
+    "why": {
+     "A": "IP1 también es Standard y estática.",
+     "C": "IP5 es IPv6, que no se admite.",
+     "D": "IP4 es Basic e IP5 es IPv6."
+    }
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 6,
+   "text": "You have an Azure subscription.\n\nYou need to deploy a virtual machine by using an Azure Resource Manager (ARM) template.\n\nHow should you complete the template? To answer, select the appropriate options in the answer area.\n\nNOTE: Each correct selection is worth one point.\n\n[Imagen 1]",
+   "images": [
+    "https://img.examtopics.com/az-104/image676.png"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "Function in dependsOn",
+     "options": [
+      {
+       "key": "A",
+       "text": "reference"
+      },
+      {
+       "key": "B",
+       "text": "resourceId"
+      },
+      {
+       "key": "C",
+       "text": "Union"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "Property in storageProfile",
+     "options": [
+      {
+       "key": "A",
+       "text": "Array"
+      },
+      {
+       "key": "B",
+       "text": "Image"
+      },
+      {
+       "key": "C",
+       "text": "ImageReference"
+      },
+      {
+       "key": "D",
+       "text": "vhd"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:B",
+    "2:C"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:B",
+     "2:C"
+    ],
+    "note": "dependsOn usa resourceId para identificar la interfaz de red de la que depende la VM. La imagen de Marketplace (publisher, offer, sku, version) se indica en imageReference."
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 7,
+   "text": "You need to configure a new Azure App Service app named WebApp1. The solution must meet the following requirements:\n\n• WebApp1 must be able to verify a custom domain name of app.contoso.com.\n• WebApp1 must be able to automatically scale up to eight instances.\n• Costs and administrative effort must be minimized.\n\nWhich pricing plan should you choose, and which type of record should you use to verify the domain? To answer, select the appropriate options in the answer area.\n\nNOTE: Each correct answer is worth one point.",
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "Pricing plan:",
+     "options": [
+      {
+       "key": "A",
+       "text": "Basic"
+      },
+      {
+       "key": "B",
+       "text": "Free"
+      },
+      {
+       "key": "C",
+       "text": "Shared"
+      },
+      {
+       "key": "D",
+       "text": "Standard"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "Record type:",
+     "options": [
+      {
+       "key": "A",
+       "text": "A"
+      },
+      {
+       "key": "B",
+       "text": "AAAA"
+      },
+      {
+       "key": "C",
+       "text": "PTR"
+      },
+      {
+       "key": "D",
+       "text": "TXT"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:D",
+    "2:D"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:D",
+     "2:D"
+    ],
+    "note": "El escalado automático empieza en el nivel Standard (hasta 10 instancias); Basic solo escala a mano. El dominio se verifica con un registro TXT (asuid)."
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 8,
+   "text": "You have an Azure subscription that contains the virtual machines shown in the following table.\n\n[Imagen 1]\n\nYou create an Azure Compute Gallery named ComputeGallery1 as shown in the Azure Compute Gallery exhibit. (Click the Azure Compute Gallery tab.)\n\n[Imagen 2]\n\nIn ComputeGallery1, you create a virtual machine image definition named Image1 as shown in the image definition exhibit. (Click the Image Definition tab.)\n\n[Imagen 3]\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No,\n\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://img.examtopics.com/az-104/image713.png",
+    "https://img.examtopics.com/az-104/image714.png",
+    "https://img.examtopics.com/az-104/image715.png"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "The operating system disk of VM1 can be used as a source for a version of Image1.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "The operating system disk of VM2 can be used as a source for a version of Image1.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    },
+    {
+     "key": "3",
+     "label": "The operating system disk of VM3 can be used as a source for a version of Image1.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:A",
+    "2:A",
+    "3:A"
+   ],
+   "nota": {
+    "agrees": false,
+    "answer": [
+     "1:B",
+     "2:A",
+     "3:A"
+    ],
+    "note": "Creo que la primera es No: Image1 es una definición de generación 1 (V1) y VM1 es de generación 2, así que su disco no puede ser origen de una versión de Image1. VM2 y VM3 son de generación 1, y el origen puede estar en otra región porque la versión se replica."
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 9,
+   "text": "You have an Azure subscription that contains the resource groups shown in the following table.\n\n[Imagen 1]\n\nYou create the following Azure Resource Manager (ARM) template named deploy.json.\n\n[Imagen 2]\n\nYou deploy the template by running the following cmdlet.\n\n[Imagen 3]\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.\n\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://img.examtopics.com/az-104/image719.png",
+    "https://img.examtopics.com/az-104/image720.png",
+    "https://img.examtopics.com/az-104/image721.png"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "The template creates a resource group named RG0 in the East US Azure region.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "The template creates four new resource groups.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    },
+    {
+     "key": "3",
+     "label": "The template creates a resource group named RG3 in the West US Azure region.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:A",
+    "2:B",
+    "3:B"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:A",
+     "2:B",
+     "3:B"
+    ],
+    "note": "La plantilla crea RG0 a RG3, todos en eastus. RG1 y RG2 ya existen, así que no son cuatro grupos nuevos, y RG3 se crea en East US, no en West US."
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 10,
+   "text": "You have an Azure App Service app named App1 that contains two running instances.\n\nYou have an autoscale rule configured as shown in the following exhibit.\n\n[Imagen 1]\n\nFor the Instance limits scale condition setting, you set Maximum to 5.\n\nDuring a 30-minute period, App1 uses 80 percent of the available memory.\n\nWhat is the maximum number of instances for App1 during the 30-minute period?",
+   "images": [
+    "https://img.examtopics.com/az-104/image724.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "2"
+    },
+    {
+     "key": "B",
+     "text": "3"
+    },
+    {
+     "key": "C",
+     "text": "4"
+    },
+    {
+     "key": "D",
+     "text": "5"
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Con la memoria al 80 % y una regla de más del 70 % durante 15 minutos, la primera ampliación llega a los 15 minutos y después se suma una instancia cada vez que termina el enfriamiento de 5 minutos. En 30 minutos se alcanza el máximo de 5.",
+    "why": {
+     "A": "Las instancias aumentan porque se cumple la regla.",
+     "B": "Tras la primera ampliación siguen añadiéndose instancias.",
+     "C": "Hay tiempo de sobra para llegar al máximo."
+    }
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 11,
+   "text": "You have an Azure subscription that contains the container images shown in the following table.\n\n[Imagen 1]\n\nYou plan to use the following services:\n\n• Azure Container Instances\n• Azure Container Apps\n• Azure App Service\n\nIn which services can you run the images? To answer, select the options in the answer area.\n\nNOTE: Each correct answer is worth one point.",
+   "images": [
+    "https://img.examtopics.com/az-104/image725.png"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "Image1:",
+     "options": [
+      {
+       "key": "A",
+       "text": "Azure Container Instances only"
+      },
+      {
+       "key": "B",
+       "text": "Azure Container Apps only"
+      },
+      {
+       "key": "C",
+       "text": "Azure Container Instances and App Services only"
+      },
+      {
+       "key": "D",
+       "text": "Azure Container Apps and App Services only"
+      },
+      {
+       "key": "E",
+       "text": "Azure Container Instances, Azure Container Apps, and App Services"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "Image2:",
+     "options": [
+      {
+       "key": "A",
+       "text": "Azure Container Instances only"
+      },
+      {
+       "key": "B",
+       "text": "Azure Container Apps only"
+      },
+      {
+       "key": "C",
+       "text": "Azure Container Instances and App Services only"
+      },
+      {
+       "key": "D",
+       "text": "Azure Container Apps and App Services only"
+      },
+      {
+       "key": "E",
+       "text": "Azure Container Instances, Azure Container Apps, and App Services"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:C",
+    "2:E"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:C",
+     "2:E"
+    ],
+    "note": "Container Apps solo ejecuta contenedores Linux. Container Instances y App Service admiten Windows y Linux."
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 12,
+   "text": "You have an Azure AD tenant named contoso.com.\n\nYou have an Azure subscription that contains an Azure App Service web app named App1 and an Azure key vault named KV1. KV1 contains a wildcard certificate for contoso.com.\n\nYou have a user named [email protected] that is assigned the Owner role for App1 and KV1.\n\nYou need to configure App1 to use the wildcard certificate of KV1.\n\nWhat should you do first?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Create an access policy for KV1 and assign the Microsoft Azure App Service principal to the policy."
+    },
+    {
+     "key": "B",
+     "text": "Assign a managed user identity to App1."
+    },
+    {
+     "key": "C",
+     "text": "Configure KV1 to use the role-based access control (RBAC) authorization system."
+    },
+    {
+     "key": "D",
+     "text": "Create an access policy for KV1 and assign the policy to User1."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": false,
+    "answer": [
+     "A"
+    ],
+    "note": "Creo que es la A. Para importar un certificado de Key Vault, el proveedor de recursos Microsoft Azure App Service tiene que poder leer el almacén, y con el modelo de directivas de acceso eso se hace con una directiva para esa entidad de servicio. El banco elige asignar una identidad administrada a App1, pero la importación la hace el proveedor de recursos, no la identidad de la app.",
+    "why": {
+     "B": "La identidad administrada de App1 no es la que importa el certificado.",
+     "C": "Cambiar a RBAC no es lo primero ni es obligatorio.",
+     "D": "User1 ya es propietario; el que necesita acceso es App Service."
+    }
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 13,
+   "text": "You have an Azure subscription.\n\nYou plan to deploy the resources shown in the following table.\n\n[Imagen 1]\n\nYou need to create a single Azure Resource Manager (ARM) template that will be used to deploy the resources.\n\nWhich resource should be added to the dependsOn section for VM1?",
+   "images": [
+    "https://img.examtopics.com/az-104/image767.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "VNET1"
+    },
+    {
+     "key": "B",
+     "text": "NIC1"
+    },
+    {
+     "key": "C",
+     "text": "IP1"
+    },
+    {
+     "key": "D",
+     "text": "NSG1"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "La VM necesita que exista su interfaz de red, así que NIC1 va en dependsOn de VM1. La NIC ya depende de la red, la IP y el NSG.",
+    "why": {
+     "A": "VNET1 es una dependencia de la NIC, no directa de la VM.",
+     "C": "IP1 es una dependencia de la NIC.",
+     "D": "NSG1 es una dependencia de la NIC o de la subred."
+    }
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 14,
+   "text": "You have an Azure subscription named Sub1.\nYou plan to deploy a multi-tiered application that will contain the tiers shown in the following table.\n[Imagen 1]\n\nYou need to recommend a networking solution to meet the following requirements:\n• Ensure that communication between the web servers and the business logic tier spreads equally across the virtual machines.\n• Protect the web servers from SQL injection attacks.\nWhich Azure resource should you recommend for each requirement? To answer, select the appropriate options in the answer area.\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://www.examtopics.com/assets/media/exam-media/04223/0034700001.png"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "Ensure that communication between the web servers and the business logic tier spreads equally across the virtual machines:",
+     "options": [
+      {
+       "key": "A",
+       "text": "an application gateway that uses the Standard tier"
+      },
+      {
+       "key": "B",
+       "text": "an application gateway that uses the WAF tier"
+      },
+      {
+       "key": "C",
+       "text": "an internal load balancer"
+      },
+      {
+       "key": "D",
+       "text": "a network security group (NSG)"
+      },
+      {
+       "key": "E",
+       "text": "a public load balancer"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "Protect the web servers from SQL injection attacks:",
+     "options": [
+      {
+       "key": "A",
+       "text": "an application gateway that uses the Standard tier"
+      },
+      {
+       "key": "B",
+       "text": "an application gateway that uses the WAF tier"
+      },
+      {
+       "key": "C",
+       "text": "an internal load balancer"
+      },
+      {
+       "key": "D",
+       "text": "a network security group (NSG)"
+      },
+      {
+       "key": "E",
+       "text": "a public load balancer"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:C",
+    "2:B"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:C",
+     "2:B"
+    ],
+    "note": "El nivel de lógica de negocio no es accesible desde Internet, así que se reparte con un equilibrador interno. La protección contra inyección SQL la da el firewall de aplicaciones web (WAF) de Application Gateway."
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 15,
+   "text": "You have an Azure subscription. The subscription contains virtual machines that run Windows Server 2016 and are configured as shown in the following table.\n[Imagen 1]\n\nYou create a public Azure DNS zone named adatum.com and a private Azure DNS zone named contoso.com.\nYou create a virtual network link for contoso.com as shown in the following exhibit.\n[Imagen 2]\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://www.examtopics.com/assets/media/exam-media/04223/0036000001.png",
+    "https://www.examtopics.com/assets/media/exam-media/04223/0036100001.jpg"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "When VM1 starts, a record for VM1 is added to the contoso.com DNS zone.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "When VM2 starts, a record for VM2 is added to the contoso.com DNS zone.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    },
+    {
+     "key": "3",
+     "label": "When VM3 starts, a record for VM3 is added to the adatum.com DNS zone.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:A",
+    "2:A",
+    "3:B"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:A",
+     "2:A",
+     "3:B"
+    ],
+    "note": "El vínculo de contoso.com con VNET2 tiene el registro automático activado, así que todas las VM de VNET2 se registran en contoso.com, sin importar el sufijo DNS de Windows. adatum.com es una zona pública y no admite registro automático."
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 16,
+   "text": "You have an Azure subscription that contains a storage account named storage1.\n\nYou need to allow access to storage1 from selected networks and your home office. The solution must minimize administrative effort.\n\nWhat should you do first for storage1?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Add a private endpoint."
+    },
+    {
+     "key": "B",
+     "text": "Modify the Public network access settings."
+    },
+    {
+     "key": "C",
+     "text": "Select Internet routing."
+    },
+    {
+     "key": "D",
+     "text": "Modify the Access Control (IAM) settings."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Desde Public network access se elige Enabled from selected virtual networks and IP addresses, y ahí se añaden las redes y la IP de casa.",
+    "why": {
+     "A": "Un punto de conexión privado no da acceso desde casa y es más trabajo.",
+     "C": "Internet routing cambia el enrutamiento, no el acceso.",
+     "D": "IAM controla permisos, no el acceso de red."
+    }
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 17,
+   "text": "You plan to deploy route-based Site-to-Site VPN connections between several on-premises locations and an Azure virtual network.\nWhich tunneling protocol should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "IKEv1"
+    },
+    {
+     "key": "B",
+     "text": "PPTP"
+    },
+    {
+     "key": "C",
+     "text": "IKEv2"
+    },
+    {
+     "key": "D",
+     "text": "L2TP"
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Las VPN de sitio a sitio basadas en rutas con varios sitios usan IKEv2.",
+    "why": {
+     "A": "IKEv1 solo se admite en ciertos casos y no en multisitio basado en rutas.",
+     "B": "PPTP no se usa en VPN de sitio a sitio de Azure.",
+     "D": "L2TP no se usa en VPN de sitio a sitio de Azure."
+    }
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 18,
+   "text": "You have an Azure subscription that contains the resources shown in the following table.\n\n[Imagen 1]\n\nYou configure Azure Site Recovery to replicate VM1 between the US East and West US regions.\n\nYou perform a test failover of VM1 and specify VNET2 as the target virtual network.\n\nWhen the test version of VM1 is created, to which subnet will the virtual machine be connected?",
+   "images": [
+    "https://img.examtopics.com/az-104/image608.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "TestSubnet1"
+    },
+    {
+     "key": "B",
+     "text": "DemoSubnet1"
+    },
+    {
+     "key": "C",
+     "text": "RecoverySubnetA"
+    },
+    {
+     "key": "D",
+     "text": "RecoverySubnetB"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "En la conmutación de prueba, Site Recovery usa una subred con el mismo nombre que la de origen si existe. Como en VNET2 no hay Subnet2, elige la primera subred por orden alfabético, DemoSubnet1.",
+    "why": {
+     "A": "Coincidir en el rango de direcciones no cuenta; se usa el nombre o el orden alfabético.",
+     "C": "RecoverySubnetA va después de DemoSubnet1 alfabéticamente.",
+     "D": "RecoverySubnetB va después de DemoSubnet1 alfabéticamente."
+    }
+   },
+   "topic": "Supervisión y copias de seguridad"
+  },
+  {
+   "n": 19,
+   "text": "You have five Azure virtual machines that run Windows Server 2016. The virtual machines are configured as web servers.\n\nYou have an Azure load balancer named LB1 that provides load balancing services for the virtual machines.\n\nYou need to ensure that visitors are serviced by the same web server for each request.\n\nWhat should you configure?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Protocol to UDP"
+    },
+    {
+     "key": "B",
+     "text": "Session persistence to None"
+    },
+    {
+     "key": "C",
+     "text": "Floating IP (direct server return) to Disabled"
+    },
+    {
+     "key": "D",
+     "text": "Session persistence to Client IP"
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "La persistencia de sesión por IP del cliente envía cada visitante al mismo servidor.",
+    "why": {
+     "A": "UDP no da afinidad.",
+     "B": "Sin persistencia, cada solicitud puede ir a otro servidor.",
+     "C": "La IP flotante no da afinidad de sesión."
+    }
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 20,
+   "text": "You have an Azure subscription that contains the virtual networks shown in the following table.\n\n[Imagen 1]\n\nYou have the peering options shown in the following exhibit.\n\n[Imagen 2]\n\nYou need to design a communication strategy for the resources on the virtual networks.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.\n\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://img.examtopics.com/az-104/image845.png",
+    "https://img.examtopics.com/az-104/image846.png"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "Peering 1-2 is a possible configuration.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "Peering 1-3 is a possible configuration.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    },
+    {
+     "key": "3",
+     "label": "Peering 3-2 is a possible configuration.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:B",
+    "2:B",
+    "3:B"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:B",
+     "2:B",
+     "3:B"
+    ],
+    "note": "Cada red está en una nube distinta (Azure Government, pública y China). El emparejamiento solo funciona dentro de la misma nube, así que ninguno es posible."
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 21,
+   "text": "You have an Azure subscription that contains 20 virtual machines, a network security group (NSG) named NSG1, and two virtual networks named VNET1 and VNET2 that are peered.\n\nYou plan to deploy an Azure Bastion Basic SKU host named Bastion1 to VNET1.\n\nYou need to configure NSG1 to allow inbound access to the virtual machines via Bastion1.\n\nWhich port should you configure for the inbound security rule?",
+   "options": [
+    {
+     "key": "A",
+     "text": "22"
+    },
+    {
+     "key": "B",
+     "text": "443"
+    },
+    {
+     "key": "C",
+     "text": "389"
+    },
+    {
+     "key": "D",
+     "text": "8080"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": false,
+    "answer": [
+     "A"
+    ],
+    "note": "Creo que es la A. Bastion llega a las VM por su IP privada en los puertos 3389 (RDP) o 22 (SSH), y NSG1 protege las VM, así que es 22 lo que hay que permitir. El 443 es el puerto que entra a la subred de Bastion desde Internet, no a las VM.",
+    "why": {
+     "B": "443 es el tráfico de entrada al propio Bastion, no a las VM.",
+     "C": "389 es LDAP.",
+     "D": "8080 no lo usa Bastion."
+    }
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 22,
+   "text": "Your network contains an on-premises Active Directory Domain Services (AD DS) domain named contoso.com. The domain contains the servers shown in the following table.\n\n[Imagen 1]\n\nYou plan to migrate contoso.com to Azure.\n\nYou create an Azure virtual network named VNET1 that has the following settings:\n\n• Address space: 10.0.0.0/16\n• Subnet:\no Name: Subnet1\no IPv4: 10.0.1.0/24\n\nYou need to move DC1 to VNET1. The solution must ensure that the member servers in contoso.com can resolve AD DS DNS names.\n\nHow should you configure DC1? To answer, select the appropriate options in the answer area.\n\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://img.examtopics.com/az-104/image609.png"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "IP address",
+     "options": [
+      {
+       "key": "A",
+       "text": "Obtain an IP address automatically"
+      },
+      {
+       "key": "B",
+       "text": "Use 10.0.1.3"
+      },
+      {
+       "key": "C",
+       "text": "Use 10.0.2.1"
+      },
+      {
+       "key": "D",
+       "text": "Use 192.168.2.1"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "Name resolution",
+     "options": [
+      {
+       "key": "A",
+       "text": "Configure VNET1 to use a custom DNS server"
+      },
+      {
+       "key": "B",
+       "text": "Configure VNET1 to use the default Azure-provided DNS server"
+      },
+      {
+       "key": "C",
+       "text": "Create an Azure Private DNS zone named contoso.com"
+      },
+      {
+       "key": "D",
+       "text": "Create an Azure public DNS zone named contoso.com"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:B",
+    "2:C"
+   ],
+   "nota": {
+    "agrees": false,
+    "answer": [
+     "1:A",
+     "2:A"
+    ],
+    "note": "Creo que el banco se equivoca en las dos. Azure reserva las primeras cuatro direcciones de cada subred (10.0.1.0 a 10.0.1.3), así que 10.0.1.3 no se puede usar; en Azure la VM obtiene la IP por DHCP y se fija como estática en la NIC. Para resolver los nombres de AD DS (registros SRV), la red tiene que usar DC1 como servidor DNS personalizado; una zona privada no contiene esos registros."
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 23,
+   "text": "You have five Azure virtual machines that run Windows Server 2016. The virtual machines are configured as web servers.\n\nYou have an Azure load balancer named LB1 that provides load balancing services for the virtual machines.\n\nYou need to ensure that visitors are serviced by the same web server for each request.\n\nWhat should you configure?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Session persistence to None"
+    },
+    {
+     "key": "B",
+     "text": "a health probe"
+    },
+    {
+     "key": "C",
+     "text": "Session persistence to Client IP"
+    },
+    {
+     "key": "D",
+     "text": "Idle Time-out (minutes) to 20"
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "La persistencia de sesión por IP del cliente envía cada visitante al mismo servidor.",
+    "why": {
+     "A": "Sin persistencia, cada solicitud puede ir a otro servidor.",
+     "B": "El sondeo de estado comprueba los servidores, pero no da afinidad.",
+     "D": "El tiempo de espera no da afinidad."
+    }
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 24,
+   "text": "You have an Azure subscription that contains the virtual networks shown in the following table.\n\n[Imagen 1]\n\nYou need to deploy an Azure firewall named AF1 to RG1 in the West US Azure region.\n\nTo which virtual networks can you deploy AF1?",
+   "images": [
+    "https://img.examtopics.com/az-104/image612.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "VNET1, VNET2, VNET3, and VNET4"
+    },
+    {
+     "key": "B",
+     "text": "VNET1 and VNET2 only"
+    },
+    {
+     "key": "C",
+     "text": "VNET1 only"
+    },
+    {
+     "key": "D",
+     "text": "VNET1, VNET2, and VNET4 only"
+    },
+    {
+     "key": "E",
+     "text": "VNET1 and VNET4 only"
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "El firewall tiene que estar en la misma región y en el mismo grupo de recursos que la red virtual; solo VNET1 está en West US y RG1.",
+    "why": {
+     "A": "VNET2 y VNET3 están en otra región y VNET4 en otro grupo.",
+     "B": "VNET2 está en Central US.",
+     "D": "VNET2 está en otra región y VNET4 en otro grupo.",
+     "E": "VNET4 está en RG2."
+    }
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 25,
+   "text": "You have an Azure subscription that contains the resources in the following table.\n[Imagen 1]\n\nTo which subnets can you apply NSG1?",
+   "images": [
+    "https://www.examtopics.com/assets/media/exam-media/04223/0036300001.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "the subnets on VNet1 only"
+    },
+    {
+     "key": "B",
+     "text": "the subnets on VNet2 and VNet3 only"
+    },
+    {
+     "key": "C",
+     "text": "the subnets on VNet2 only"
+    },
+    {
+     "key": "D",
+     "text": "the subnets on VNet3 only"
+    },
+    {
+     "key": "E",
+     "text": "the subnets on VNet1, VNet2, and VNet3"
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Un NSG solo se puede asociar a subredes de su misma región. NSG1 está en East US, igual que VNet3.",
+    "why": {
+     "A": "VNet1 está en West US.",
+     "B": "VNet2 está en West US.",
+     "C": "VNet2 está en West US.",
+     "E": "VNet1 y VNet2 están en West US."
+    }
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 26,
+   "text": "You have an on-premises network.\n\nYou have an Azure subscription that contains three virtual networks named VNET1. VNET2. and VNET3. The virtual networks are peered and connected to the on-premises network. The subscription contains the virtual machines shown in the following table.\n\n[Imagen 1]\n\nYou need to monitor connectivity between the virtual machines and the on-premises network by using Connection Monitor.\n\nWhat is the minimum number of connection monitors you should deploy?",
+   "images": [
+    "https://img.examtopics.com/az-104/image613.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "1"
+    },
+    {
+     "key": "B",
+     "text": "2"
+    },
+    {
+     "key": "C",
+     "text": "3"
+    },
+    {
+     "key": "D",
+     "text": "4"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Un monitor de conexión trabaja por región, y las VM están en West US y Central US, así que hacen falta dos.",
+    "why": {
+     "A": "Un solo monitor no cubre dos regiones.",
+     "C": "Tres es más del mínimo.",
+     "D": "Cuatro es más del mínimo."
+    }
+   },
+   "topic": "Supervisión y copias de seguridad"
+  },
+  {
+   "n": 27,
+   "text": "You plan to deploy the following Azure Resource Manager (ARM) template.\n\n[Imagen 1]\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.\n\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://img.examtopics.com/az-104/image614.png"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "LB1 will be connected to a subnet named VNET1/netname",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "LB1 can be deployed only to the resource group that contains VNET1",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    },
+    {
+     "key": "3",
+     "label": "The value of the sku variable can be provided as a parameter when the template is deployed from a command prompt",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:B",
+    "2:B",
+    "3:B"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:B",
+     "2:B",
+     "3:B"
+    ],
+    "note": "La subred es la de la variable netname, APP1, dentro de VNET1, no una llamada netname. El equilibrador puede ir en otro grupo, porque la red se referencia por su ID. Y sku es una variable, no un parámetro, así que no se puede pasar al desplegar."
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 28,
+   "text": "You have an Azure subscription that contains a storage account. The account stores website data.\n\nYou need to ensure that inbound user traffic uses the Microsoft point-of-presence (POP) closest to the user's location.\n\nWhat should you configure?",
+   "options": [
+    {
+     "key": "A",
+     "text": "private endpoints"
+    },
+    {
+     "key": "B",
+     "text": "Azure Firewall rules"
+    },
+    {
+     "key": "C",
+     "text": "Routing preference"
+    },
+    {
+     "key": "D",
+     "text": "load balancing"
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "La preferencia de enrutamiento Microsoft network hace que el tráfico entre en la red de Microsoft por el POP más cercano al usuario.",
+    "why": {
+     "A": "Un punto de conexión privado es para acceso desde redes virtuales.",
+     "B": "Las reglas de firewall no cambian el enrutamiento.",
+     "D": "El equilibrio de carga no decide el POP de entrada."
+    }
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 29,
+   "text": "You have two Azure virtual machines named VM1 and VM2 that run Windows Server. The virtual machines are in a subnet named Subnet1. Subnet1 is in a virtual network named VNet1.\n\nYou need to prevent VM1 from accessing VM2 on port 3389.\n\nWhat should you do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Create a network security group (NSG) that has an outbound security rule to deny destination port 3389 and apply the NSG to the network interface of VM1."
+    },
+    {
+     "key": "B",
+     "text": "Configure Azure Bastion in VNet1."
+    },
+    {
+     "key": "C",
+     "text": "Create a network security group (NSG) that has an outbound security rule to deny source port 3389 and apply the NSG to Subnet1."
+    },
+    {
+     "key": "D",
+     "text": "Create a network security group (NSG) that has an inbound security rule to deny source port 3389 and apply the NSG to Subnet1."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Una regla de salida que deniega el puerto de destino 3389, en el NSG de la NIC de VM1, bloquea solo lo que sale de VM1 hacia RDP.",
+    "why": {
+     "B": "Bastion no bloquea tráfico entre VM.",
+     "C": "Hay que filtrar por puerto de destino, no de origen.",
+     "D": "Hay que filtrar por puerto de destino, no de origen."
+    }
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 30,
+   "text": "You have an Azure subscription that contains the resources shown in the following table.\n\n[Imagen 1]\n\nYou need to manage outbound traffic from VNET1 by using Firewall1.\n\nWhat should you do first?",
+   "images": [
+    "https://img.examtopics.com/az-104/image617.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "Configure the Hybrid Connection Manager."
+    },
+    {
+     "key": "B",
+     "text": "Upgrade ASP1 to the Premium SKU."
+    },
+    {
+     "key": "C",
+     "text": "Create a route table."
+    },
+    {
+     "key": "D",
+     "text": "Create an Azure Network Watcher."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Para que el tráfico de VNET1 pase por Firewall1, primero hay que crear una tabla de rutas con una ruta por defecto hacia el firewall.",
+    "why": {
+     "A": "Hybrid Connection Manager es para conexiones híbridas de App Service.",
+     "B": "Subir el plan no dirige el tráfico al firewall.",
+     "D": "Network Watcher no enruta tráfico."
+    }
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 31,
+   "text": "You have an Azure subscription that contains the resources shown in the following table.\n\n[Imagen 1]\n\nAll the resources connect to a virtual network named VNet1.\n\nYou plan to deploy an Azure Bastion host named Bastion1 to VNet1.\n\nWhich resources can be protected by using Bastion1?",
+   "images": [
+    "https://img.examtopics.com/az-104/image645.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "VM1 only"
+    },
+    {
+     "key": "B",
+     "text": "contoso.com only"
+    },
+    {
+     "key": "C",
+     "text": "App1 and contoso.com only"
+    },
+    {
+     "key": "D",
+     "text": "VM1 and contoso.com only"
+    },
+    {
+     "key": "E",
+     "text": "VM1, App1, and contoso.com"
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Bastion da acceso RDP o SSH a máquinas virtuales; ni las aplicaciones web ni el dominio de Azure AD DS se administran a través de Bastion.",
+    "why": {
+     "B": "El dominio administrado no se protege con Bastion.",
+     "C": "Ni App1 ni el dominio se protegen con Bastion.",
+     "D": "El dominio no se protege con Bastion.",
+     "E": "Solo VM1 puede usar Bastion."
+    }
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 32,
+   "text": "You have an Azure subscription that contains 10 virtual machines and the resources shown in the following table.\n\n[Imagen 1]\n\nYou need to ensure that Bastion1 can support 100 concurrent SSH users. The solution must minimize administrative effort.\n\nWhat should you do first?",
+   "images": [
+    "https://img.examtopics.com/az-104/image654.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "Resize the subnet of Bastion1"
+    },
+    {
+     "key": "B",
+     "text": "Configure host scaling."
+    },
+    {
+     "key": "C",
+     "text": "Create a network security group (NSG)"
+    },
+    {
+     "key": "D",
+     "text": "Upgrade Bastion1 to the Standard SKU"
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "El escalado de hosts para atender más sesiones requiere el SKU Standard, así que primero hay que actualizar Bastion1.",
+    "why": {
+     "A": "La subred /26 ya es suficiente.",
+     "B": "El escalado de hosts no está disponible en Basic.",
+     "C": "Un NSG no aumenta las sesiones."
+    }
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 33,
+   "text": "You have a Windows 11 device named Device and an Azure subscription that contains the resources shown in the following table.\n\n[Imagen 1]\n\nDevice1 has Azure PowerShell and Azure Command-Line Interface (CLI) installed.\n\nFrom Device1, you need to establish a Remote Desktop connection to VM1.\n\nWhich three actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
+   "images": [
+    "https://img.examtopics.com/az-104/image663.png"
+   ],
+   "type": "order",
+   "options": [
+    {
+     "key": "A",
+     "text": "From Azure CLI on Device1, run az network bastion rdp."
+    },
+    {
+     "key": "B",
+     "text": "From Bastion1, enable Kerberos authentication."
+    },
+    {
+     "key": "C",
+     "text": "From VM1, enable just-in-time (JIT) VM access."
+    },
+    {
+     "key": "D",
+     "text": "From Bastion1, select Native Client Support."
+    },
+    {
+     "key": "E",
+     "text": "On Device1, run mstsc.exe."
+    },
+    {
+     "key": "F",
+     "text": "Upgrade Bastion1 to the Standard SKU."
+    }
+   ],
+   "correct": [
+    "F",
+    "D",
+    "A"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "F",
+     "D",
+     "A"
+    ],
+    "note": "El cliente nativo requiere Bastion Standard. Se actualiza el SKU, se activa Native Client Support y desde la CLI de Device1 se ejecuta az network bastion rdp, que abre la sesión de escritorio remoto."
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 34,
+   "text": "You have an Azure subscription that has the public IP addresses shown in the following table.\n\n[Imagen 1]\n\nYou plan to deploy an Azure Bastion Basic SKU host named Bastion1.\n\nWhich IP addresses can you use?",
+   "images": [
+    "https://img.examtopics.com/az-104/image678.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "IP1 only"
+    },
+    {
+     "key": "B",
+     "text": "IP1 and IP2 only"
+    },
+    {
+     "key": "C",
+     "text": "IP3, IP4, and IP5 only"
+    },
+    {
+     "key": "D",
+     "text": "IP1, IP2, IP4, and IP5 only"
+    },
+    {
+     "key": "E",
+     "text": "IP1, IP2, IP3, IP4, and IP5"
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Bastion necesita una IP pública IPv4 Standard, estática y regional. Solo IP1 cumple.",
+    "why": {
+     "B": "IP2 es de nivel global.",
+     "C": "IP3 a IP5 son Basic.",
+     "D": "IP2 es global, e IP4 e IP5 son Basic.",
+     "E": "Solo IP1 cumple los requisitos."
+    }
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 35,
+   "text": "You have two Azure subscriptions named Sub1 and Sub2.\n\nSub1 contains a virtual machine named VM1 and a storage account named storage1.\n\nVM1 is associated to the resources shown in the following table.\n\n[Imagen 1]\n\nYou need to move VM1 to Sub2.\n\nWhich resources should you move to Sub2?",
+   "images": [
+    "https://img.examtopics.com/az-104/image679.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "VM1, Disk1, and NetInt1 only"
+    },
+    {
+     "key": "B",
+     "text": "VM1, Disk1, and VNet1 only"
+    },
+    {
+     "key": "C",
+     "text": "VM1, Disk1, and storage1 only"
+    },
+    {
+     "key": "D",
+     "text": "VM1, Disk1, NetInt1, and VNet1"
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Al mover una VM entre suscripciones hay que moverla con sus recursos dependientes: el disco, la NIC y la red virtual a la que está conectada.",
+    "why": {
+     "A": "La red virtual también tiene que moverse.",
+     "B": "La NIC también tiene que moverse.",
+     "C": "storage1 no depende de VM1 y faltan la NIC y la red."
+    }
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 36,
+   "text": "You have an Azure subscription.\n\nYou create a routing table named RT1.\n\nYou need to add a route to RT1 that specifies the next hop IP address.\n\nWhich next hop type should you select?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Internet"
+    },
+    {
+     "key": "B",
+     "text": "Virtual network gateway"
+    },
+    {
+     "key": "C",
+     "text": "Virtual network"
+    },
+    {
+     "key": "D",
+     "text": "Virtual appliance"
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "El tipo de próximo salto Virtual appliance es el único que pide una dirección IP.",
+    "why": {
+     "A": "Internet no lleva IP de próximo salto.",
+     "B": "Virtual network gateway no lleva IP de próximo salto.",
+     "C": "Virtual network no lleva IP de próximo salto."
+    }
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 37,
+   "text": "You have two Azure subscriptions named Sub1 and Sub2 that are linked to separate Microsoft Entra tenants.\n\n[Imagen 1]\n\nYou have the virtual networks shown in the following table.\n\nWhich virtual networks can you peer with VNet1?",
+   "images": [
+    "https://img.examtopics.com/az-104/image844.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "VNet2 only"
+    },
+    {
+     "key": "B",
+     "text": "VNet2 and VNet3 only"
+    },
+    {
+     "key": "C",
+     "text": "VNet2 and VNet4 only"
+    },
+    {
+     "key": "D",
+     "text": "VNet2, VNet3, and VNet4 only"
+    },
+    {
+     "key": "E",
+     "text": "VNet2, VNet3, VNet4, and VNet5"
+    }
+   ],
+   "correct": [
+    "E"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "E"
+    ],
+    "note": "El emparejamiento funciona entre regiones (global) y entre suscripciones de distintos inquilinos, así que VNet1 puede emparejarse con todas.",
+    "why": {
+     "A": "Las demás redes también se pueden emparejar.",
+     "B": "VNet4 y VNet5 también se pueden emparejar aunque estén en otro inquilino.",
+     "C": "VNet3 y VNet5 también se pueden emparejar.",
+     "D": "VNet5 también se puede emparejar."
+    }
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 38,
+   "text": "You have an Azure subscription that contains a Recovery Services vault named Vault1.\n\nYou need to enable multi-user authorization (MAU) for Vault1.\n\nWhich resource should you create first?",
+   "options": [
+    {
+     "key": "A",
+     "text": "an administrative unit"
+    },
+    {
+     "key": "B",
+     "text": "a managed identity"
+    },
+    {
+     "key": "C",
+     "text": "a resource guard"
+    },
+    {
+     "key": "D",
+     "text": "a custom Azure role"
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "La autorización multiusuario de un almacén de Recovery Services se basa en un Resource Guard, que hay que crear primero.",
+    "why": {
+     "A": "Una unidad administrativa es de Entra ID y no protege el almacén.",
+     "B": "Una identidad administrada no habilita MUA.",
+     "D": "Un rol personalizado no habilita MUA."
+    }
+   },
+   "topic": "Supervisión y copias de seguridad"
+  },
+  {
+   "n": 39,
+   "series": "s510702",
+   "text": "You have an app named App1 that is installed on two Azure virtual machines named VM1 and VM2. Connections to App1 are managed by using an Azure Load Balancer.\n\nThe effective network security configurations for VM2 are shown in the following exhibit.\n\n[Imagen 1]\n\nYou discover that connections to App1 from 131.107.100.50 over TCP port 443 fail.\n\nYou verify that the Load Balancer rules are configured correctly.\n\nYou need to ensure that connections to App1 can be established successfully from 131.107.100.50 over TCP port 443.\n\nSolution: You create an inbound security rule that allows any traffic from the AzureLoadBalancer source and has a priority of 150.\n\nDoes this meet the goal?",
+   "images": [
+    "https://img.examtopics.com/az-104/image688.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "Yes"
+    },
+    {
+     "key": "B",
+     "text": "No"
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "La regla 200 deniega el puerto 443 desde cualquier origen, incluidos los sondeos de estado del equilibrador. Sin sondeos, el equilibrador da por caída la VM. Permitir AzureLoadBalancer con prioridad 150 deja pasar los sondeos."
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 40,
+   "text": "You have an Azure subscription that contains the resources shown in the following table.\n\n[Imagen 1]\n\nYou create a route table named RT1 in the East US Azure region.\n\nTo which resources can you associate RT1?",
+   "images": [
+    "https://img.examtopics.com/az-104/image843.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "VNet1 only"
+    },
+    {
+     "key": "B",
+     "text": "Subnet1 only"
+    },
+    {
+     "key": "C",
+     "text": "VNet1 and NIC1 only"
+    },
+    {
+     "key": "D",
+     "text": "Subnet1 and NIC1 only"
+    },
+    {
+     "key": "E",
+     "text": "VNet1, Subnet1, and NIC1"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Una tabla de rutas se asocia a subredes de su misma región; no se asocia a redes enteras ni a NIC.",
+    "why": {
+     "A": "Una tabla de rutas no se asocia a una red virtual.",
+     "C": "No se asocia a redes virtuales ni a NIC.",
+     "D": "No se asocia a NIC.",
+     "E": "Solo se asocia a subredes."
+    }
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 41,
+   "text": "You create an Azure VM named VM1 that runs Windows Server 2019.\n\nVM1 is configured as shown in the exhibit. (Click the Exhibit tab.)\n\n[Imagen 1]\n\nYou need to enable Desired State Configuration for VM1.\n\nWhat should you do first?",
+   "images": [
+    "https://img.examtopics.com/az-104/image690.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "Connect to VM1."
+    },
+    {
+     "key": "B",
+     "text": "Start VM1."
+    },
+    {
+     "key": "C",
+     "text": "Capture a snapshot of VM1."
+    },
+    {
+     "key": "D",
+     "text": "Configure a DNS name for VM1."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "VM1 está detenida (desasignada), y la extensión DSC solo se instala con la VM en marcha, así que primero hay que iniciarla.",
+    "why": {
+     "A": "No se puede conectar a una VM apagada.",
+     "C": "Una instantánea no habilita DSC.",
+     "D": "El nombre DNS no es necesario para DSC."
+    }
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 42,
+   "text": "You have an Azure subscription that contains the virtual networks shown in the following table.\n\n[Imagen 1]\n\nThe subnets have the IP address spaces shown in the following table.\n\n[Imagen 2]\n\nYou plan to create a container app named contapp1 in the East US Azure region.\n\nYou need to create a container app environment named con-env1 that meets the following requirements:\n\n• Uses its own virtual network.\n• Uses its own subnet.\n• Is connected to the smallest possible subnet.\n\nTo which virtual networks can you connect con-env1, and which subnet mask should you use? To answer, select the appropriate options in the answer area.\n\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://img.examtopics.com/az-104/image728.png",
+    "https://img.examtopics.com/az-104/image729.png"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "Virtual network:",
+     "options": [
+      {
+       "key": "A",
+       "text": "VNet1 only"
+      },
+      {
+       "key": "B",
+       "text": "VNet2 only"
+      },
+      {
+       "key": "C",
+       "text": "VNet3 only"
+      },
+      {
+       "key": "D",
+       "text": "VNet1 or VNet2 only"
+      },
+      {
+       "key": "E",
+       "text": "VNet2 or VNet3 only"
+      },
+      {
+       "key": "F",
+       "text": "VNet1 or VNet3 only"
+      },
+      {
+       "key": "G",
+       "text": "VNet1, VNet2, or VNet3"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "Subnet mask:",
+     "options": [
+      {
+       "key": "A",
+       "text": "/16"
+      },
+      {
+       "key": "B",
+       "text": "/23"
+      },
+      {
+       "key": "C",
+       "text": "/24"
+      },
+      {
+       "key": "D",
+       "text": "/26"
+      },
+      {
+       "key": "E",
+       "text": "/28"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:C",
+    "2:B"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:C",
+     "2:B"
+    ],
+    "note": "Un entorno de Container Apps de solo consumo necesita una subred propia de al menos /23. VNet1 (/23) ya tiene ocupada la mitad con Subnet1 y VNet2 está entera repartida en dos /17; solo VNet3 tiene espacio libre."
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 43,
+   "text": "You have an Azure subscription that contains the virtual networks shown in the following table.\n\n[Imagen 1]\n\nAll the virtual networks are peered. Each virtual network contains nine virtual machines.\n\nYou need to configure secure RDP connections to the virtual machines by using Azure Bastion.\n\nWhat is the minimum number of Bastion hosts required?",
+   "images": [
+    "https://img.examtopics.com/az-104/image732.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "1"
+    },
+    {
+     "key": "B",
+     "text": "3"
+    },
+    {
+     "key": "C",
+     "text": "9"
+    },
+    {
+     "key": "D",
+     "text": "10"
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Bastion funciona a través de redes emparejadas, también entre regiones, así que con un solo host se llega a todas las VM.",
+    "why": {
+     "B": "No hace falta uno por región si las redes están emparejadas.",
+     "C": "No hace falta uno por red.",
+     "D": "No hace falta uno por red."
+    }
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 44,
+   "text": "You have an Azure subscription that contains the virtual networks shown in the following table.\n\n[Imagen 1]\n\nThe subscription contains the virtual machines shown in the following table.\n\n[Imagen 2]\n\nEach virtual machine contains only a private IP address.\n\nYou create an Azure bastion for VNet1 as shown in the following exhibit.\n\n[Imagen 3]\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.\n\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://img.examtopics.com/az-104/image733.png",
+    "https://img.examtopics.com/az-104/image734.png",
+    "https://img.examtopics.com/az-104/image735.png"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "The Remote Desktop Connection client (mstsc.exe) can be used to connect to VM1 through Bastion1.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "The Azure portal can use SSH to connect to VM2 through Bastion1.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    },
+    {
+     "key": "3",
+     "label": "The Azure portal can be used to connect to VM3 through Bastion1.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:B",
+    "2:A",
+    "3:B"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:B",
+     "2:A",
+     "3:B"
+    ],
+    "note": "Bastion1 es Basic y el cliente nativo (mstsc) requiere Standard. VM2 está en VNet2, emparejada con VNet1, así que se le llega por SSH desde el portal. VNet3 no está emparejada con VNet1 y el emparejamiento no es transitivo."
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 45,
+   "text": "You have an Azure subscription that contains the virtual networks shown in the following table.\n\n[Imagen 1]\n\nThe subscription contains the subnets shown in the following table.\n\n[Imagen 2]\n\nThe subscription contains the storage accounts shown in the following table.\n\n[Imagen 3]\n\nYou create a service endpoint policy named Policy1 in the South Central US Azure region to allow connectivity to all the storage accounts in the subscription.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.\n\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://img.examtopics.com/az-104/image738.png",
+    "https://img.examtopics.com/az-104/image739.png",
+    "https://img.examtopics.com/az-104/image740.png"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "Policy1 can be applied to Subnet3.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "Only storage1 and storage2 can be accessed from VNet2.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    },
+    {
+     "key": "3",
+     "label": "Only storage2 can be accessed from VNet3.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:A",
+    "2:B",
+    "3:B"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:A",
+     "2:B",
+     "3:B"
+    ],
+    "note": "Una directiva de punto de conexión de servicio se aplica a subredes de su misma región: Subnet3 está en South Central US. VNet2 no tiene directiva, así que llega a todas las cuentas. En VNet3 la directiva permite todas las cuentas de la suscripción, así que no se limita a storage2."
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 46,
+   "text": "You have an Azure virtual network named VNet1 that contains the following settings:\n\n• IPv4 address space: 172.16.10.0/24\n• Subnet name: Subnet1\n• Subnet address range: 172.16.10.0/25\n\nWhat is the maximum number of virtual machines that can connect to Subnet1?",
+   "options": [
+    {
+     "key": "A",
+     "text": "24"
+    },
+    {
+     "key": "B",
+     "text": "25"
+    },
+    {
+     "key": "C",
+     "text": "123"
+    },
+    {
+     "key": "D",
+     "text": "128"
+    },
+    {
+     "key": "E",
+     "text": "251"
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Un /25 tiene 128 direcciones y Azure reserva cinco en cada subred, así que quedan 123.",
+    "why": {
+     "A": "24 no corresponde a ningún cálculo válido.",
+     "B": "25 no corresponde a ningún cálculo válido.",
+     "D": "Hay que restar las cinco direcciones reservadas.",
+     "E": "251 sería un /24, no un /25."
+    }
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 47,
+   "text": "You have an Azure web app named webapp1.\nYou have a virtual network named VNET1 and an Azure virtual machine named VM1 that hosts a MySQL database. VM1 connects to VNET1.\nYou need to ensure that webapp1 can access the data hosted on VM1.\nWhat should you do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Deploy an internal load balancer"
+    },
+    {
+     "key": "B",
+     "text": "Peer VNET1 to another virtual network"
+    },
+    {
+     "key": "C",
+     "text": "Connect webapp1 to VNET1"
+    },
+    {
+     "key": "D",
+     "text": "Deploy an Azure Application Gateway"
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "La integración con red virtual de App Service conecta webapp1 a VNET1 para que llegue a la IP privada de VM1.",
+    "why": {
+     "A": "Un equilibrador interno no da acceso a la app.",
+     "B": "Emparejar con otra red no conecta la app.",
+     "D": "Application Gateway gestiona tráfico entrante, no la salida de la app."
+    }
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 48,
+   "text": "You have an Azure subscription that contains a resource group named RG1 and a virtual network named VNet1.\n\nYou plan to create an Azure container instance named container1.\n\nYou need to be able to configure DNS name label scope reuse for container1.\n\nWhat should you configure for container1?",
+   "options": [
+    {
+     "key": "A",
+     "text": "the private networking type"
+    },
+    {
+     "key": "B",
+     "text": "the public networking type"
+    },
+    {
+     "key": "C",
+     "text": "a new subnet on VNet1"
+    },
+    {
+     "key": "D",
+     "text": "a confidential SKU"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "La reutilización del ámbito de la etiqueta DNS solo existe con IP pública, así que hay que elegir el tipo de red público.",
+    "why": {
+     "A": "Con red privada no hay etiqueta DNS pública.",
+     "C": "Una subred es para red privada.",
+     "D": "El SKU confidencial no tiene relación con la etiqueta DNS."
+    }
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 49,
+   "text": "You have the Azure virtual machines shown in the following table.\n\n[Imagen 1]\n\nVNET1, VNET2, and VNET3 are peered.\n\nVM4 has a DNS server that is authoritative for a zone named contoso.com and contains the records shown in the following table.\n\n[Imagen 2]\n\nThe virtual networks are configured to use the DNS servers shown in the following table.\n\n[Imagen 3]\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.\n\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://img.examtopics.com/az-104/image743.png",
+    "https://img.examtopics.com/az-104/image744.png",
+    "https://img.examtopics.com/az-104/image745.png"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "From VM1, server1.contoso.com resolves to 131.107.3.3.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "From VM2, server1.contoso.com resolves to 131.107.3.3.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    },
+    {
+     "key": "3",
+     "label": "From VM3, server2.contoso.com resolves to 131.107.2.4.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:B",
+    "2:A",
+    "3:B"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:B",
+     "2:A",
+     "3:B"
+    ],
+    "note": "VNET1 usa el DNS de Azure, que no conoce la zona de VM4. VNET2 usa VM4 (192.168.0.5) a través del emparejamiento, así que resuelve server1. server2 resuelve a 131.107.3.4, no a 131.107.2.4."
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 50,
+   "text": "You have an Azure subscription that contains a resource group named RG1.\n\nYou plan to create an Azure Resource Manager (ARM) template to deploy a new virtual machine named VM1. VM1 must support the capture of performance data.\n\nYou need to specify resource dependencies for the ARM template.\n\nIn which order should you deploy the resources? To answer, move all resources from the list of resources to the answer area and arrange them in the correct order.",
+   "type": "order",
+   "options": [
+    {
+     "key": "A",
+     "text": "virtual machine"
+    },
+    {
+     "key": "B",
+     "text": "Azure Monitor extension"
+    },
+    {
+     "key": "C",
+     "text": "network interface"
+    },
+    {
+     "key": "D",
+     "text": "virtual network"
+    }
+   ],
+   "correct": [
+    "D",
+    "C",
+    "A",
+    "B"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D",
+     "C",
+     "A",
+     "B"
+    ],
+    "note": "Cada recurso depende del anterior: la NIC necesita la red, la VM necesita la NIC y la extensión de Azure Monitor necesita la VM."
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 51,
+   "text": "You have an Azure subscription that contains the virtual networks shown in the following table.\n\n[Imagen 1]\n\nThe subscription contains the virtual machines shown in the following table.\n\n[Imagen 2]\n\nAll the virtual machines have only private IP addresses.\n\nYou deploy an Azure Bastion host named Bastion1 to VNet1.\n\nTo which virtual machines can you connect through Bastion1?",
+   "images": [
+    "https://img.examtopics.com/az-104/image750.png",
+    "https://img.examtopics.com/az-104/image751.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "VM1 only"
+    },
+    {
+     "key": "B",
+     "text": "VM1 and VM2 only"
+    },
+    {
+     "key": "C",
+     "text": "VM1 and VM3 only"
+    },
+    {
+     "key": "D",
+     "text": "VM1, VM2, and VM3"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Bastion1 llega a VNet1 y a las redes emparejadas directamente con ella (VNet2). VNet3 solo está emparejada con VNet2, y el emparejamiento no es transitivo.",
+    "why": {
+     "A": "VM2 también está accesible por el emparejamiento.",
+     "C": "VM3 no está en una red emparejada con VNet1.",
+     "D": "VM3 no está en una red emparejada con VNet1."
+    }
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 52,
+   "text": "You have an Azure subscription.\n\nYou plan to migrate 50 virtual machines from VMware vSphere to the subscription.\n\nYou create a Recovery Services vault.\n\nWhat should you do next?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Configure an extended network."
+    },
+    {
+     "key": "B",
+     "text": "Create a recovery plan."
+    },
+    {
+     "key": "C",
+     "text": "Deploy an Open Virtualization Application (OVA) template to vSphere."
+    },
+    {
+     "key": "D",
+     "text": "Configure a virtual network."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Según el banco, tras crear el almacén hay que preparar la red virtual de Azure a la que se conectarán las VM migradas.",
+    "why": {
+     "A": "Una red extendida no es necesaria.",
+     "B": "El plan de recuperación se crea al final.",
+     "C": "La plantilla OVA del servidor de configuración se despliega después de preparar Azure."
+    }
+   },
+   "topic": "Supervisión y copias de seguridad"
+  },
+  {
+   "n": 53,
+   "text": "You have an Azure subscription that contains the virtual networks shown in the following table.\n\n[Imagen 1]\n\nEach virtual network has 50 connected virtual machines.\n\nYou need to implement Azure Bastion. The solution must meet the fallowing requirements:\n\n• Support host scaling.\n• Support uploading and downloading files.\n• Support the virtual machines on both VNet1 and VNet2.\n• Minimize the number of addresses on the Azure Bastion subnet.\n\nHow should you configure Azure Bastion? To answer, select the options in the answer area.\n\nNOTE: Each correct answer is worth one point.",
+   "images": [
+    "https://img.examtopics.com/az-104/image791.png"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "Subnet size:",
+     "options": [
+      {
+       "key": "A",
+       "text": "/24"
+      },
+      {
+       "key": "B",
+       "text": "/26"
+      },
+      {
+       "key": "C",
+       "text": "/28"
+      },
+      {
+       "key": "D",
+       "text": "/29"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "Public IP:",
+     "options": [
+      {
+       "key": "A",
+       "text": "Basic SKU with a dynamic allocation"
+      },
+      {
+       "key": "B",
+       "text": "Basic SKU with a static allocation"
+      },
+      {
+       "key": "C",
+       "text": "Standard SKU with a static allocation"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:B",
+    "2:C"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:B",
+     "2:C"
+    ],
+    "note": "El escalado de hosts y la transferencia de archivos requieren Bastion Standard, y su subred mínima es /26. Bastion siempre usa una IP pública Standard estática."
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 54,
+   "text": "You have an Azure subscription that contains the virtual networks shown in the following table.\n\n[Imagen 1]\n\nYou need to ensure that all the traffic between VNet1 and VNet2 traverses the Microsoft backbone network.\n\nWhat should you configure?",
+   "images": [
+    "https://img.examtopics.com/az-104/image816.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "a private endpoint"
+    },
+    {
+     "key": "B",
+     "text": "peering"
+    },
+    {
+     "key": "C",
+     "text": "Express Route"
+    },
+    {
+     "key": "D",
+     "text": "a route table"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "El emparejamiento (global) hace que el tráfico entre las dos redes vaya por la red troncal de Microsoft.",
+    "why": {
+     "A": "Un punto de conexión privado es para servicios PaaS.",
+     "C": "ExpressRoute conecta redes locales, no dos redes de Azure.",
+     "D": "Una tabla de rutas no crea conectividad entre redes."
+    }
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 55,
+   "text": "You have an Azure subscription that contains two peered virtual networks named VNet1 and VNet2. VNet1 has a VPN gateway that uses static routing,\n\nThe on-premises network has a VPN connection that uses the VPN gateway of VNet1.\n\nYou need to configure access for users on the on-premises network to connect to a virtual machine on VNet2. The solution must minimize costs.\n\nWhich type of connectivity should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Azure Firewall with a private IP address"
+    },
+    {
+     "key": "B",
+     "text": "service chaining and user-defined routes (UDRs)"
+    },
+    {
+     "key": "C",
+     "text": "Azure Application Gateway"
+    },
+    {
+     "key": "D",
+     "text": "ExpressRoute circuits to VNet2"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Con encadenamiento de servicios y rutas definidas por el usuario, el tráfico local llega a VNet2 a través de VNet1 sin desplegar más servicios, que es lo más barato.",
+    "why": {
+     "A": "Azure Firewall tiene un coste alto.",
+     "C": "Application Gateway no resuelve la conectividad.",
+     "D": "ExpressRoute es mucho más caro."
+    }
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 56,
+   "text": "You have the Azure virtual networks shown in the following table.\n\n[Imagen 1]\n\nWhich virtual networks can you peer with VNet1?",
+   "images": [
+    "https://img.examtopics.com/az-104/image817.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "VNet2, VNet3, and VNet4"
+    },
+    {
+     "key": "B",
+     "text": "VNet2 only"
+    },
+    {
+     "key": "C",
+     "text": "VNet3 and VNet4 only"
+    },
+    {
+     "key": "D",
+     "text": "VNet2 and VNet3 only"
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "No se pueden emparejar redes con espacios de direcciones superpuestos. VNet2 se solapa con VNet1; VNet3 y VNet4 no, y el emparejamiento global funciona entre regiones.",
+    "why": {
+     "A": "VNet2 se solapa con VNet1.",
+     "B": "VNet2 se solapa con VNet1.",
+     "D": "VNet2 se solapa con VNet1."
+    }
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 57,
+   "text": "You have an Azure subscription that contains two peered virtual networks named VNet1 and VNet2.\n\nYou have a Network Virtual Appliance (NVA) named NetVA1.\n\nYou need to ensure that the traffic from VNet1 to VNet2 is inspected by using NetVA1.\n\nWhat should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "a local network gateway"
+    },
+    {
+     "key": "B",
+     "text": "a route table that has custom routes"
+    },
+    {
+     "key": "C",
+     "text": "a service endpoint"
+    },
+    {
+     "key": "D",
+     "text": "IP address reservations"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Una tabla de rutas con una ruta personalizada cuyo próximo salto es NetVA1 obliga a que el tráfico hacia VNet2 pase por el dispositivo.",
+    "why": {
+     "A": "Una puerta de enlace de red local es para VPN.",
+     "C": "Un punto de conexión de servicio es para servicios PaaS.",
+     "D": "Reservar IP no cambia el enrutamiento."
+    }
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 58,
+   "text": "You have an Azure subscription.\n\nYou are creating a new Azure container instance that will have the following settings:\n\n• Container name: cont1\n• SKU: Standard\n• OS type: Windows\n• Networking type: Public\n• Memory (GiB): 2.5\n• Number of CPU cores: 2\n\nYou discover that the Private setting for Networking type is unavailable.\n\nYou need to ensure that cont1 can be configured to use private networking.\n\nWhich setting should you change?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Memory (GiB)"
+    },
+    {
+     "key": "B",
+     "text": "Networking type"
+    },
+    {
+     "key": "C",
+     "text": "Number of CPU cores"
+    },
+    {
+     "key": "D",
+     "text": "OS type"
+    },
+    {
+     "key": "E",
+     "text": "SKU"
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "La red privada (despliegue en una red virtual) solo está disponible para contenedores Linux, así que hay que cambiar el tipo de sistema operativo.",
+    "why": {
+     "A": "La memoria no afecta al tipo de red.",
+     "B": "El tipo de red es justo lo que no se puede elegir mientras el sistema sea Windows.",
+     "C": "El número de CPU no afecta al tipo de red.",
+     "E": "El SKU no habilita la red privada para Windows."
+    }
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 59,
+   "text": "You have five Azure virtual machines that run Windows Server 2016. The virtual machines are configured as web servers.\nYou have an Azure load balancer named LB1 that provides load balancing services for the virtual machines.\nYou need to ensure that visitors are serviced by the same web server for each request.\nWhat should you configure?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Floating IP (direct server return) to Disabled"
+    },
+    {
+     "key": "B",
+     "text": "Session persistence to None"
+    },
+    {
+     "key": "C",
+     "text": "Floating IP (direct server return) to Enabled"
+    },
+    {
+     "key": "D",
+     "text": "Session persistence to Client IP"
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "La persistencia de sesión por IP del cliente envía cada visitante al mismo servidor.",
+    "why": {
+     "A": "La IP flotante no da afinidad de sesión.",
+     "B": "Sin persistencia, cada solicitud puede ir a otro servidor.",
+     "C": "La IP flotante no da afinidad de sesión."
+    }
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 60,
+   "series": "sad3c4a",
+   "text": "You have an Azure subscription that contains the following resources:\n• A virtual network that has a subnet named Subnet1\n• Two network security groups (NSGs) named NSG-VM1 and NSG-Subnet1\n• A virtual machine named VM1 that has the required Windows Server configurations to allow Remote Desktop connections\nNSG-Subnet1 has the default inbound security rules only.\nNSG-VM1 has the default inbound security rules and the following custom inbound security rule:\n• Priority: 100\n• Source: Any\n• Source port range: *\n• Destination: *\n• Destination port range: 3389\n• Protocol: UDP\n• Action: Allow\nVM1 has a public IP address and is connected to Subnet1. NSG-VM1 is associated to the network interface of VM1. NSG-Subnet1 is associated to Subnet1.\nYou need to be able to establish Remote Desktop connections from the internet to VM1.\nSolution: You add an inbound security rule to NSG-Subnet1 that allows connections from the Any source to the *destination for port range 3389 and uses the TCP\nprotocol. You remove NSG-VM1 from the network interface of VM1.\nDoes this meet the goal?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Yes"
+    },
+    {
+     "key": "B",
+     "text": "No"
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Con la regla TCP 3389 en NSG-Subnet1 y sin el NSG de la NIC (que solo permitía UDP), el tráfico RDP entra a VM1."
+   },
+   "topic": "Redes"
+  }
+ ]
+}
