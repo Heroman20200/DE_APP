@@ -26,9 +26,9 @@ window.CERT = {
   code: 'AZ-104',
   badge: 'AZ',
   icon: 'icon.svg',
-  // el examen de ejemplo ocupaba antes el 1: se borra una vez ese progreso para que no se mezcle con el Examen 1 real
-  resetOnce: {flag: 'sample-was-1', ids: [1]},
-  totalExams: 8,
+  // los exámenes se redistribuyeron: se borra el progreso anterior a esta fecha (una sola vez, acordado)
+  resetOnce: {flag: 'redistribucion-1', ids: [1,2,3,4,5,6,7,8,9,10], at: 1796420516153, repaso: true},
+  totalExams: 10,
   storageKey: 'az104-progress-v1',
   apselKey: 'az104-apsel',
   collection: 'progress_az104',

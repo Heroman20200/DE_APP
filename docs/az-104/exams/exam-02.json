@@ -5,148 +5,486 @@
  "questions": [
   {
    "n": 1,
-   "text": "You have an Azure Active Directory (Azure AD) tenant named contosocloud.onmicrosoft.com.\nYour company has a public DNS zone for contoso.com.\nYou add contoso.com as a custom domain name to Azure AD.\nYou need to ensure that Azure can verify the domain name.\nWhich type of DNS record should you create?",
+   "text": "Your company has an Azure subscription.\nYou need to deploy a number of Azure virtual machines (VMs) using Azure Resource Manager (ARM) templates. You have been informed that the VMs will be\nincluded in a single availability set.\nYou are required to make sure that the ARM template you configure allows for as many VMs as possible to remain accessible in the event of fabric failure or\nmaintenance.\nWhich of the following is the value that you should configure for the platformFaultDomainCount property?",
    "options": [
     {
      "key": "A",
-     "text": "MX"
+     "text": "10"
     },
     {
      "key": "B",
-     "text": "NSEC"
+     "text": "30"
     },
     {
      "key": "C",
-     "text": "PTR"
+     "text": "Min Value"
     },
     {
      "key": "D",
-     "text": "RRSIG"
+     "text": "Max Value"
     }
    ],
    "correct": [
-    "A"
+    "D"
    ],
    "multi": false,
    "nota": {
     "agrees": true,
     "answer": [
-     "A"
+     "D"
     ],
-    "note": "Para verificar un dominio personalizado, Entra ID da un registro TXT o MX con un valor concreto que hay que crear en la zona DNS pública. De las opciones, solo MX sirve.",
+    "note": "Para que sigan accesibles el mayor número de VMs ante un fallo de hardware, conviene repartirlas en el máximo de dominios de error que admita la región (normalmente 2 o 3).",
     "why": {
-     "B": "NSEC es un registro de DNSSEC, no sirve para verificar dominios.",
-     "C": "PTR es para resolución inversa.",
-     "D": "RRSIG es una firma de DNSSEC."
-    }
-   },
-   "topic": "Identidades y gobierno"
-  },
-  {
-   "n": 2,
-   "series": "sd20f27",
-   "text": "You have an Azure Directory (Azure AD) tenant named Adatum and an Azure Subscription named Subscription1. Adatum contains a group named Developers.\nSubscription1 contains a resource group named Dev.\nYou need to provide the Developers group with the ability to create Azure logic apps in the Dev resource group.\nSolution: On Subscription1, you assign the DevTest Labs User role to the Developers group.\nDoes this meet the goal?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Yes"
-    },
-    {
-     "key": "B",
-     "text": "No"
-    }
-   ],
-   "correct": [
-    "B"
-   ],
-   "multi": false,
-   "nota": {
-    "agrees": true,
-    "answer": [
-     "B"
-    ],
-    "note": "No. DevTest Labs User sirve para usar máquinas en un laboratorio de DevTest Labs, no para crear aplicaciones lógicas."
-   },
-   "topic": "Identidades y gobierno"
-  },
-  {
-   "n": 3,
-   "series": "sd20f27",
-   "text": "You have an Azure Directory (Azure AD) tenant named Adatum and an Azure Subscription named Subscription1. Adatum contains a group named Developers.\nSubscription1 contains a resource group named Dev.\nYou need to provide the Developers group with the ability to create Azure logic apps in the Dev resource group.\nSolution: On Subscription1, you assign the Logic App Operator role to the Developers group.\nDoes this meet the goal?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Yes"
-    },
-    {
-     "key": "B",
-     "text": "No"
-    }
-   ],
-   "correct": [
-    "B"
-   ],
-   "multi": false,
-   "nota": {
-    "agrees": true,
-    "answer": [
-     "B"
-    ],
-    "note": "No. Logic App Operator solo permite leer, habilitar y deshabilitar aplicaciones lógicas existentes, no crearlas."
-   },
-   "topic": "Identidades y gobierno"
-  },
-  {
-   "n": 4,
-   "text": "You have an Azure subscription that contains an Azure Active Directory (Azure AD) tenant named contoso.com and an Azure Kubernetes Service (AKS) cluster\nnamed AKS1.\nAn administrator reports that she is unable to grant access to AKS1 to the users in contoso.com.\nYou need to ensure that access to AKS1 can be granted to the contoso.com users.\nWhat should you do first?",
-   "options": [
-    {
-     "key": "A",
-     "text": "From contoso.com, modify the Organization relationships settings."
-    },
-    {
-     "key": "B",
-     "text": "From contoso.com, create an OAuth 2.0 authorization endpoint."
-    },
-    {
-     "key": "C",
-     "text": "Recreate AKS1."
-    },
-    {
-     "key": "D",
-     "text": "From AKS1, create a namespace."
-    }
-   ],
-   "correct": [
-    "B"
-   ],
-   "multi": false,
-   "nota": {
-    "agrees": true,
-    "answer": [
-     "B"
-    ],
-    "note": "El banco toma como paso previo crear un punto de conexión de autorización OAuth 2.0 en el inquilino, que es lo que necesita la integración de AKS con Azure AD para dar acceso a los usuarios. Es una pregunta antigua: hoy se usa la integración administrada de Entra ID en AKS.",
-    "why": {
-     "A": "Las relaciones de organización son para colaborar con otras organizaciones, no para AKS.",
-     "C": "Recrear el clúster no es lo primero que hay que hacer.",
-     "D": "Un espacio de nombres organiza recursos dentro del clúster; no da acceso a usuarios del inquilino."
+     "A": "10 no es un valor válido: el máximo de dominios de error es 3.",
+     "B": "30 tampoco es válido para dominios de error.",
+     "C": "El mínimo (1) metería todas las VMs en el mismo dominio de error."
     }
    },
    "topic": "Proceso"
   },
   {
-   "n": 5,
-   "series": "sd20f27",
-   "text": "You have an Azure Directory (Azure AD) tenant named Adatum and an Azure Subscription named Subscription1. Adatum contains a group named Developers.\nSubscription1 contains a resource group named Dev.\nYou need to provide the Developers group with the ability to create Azure logic apps in the Dev resource group.\nSolution: On Dev, you assign the Contributor role to the Developers group.\nDoes this meet the goal?",
+   "n": 2,
+   "text": "You have an Azure Storage account named storage1 that uses Azure Blob storage and Azure File storage.\nYou need to use AzCopy to copy data to the blob storage and file storage in storage1.\nWhich authentication method should you use for each type of storage? To answer, select the appropriate options in the answer area.\nNOTE: Each correct selection is worth one point.",
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "Blob storage:",
+     "options": [
+      {
+       "key": "A",
+       "text": "Azure Active Directory (Azure AD) only"
+      },
+      {
+       "key": "B",
+       "text": "Shared access signatures (SAS) only"
+      },
+      {
+       "key": "C",
+       "text": "Access keys and shared access signatures (SAS) only"
+      },
+      {
+       "key": "D",
+       "text": "Azure Active Directory (Azure AD) and shared access signatures (SAS) only"
+      },
+      {
+       "key": "E",
+       "text": "Azure Active Directory (Azure AD), access keys, and shared access signatures (SAS)"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "File storage:",
+     "options": [
+      {
+       "key": "A",
+       "text": "Azure Active Directory (Azure AD) only"
+      },
+      {
+       "key": "B",
+       "text": "Shared access signatures (SAS) only"
+      },
+      {
+       "key": "C",
+       "text": "Access keys and shared access signatures (SAS) only"
+      },
+      {
+       "key": "D",
+       "text": "Azure Active Directory (Azure AD) and shared access signatures (SAS) only"
+      },
+      {
+       "key": "E",
+       "text": "Azure Active Directory (Azure AD), access keys, and shared access signatures (SAS)"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:D",
+    "2:B"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:D",
+     "2:B"
+    ],
+    "note": "AzCopy se autentica con Azure AD o con un token SAS; no acepta claves de acceso. Para blobs valen los dos. Para archivos, según el banco, solo SAS (versiones recientes de AzCopy ya admiten también Azure AD con archivos)."
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 3,
+   "text": "You have the Azure virtual machines shown in the following table.\n[Imagen 1]\n\nA DNS service is installed on VM1.\nYou configure the DNS servers settings for each virtual network as shown in the following exhibit.\n[Imagen 2]\n\nYou need to ensure that all the virtual machines can resolve DNS names by using the DNS service on VM1.\nWhat should you do?",
+   "images": [
+    "https://www.examtopics.com/assets/media/exam-media/04223/0040300001.png",
+    "https://www.examtopics.com/assets/media/exam-media/04223/0040400001.png"
+   ],
    "options": [
     {
      "key": "A",
-     "text": "Yes"
+     "text": "Configure a conditional forwarder on VM1"
     },
     {
      "key": "B",
-     "text": "No"
+     "text": "Add service endpoints on VNET1"
+    },
+    {
+     "key": "C",
+     "text": "Add service endpoints on VNET2 and VNET3"
+    },
+    {
+     "key": "D",
+     "text": "Configure peering between VNET1, VNET2, and VNET3"
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Las VM de VNET2 y VNET3 usan 10.1.0.4 (VM1, en VNET1) como DNS, pero no tienen conexión con VNET1. Emparejar las redes les permite llegar al servidor DNS.",
+    "why": {
+     "A": "Un reenviador condicional no resuelve la falta de conectividad.",
+     "B": "Los puntos de conexión de servicio son para servicios PaaS.",
+     "C": "Los puntos de conexión de servicio son para servicios PaaS."
+    }
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 4,
+   "text": "You have an Azure subscription named Subscription1. Subscription1 contains the resources in the following table.\n[Imagen 1]\nVNet1 is in RG1. VNet2 is in RG2. There is no connectivity between VNet1 and VNet2.\nAn administrator named Admin1 creates an Azure virtual machine named VM1 in RG1. VM1 uses a disk named Disk1 and connects to VNet1. Admin1 then\ninstalls a custom application in VM1.\nYou need to move the custom application to VNet2. The solution must minimize administrative effort.\nWhich two actions should you perform? To answer, select the appropriate options in the answer area.\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://winitexam.com/static/microsoft/AZ-104_images/AZ-104_231Q_1.png"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "First action:",
+     "options": [
+      {
+       "key": "A",
+       "text": "Create a network interface in RG2."
+      },
+      {
+       "key": "B",
+       "text": "Detach a network interface."
+      },
+      {
+       "key": "C",
+       "text": "Delete VM1."
+      },
+      {
+       "key": "D",
+       "text": "Move a network interface to RG2."
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "Second action:",
+     "options": [
+      {
+       "key": "A",
+       "text": "Attach a network interface."
+      },
+      {
+       "key": "B",
+       "text": "Create a network interface in RG2."
+      },
+      {
+       "key": "C",
+       "text": "Create a new virtual machine."
+      },
+      {
+       "key": "D",
+       "text": "Move VM1 to RG2."
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:C",
+    "2:C"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:C",
+     "2:C"
+    ],
+    "note": "La red de una VM no se puede cambiar a otra red virtual. Se borra VM1 conservando Disk1 y se crea una VM nueva conectada a VNet2 a partir de ese disco, con la aplicación ya instalada."
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 5,
+   "text": "Your company has a Microsoft Azure subscription.\nThe company has datacenters in Los Angeles and New York.\nYou are configuring the two datacenters as geo-clustered sites for site resiliency.\nYou need to recommend an Azure storage redundancy option.\nYou have the following data storage requirements:\n• Data must be stored on multiple nodes.\n• Data must be stored on nodes in separate geographic locations.\n• Data can be read from the secondary location as well as from the primary location.\nWhich of the following Azure stored redundancy options should you recommend?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Geo-redundant storage"
+    },
+    {
+     "key": "B",
+     "text": "Read-only geo-redundant storage"
+    },
+    {
+     "key": "C",
+     "text": "Zone-redundant storage"
+    },
+    {
+     "key": "D",
+     "text": "Locally redundant storage"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Pide copias en varios nodos, en otra ubicación geográfica y lectura también desde la secundaria: eso es RA-GRS (geo-redundante con acceso de lectura).",
+    "why": {
+     "A": "GRS replica a otra región, pero la secundaria no se puede leer salvo que haya conmutación por error.",
+     "C": "ZRS replica entre zonas de una misma región, no en ubicaciones geográficas separadas.",
+     "D": "LRS guarda las tres copias en un solo centro de datos."
+    }
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 6,
+   "text": "You create a virtual machine scale set named Scale1. Scale1 is configured as shown in the following exhibit.\n[Imagen 1]\n\nUse the drop-down menus to select the answer choice that completes each statement based on the information presented in the graphic.\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://www.examtopics.com/assets/media/exam-media/04223/0024000001.png"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "If Scale1 is utilized at 85 percent for six minutes after it is deployed, Scale1 will be running [answer choice].",
+     "options": [
+      {
+       "key": "A",
+       "text": "2 virtual machines"
+      },
+      {
+       "key": "B",
+       "text": "4 virtual machines"
+      },
+      {
+       "key": "C",
+       "text": "6 virtual machines"
+      },
+      {
+       "key": "D",
+       "text": "10 virtual machines"
+      },
+      {
+       "key": "E",
+       "text": "20 virtual machines"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "If Scale1 is first utilized at 25 percent for six minutes after it is deployed, and then utilized at 50 percent for six minutes, Scale1 will be running [answer choice].",
+     "options": [
+      {
+       "key": "A",
+       "text": "2 virtual machines"
+      },
+      {
+       "key": "B",
+       "text": "4 virtual machines"
+      },
+      {
+       "key": "C",
+       "text": "6 virtual machines"
+      },
+      {
+       "key": "D",
+       "text": "8 virtual machines"
+      },
+      {
+       "key": "E",
+       "text": "10 virtual machines"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:C",
+    "2:A"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:C",
+     "2:A"
+    ],
+    "note": "Empieza con 4. Por encima del 80 % durante 5 minutos suma 2, así que quedan 6. Por debajo del 30 % resta 4, pero el mínimo es 2, así que baja a 2; al 50 % no se cumple ninguna regla y se queda en 2."
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 7,
+   "text": "You have the App Service plan shown in the following exhibit.\n[Imagen 1]\nThe scale-in settings for the App Service plan are configured as shown in the following exhibit.\n[Imagen 2]\nThe scale out rule is configured with the same duration and cool down tile as the scale in rule.\nUse the drop-down menus to select the answer choice that completes each statement based on the information presented in the graphic.\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://winitexam.com/static/microsoft/AZ-104_images/AZ-104_280Q_1.jpg",
+    "https://winitexam.com/static/microsoft/AZ-104_images/AZ-104_280Q_2.jpg"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "If after deployment CPU usage is 70 percent for one hour and then reaches 90 percent for five minutes, at that time the total number of instances will be [answer choice].",
+     "options": [
+      {
+       "key": "A",
+       "text": "1"
+      },
+      {
+       "key": "B",
+       "text": "2"
+      },
+      {
+       "key": "C",
+       "text": "3"
+      },
+      {
+       "key": "D",
+       "text": "4"
+      },
+      {
+       "key": "E",
+       "text": "5"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "If after deployment the CPU maintains constant usage of 90 percent for one hour, and then the average CPU usage is below 25 percent for nine minutes, at that point the number of instances will be [answer choice].",
+     "options": [
+      {
+       "key": "A",
+       "text": "1"
+      },
+      {
+       "key": "B",
+       "text": "2"
+      },
+      {
+       "key": "C",
+       "text": "3"
+      },
+      {
+       "key": "D",
+       "text": "4"
+      },
+      {
+       "key": "E",
+       "text": "5"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:E",
+    "2:C"
+   ],
+   "nota": {
+    "agrees": false,
+    "answer": [
+     "1:B",
+     "2:D"
+    ],
+    "note": "El banco marca 5 y 3. Con el 70 % no salta ninguna regla, así que sigue 1 instancia; cinco minutos al 90 % disparan una sola ampliación (+1), y quedan 2. Una hora al 90 % lleva al máximo de 5. Por debajo del 30 % la regla quita 1 tras 5 minutos y luego espera 5 minutos de enfriamiento, así que en nueve minutos solo reduce una vez: 4."
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 8,
+   "text": "You have an Azure subscription that contains a storage account named storage1.\n\nYou plan to use conditions when assigning role-based access control (RBAC) roles to storage1.\n\nWhich storage1 services support conditions when assigning roles?",
+   "options": [
+    {
+     "key": "A",
+     "text": "containers only"
+    },
+    {
+     "key": "B",
+     "text": "file shares only"
+    },
+    {
+     "key": "C",
+     "text": "tables only"
+    },
+    {
+     "key": "D",
+     "text": "queues only"
+    },
+    {
+     "key": "E",
+     "text": "containers and queues only"
+    },
+    {
+     "key": "F",
+     "text": "files shares and tables only"
+    }
+   ],
+   "correct": [
+    "E"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "E"
+    ],
+    "note": "Las condiciones en asignaciones de roles (ABAC) de Azure Storage solo están disponibles para blobs (contenedores) y colas. Archivos y tablas no las admiten.",
+    "why": {
+     "A": "Las colas también admiten condiciones.",
+     "B": "Los recursos compartidos de archivos no admiten condiciones.",
+     "C": "Las tablas no admiten condiciones.",
+     "D": "Los contenedores también admiten condiciones.",
+     "F": "Ni archivos ni tablas admiten condiciones."
+    }
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 9,
+   "text": "You have an Azure subscription that contains a virtual network named VNET1. VNET1 contains the subnets shown in the following table.\n[Imagen 1]\nEach virtual machine uses a static IP address.\nYou need to create network security groups (NSGs) to meet following requirements:\n• Allow web requests from the internet to VM3, VM4, VM5, and VM6.\n• Allow all connections between VM1 and VM2.\n• Allow Remote Desktop connections to VM1.\n• Prevent all other network traffic to VNET1.\nWhat is the minimum number of NSGs you should create?",
+   "images": [
+    "https://winitexam.com/static/microsoft/AZ-104_images/AZ-104_347Q.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "1"
+    },
+    {
+     "key": "B",
+     "text": "3"
+    },
+    {
+     "key": "C",
+     "text": "4"
+    },
+    {
+     "key": "D",
+     "text": "12"
     }
    ],
    "correct": [
@@ -158,12 +496,701 @@
     "answer": [
      "A"
     ],
-    "note": "Sí. Contributor en el grupo de recursos Dev permite crear cualquier recurso en él, incluidas las aplicaciones lógicas."
+    "note": "Un NSG se puede asociar a varias subredes y NIC a la vez, así que con uno solo que tenga todas las reglas (web hacia VM3 a VM6, todo entre VM1 y VM2, RDP a VM1 y denegar lo demás) basta.",
+    "why": {
+     "B": "Tres NSG funcionarían, pero no es el mínimo.",
+     "C": "Cuatro, uno por subred, es más de lo necesario.",
+     "D": "Uno por VM tampoco hace falta."
+    }
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 10,
+   "text": "You have an Azure App Service web app named app1.\n\nYou configure autoscaling as shown in following exhibit.\n\n[Imagen 1]\n\nYou configure the autoscale rule criteria as shown in the following exhibit.\n\n[Imagen 2]\n\nUse the drop-down menus to select the answer choice that answers each question based on the information presented in the graphic.\n\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://img.examtopics.com/az-104/image604.png",
+    "https://img.examtopics.com/az-104/image605.png"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "After CPU usage has reached 80 percent for 15 minutes, [answer choice] will be running.",
+     "options": [
+      {
+       "key": "A",
+       "text": "1 instance"
+      },
+      {
+       "key": "B",
+       "text": "2 instances"
+      },
+      {
+       "key": "C",
+       "text": "3 instances"
+      },
+      {
+       "key": "D",
+       "text": "4 instances"
+      },
+      {
+       "key": "E",
+       "text": "5 instances"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "Once the first scale-out instance is created, the minimum time before an additional instance is created will be [answer choice].",
+     "options": [
+      {
+       "key": "A",
+       "text": "1 minute"
+      },
+      {
+       "key": "B",
+       "text": "5 minutes"
+      },
+      {
+       "key": "C",
+       "text": "10 minutes"
+      },
+      {
+       "key": "D",
+       "text": "15 minutes"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:B",
+    "2:D"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:B",
+     "2:D"
+    ],
+    "note": "Se parte de 1 instancia. La regla necesita 10 minutos por encima del 70 % para añadir una, y después hay 5 minutos de enfriamiento, tras los que vuelve a evaluar otros 10 minutos. Por eso a los 15 minutos hay 2 instancias y entre una ampliación y la siguiente pasan como mínimo 15 minutos."
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 11,
+   "text": "You have an Azure Active Directory (Azure AD) tenant that contains three global administrators named Admin1, Admin2, and Admin3.\nThe tenant is associated to an Azure subscription. Access control for the subscription is configured as shown in the Access control exhibit. (Click the Access\nControl tab.)\n[Imagen 1]\nYou sign in to the Azure portal as Admin1 and configure the tenant as shown in the Tenant exhibit. (Click the Tenant tab.)\n[Imagen 2]\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://winitexam.com/static/microsoft/AZ-104_images/AZ-104_76Q_1.jpg",
+    "https://winitexam.com/static/microsoft/AZ-104_images/AZ-104_76Q_2.jpg"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "Admin1 can add Admin 2 as an owner of the subscription.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "Admin3 can add Admin 2 as an owner of the subscription.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    },
+    {
+     "key": "3",
+     "label": "Admin2 can create a resource group in the subscription.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:A",
+    "2:A",
+    "3:B"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:A",
+     "2:A",
+     "3:B"
+    ],
+    "note": "Admin1 activó \"Access management for Azure resources\", que le da User Access Administrator en la raíz, así que puede asignar roles en la suscripción. Admin3 es Owner de la suscripción y también puede. Admin2 es administrador global pero no tiene ningún rol de Azure, así que no puede crear grupos de recursos."
    },
    "topic": "Identidades y gobierno"
   },
   {
-   "n": 6,
+   "n": 12,
+   "text": "You have an Azure subscription that contains a resource group named RG1 and a virtual network named VNet1.\n\nYou plan to create an Azure container instance named container1.\n\nYou need to be able to configure DNS name label scope reuse for container1.\n\nWhat should you configure for container1?",
+   "options": [
+    {
+     "key": "A",
+     "text": "the private networking type"
+    },
+    {
+     "key": "B",
+     "text": "the public networking type"
+    },
+    {
+     "key": "C",
+     "text": "a new subnet on VNet1"
+    },
+    {
+     "key": "D",
+     "text": "a confidential SKU"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "La reutilización del ámbito de la etiqueta DNS solo existe con IP pública, así que hay que elegir el tipo de red público.",
+    "why": {
+     "A": "Con red privada no hay etiqueta DNS pública.",
+     "C": "Una subred es para red privada.",
+     "D": "El SKU confidencial no tiene relación con la etiqueta DNS."
+    }
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 13,
+   "series": "s185e63",
+   "text": "Your company's Azure subscription includes two Azure networks named VirtualNetworkA and VirtualNetworkB.\nVirtualNetworkA includes a VPN gateway that is configured to make use of static routing. Also, a site-to-site VPN connection exists between your company's on-\npremises network and VirtualNetworkA.\nYou have configured a point-to-site VPN connection to VirtualNetworkA from a workstation running Windows 10. After configuring virtual network peering between\nVirtualNetworkA and VirtualNetworkB, you confirm that you are able to access VirtualNetworkB from the company's on-premises network. However, you find that\nyou cannot establish a connection to VirtualNetworkB from the Windows 10 workstation.\nYou have to make sure that a connection to VirtualNetworkB can be established from the Windows 10 workstation.\nSolution: You choose the Allow gateway transit setting on VirtualNetworkB.\nDoes the solution meet the goal?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Yes"
+    },
+    {
+     "key": "B",
+     "text": "No"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "No. VirtualNetworkB no tiene puerta de enlace, así que no puede ofrecer tránsito; en B se activaría usar puertas de enlace remotas. Además el fallo está en el cliente P2S, que no tiene las rutas nuevas."
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 14,
+   "text": "You have an Azure virtual network named VNet1 that connects to your on-premises network by using a site-to-site VPN. VNet1 contains one subnet named\nSunet1.\nSubnet1 is associated to a network security group (NSG) named NSG1. Subnet1 contains a basic internal load balancer named ILB1. ILB1 has three Azure virtual\nmachines in the backend pool.\nYou need to collect data about the IP addresses that connects to ILB1. You must be able to run interactive queries from the Azure portal against the collected\ndata.\nWhat should you do? To answer, select the appropriate options in the answer area.\nNOTE: Each correct selection is worth one point.",
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "Resource to create:",
+     "options": [
+      {
+       "key": "A",
+       "text": "An Azure Event Grid"
+      },
+      {
+       "key": "B",
+       "text": "An Azure Log Analytics workspace"
+      },
+      {
+       "key": "C",
+       "text": "An Azure Storage account"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "Resource on which to enable diagnostics:",
+     "options": [
+      {
+       "key": "A",
+       "text": "ILB1"
+      },
+      {
+       "key": "B",
+       "text": "NSG1"
+      },
+      {
+       "key": "C",
+       "text": "The Azure virtual machines"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:B",
+    "2:B"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:B",
+     "2:B"
+    ],
+    "note": "Para consultas interactivas desde el portal hace falta un área de trabajo de Log Analytics. Un equilibrador Basic no ofrece registros de las IP de origen, pero los registros del NSG de la subred sí recogen qué direcciones llegan a las VM de ILB1."
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 15,
+   "text": "You have an Azure subscription that contains 10 virtual machines, a key vault named Vault1, and a network security group (NSG) named NSG1. All the resources are deployed to the East US Azure region.\n\nThe virtual machines are protected by using NSG1. NSG1 is configured to block all outbound traffic to the internet.\n\nYou need to ensure that the virtual machines can access Vault1. The solution must use the principle of least privilege and minimize administrative effort\n\nWhat should you configure as the destination of the outbound security rule for NSG1?",
+   "options": [
+    {
+     "key": "A",
+     "text": "an application security group"
+    },
+    {
+     "key": "B",
+     "text": "a service tag"
+    },
+    {
+     "key": "C",
+     "text": "an IP address range"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Una etiqueta de servicio (AzureKeyVault, o AzureKeyVault.EastUS) cubre las IPs de Key Vault y Microsoft la mantiene actualizada; es lo que menos trabajo da.",
+    "why": {
+     "A": "Un ASG agrupa tus propias VMs, no servicios de Azure.",
+     "C": "Un rango de IPs a mano hay que mantenerlo cuando cambien las direcciones."
+    }
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 16,
+   "text": "You have an Azure subscription that contains the vaults shown in the following table.\n\n[Imagen 1]\n\nYou deploy the virtual machines shown in the following table.\n\n[Imagen 2]\n\nYou have the backup policies shown in the following table.\n\n[Imagen 3]\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.\n\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://img.examtopics.com/az-104/image755.png",
+    "https://img.examtopics.com/az-104/image756.png",
+    "https://img.examtopics.com/az-104/image757.png"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "VM1 can be backed up by using Policy1.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "VM2 can be backed up by using Policy3.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    },
+    {
+     "key": "3",
+     "label": "VM2 can be backed up by using Policy2.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:A",
+    "2:B",
+    "3:A"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:A",
+     "2:B",
+     "3:A"
+    ],
+    "note": "Una directiva Standard admite VM con Azure Disk Encryption. Las VM con inicio seguro necesitan una directiva Enhanced, como Policy2. Policy3 está en un almacén de Azure Backup, que no hace copias de VM."
+   },
+   "topic": "Supervisión y copias de seguridad"
+  },
+  {
+   "n": 17,
+   "text": "You have a Microsoft Entra tenant.\n\nYou plan to perform a bulk import of users.\n\nYou need to ensure that imported user objects are added automatically as the members of a specific group based on each user's department. The solution must minimize administrative effort.\n\nWhich two actions should you perform? Each correct answer presents part of the solution.\n\nNOTE: Each correct selection is worth one point.",
+   "options": [
+    {
+     "key": "A",
+     "text": "Create groups that use the Assigned membership type."
+    },
+    {
+     "key": "B",
+     "text": "Create an Azure Resource Manager (ARM) template."
+    },
+    {
+     "key": "C",
+     "text": "Create groups that use the Dynamic User membership type."
+    },
+    {
+     "key": "D",
+     "text": "Write a PowerShell script that parses an import file."
+    },
+    {
+     "key": "E",
+     "text": "Create an XML file that contains user information and the appropriate attributes."
+    },
+    {
+     "key": "F",
+     "text": "Create a CSV file that contains user information and the appropriate attributes."
+    }
+   ],
+   "correct": [
+    "C",
+    "F"
+   ],
+   "multi": true,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C",
+     "F"
+    ],
+    "note": "Se crean grupos de tipo Usuario dinámico con una regla por departamento (user.department) y se importa un CSV con ese atributo; los usuarios entran solos en su grupo.",
+    "why": {
+     "A": "Con pertenencia asignada habría que añadir a cada usuario a mano.",
+     "B": "Una plantilla ARM no crea usuarios de Entra ID.",
+     "D": "Un script de PowerShell es más trabajo que los grupos dinámicos.",
+     "E": "La importación masiva del portal usa CSV, no XML."
+    }
+   },
+   "topic": "Identidades y gobierno"
+  },
+  {
+   "n": 18,
+   "text": "You have an Azure subscription that contains 20 virtual machines, a network security group (NSG) named NSG1, and two virtual networks named VNET1 and VNET2 that are peered.\n\nYou plan to deploy an Azure Bastion Basic SKU host named Bastion1 to VNET1.\n\nYou need to configure NSG1 to allow inbound access to the virtual machines via Bastion1.\n\nWhich port should you configure for the inbound security rule?",
+   "options": [
+    {
+     "key": "A",
+     "text": "22"
+    },
+    {
+     "key": "B",
+     "text": "443"
+    },
+    {
+     "key": "C",
+     "text": "389"
+    },
+    {
+     "key": "D",
+     "text": "8080"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": false,
+    "answer": [
+     "A"
+    ],
+    "note": "Creo que es la A. Bastion llega a las VM por su IP privada en los puertos 3389 (RDP) o 22 (SSH), y NSG1 protege las VM, así que es 22 lo que hay que permitir. El 443 es el puerto que entra a la subred de Bastion desde Internet, no a las VM.",
+    "why": {
+     "B": "443 es el tráfico de entrada al propio Bastion, no a las VM.",
+     "C": "389 es LDAP.",
+     "D": "8080 no lo usa Bastion."
+    }
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 19,
+   "text": "You have an on-premises file server named Server1 that runs Windows Server 2016.\nYou have an Azure subscription that contains an Azure file share.\nYou deploy an Azure File Sync Storage Sync Service, and you create a sync group.\nYou need to synchronize files from Server1 to Azure.\nWhich three actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the\ncorrect order.",
+   "type": "order",
+   "options": [
+    {
+     "key": "A",
+     "text": "Install the Azure File Sync agent on Server1"
+    },
+    {
+     "key": "B",
+     "text": "Create an Azure on-premises data gateway"
+    },
+    {
+     "key": "C",
+     "text": "Create a Recovery Services vault"
+    },
+    {
+     "key": "D",
+     "text": "Register Server1"
+    },
+    {
+     "key": "E",
+     "text": "Add a server endpoint"
+    },
+    {
+     "key": "F",
+     "text": "Install the DFS Replication server role on Server1"
+    }
+   ],
+   "correct": [
+    "A",
+    "D",
+    "E"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A",
+     "D",
+     "E"
+    ],
+    "note": "Con el servicio de sincronización y el grupo ya creados, falta instalar el agente en Server1, registrar el servidor en el servicio y añadirlo al grupo como punto de conexión de servidor."
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 20,
+   "text": "You have an Azure subscription. The subscription contains virtual machines that run Windows Server 2016 and are configured as shown in the following table.\n[Imagen 1]\n\nYou create a public Azure DNS zone named adatum.com and a private Azure DNS zone named contoso.com.\nYou create a virtual network link for contoso.com as shown in the following exhibit.\n[Imagen 2]\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://www.examtopics.com/assets/media/exam-media/04223/0036000001.png",
+    "https://www.examtopics.com/assets/media/exam-media/04223/0036100001.jpg"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "When VM1 starts, a record for VM1 is added to the contoso.com DNS zone.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "When VM2 starts, a record for VM2 is added to the contoso.com DNS zone.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    },
+    {
+     "key": "3",
+     "label": "When VM3 starts, a record for VM3 is added to the adatum.com DNS zone.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:A",
+    "2:A",
+    "3:B"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:A",
+     "2:A",
+     "3:B"
+    ],
+    "note": "El vínculo de contoso.com con VNET2 tiene el registro automático activado, así que todas las VM de VNET2 se registran en contoso.com, sin importar el sufijo DNS de Windows. adatum.com es una zona pública y no admite registro automático."
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 21,
+   "series": "sc50c21",
+   "text": "You have an Azure virtual machine named VM1. VM1 was deployed by using a custom Azure Resource Manager template named ARM1.json.\nYou receive a notification that VM1 will be affected by maintenance.\nYou need to move VM1 to a different host immediately.\nSolution: From the Overview blade, you move the virtual machine to a different subscription.\nDoes this meet the goal?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Yes"
+    },
+    {
+     "key": "B",
+     "text": "No"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Mover la VM a otra suscripción no la cambia de host; para eso se usa Redeploy."
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 22,
+   "text": "You have an Azure subscription that contains a policy-based virtual network gateway named GW1 and a virtual network named VNet1.\nYou need to ensure that you can configure a point-to-site connection from an on-premises computer to VNet1.\nWhich two actions should you perform? Each correct answer presents part of the solution.\nNOTE: Each correct selection is worth one point.",
+   "options": [
+    {
+     "key": "A",
+     "text": "Add a service endpoint to VNet1"
+    },
+    {
+     "key": "B",
+     "text": "Reset GW1"
+    },
+    {
+     "key": "C",
+     "text": "Create a route-based virtual network gateway"
+    },
+    {
+     "key": "D",
+     "text": "Add a connection to GW1"
+    },
+    {
+     "key": "E",
+     "text": "Delete GW1"
+    },
+    {
+     "key": "F",
+     "text": "Add a public IP address space to VNet1"
+    }
+   ],
+   "correct": [
+    "C",
+    "E"
+   ],
+   "multi": true,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C",
+     "E"
+    ],
+    "note": "La conexión de punto a sitio necesita una puerta de enlace basada en rutas. Un tipo de puerta de enlace no se puede cambiar, así que hay que eliminar GW1 y crear una nueva basada en rutas.",
+    "why": {
+     "A": "Un punto de conexión de servicio no tiene relación.",
+     "B": "Restablecer GW1 no cambia su tipo.",
+     "D": "Añadir una conexión no cambia el tipo de puerta de enlace.",
+     "F": "Un espacio de direcciones público no es necesario."
+    }
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 23,
+   "text": "You have an on-premises server that contains a folder named D:\\Folder1.\nYou need to copy the contents of D:\\Folder1 to the public container in an Azure Storage account named contosodata.\nWhich command should you run?",
+   "options": [
+    {
+     "key": "A",
+     "text": "https://contosodata.blob.core.windows.net/public"
+    },
+    {
+     "key": "B",
+     "text": "azcopy sync D:\\folder1 https://contosodata.blob.core.windows.net/public --snapshot"
+    },
+    {
+     "key": "C",
+     "text": "azcopy copy D:\\folder1 https://contosodata.blob.core.windows.net/public --recursive"
+    },
+    {
+     "key": "D",
+     "text": "az storage blob copy start-batch D:\\Folder1 https://contosodata.blob.core.windows.net/public"
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "azcopy copy con --recursive copia el contenido de la carpeta y sus subcarpetas al contenedor.",
+    "why": {
+     "A": "Es solo una URL, no un comando.",
+     "B": "--snapshot no es una opción de azcopy sync para esto.",
+     "D": "az storage blob copy start-batch copia entre ubicaciones de almacenamiento, no desde una carpeta local."
+    }
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 24,
    "text": "You have an Azure subscription named Subscription1 that contains an Azure Log Analytics workspace named Workspace1.\nYou need to view the error events from a table named Event.\nWhich query should you run in Workspace1?",
    "options": [
     {
@@ -202,975 +1229,89 @@
    "topic": "Supervisión y copias de seguridad"
   },
   {
-   "n": 7,
-   "text": "You have an Azure subscription.\nUsers access the resources in the subscription from either home or from customer sites. From home, users must establish a point-to-site VPN to access the Azure\nresources. The users on the customer sites access the Azure resources by using site-to-site VPNs.\nYou have a line-of-business-app named App1 that runs on several Azure virtual machine. The virtual machines run Windows Server 2016.\nYou need to ensure that the connections to App1 are spread across all the virtual machines.\nWhat are two possible Azure services that you can use? Each correct answer presents a complete solution.\nNOTE: Each correct selection is worth one point.",
-   "options": [
-    {
-     "key": "A",
-     "text": "an internal load balancer"
-    },
-    {
-     "key": "B",
-     "text": "a public load balancer"
-    },
-    {
-     "key": "C",
-     "text": "an Azure Content Delivery Network (CDN)"
-    },
-    {
-     "key": "D",
-     "text": "Traffic Manager"
-    },
-    {
-     "key": "E",
-     "text": "an Azure Application Gateway"
-    }
-   ],
-   "correct": [
-    "A",
-    "E"
-   ],
-   "multi": true,
-   "nota": {
-    "agrees": true,
-    "answer": [
-     "A",
-     "E"
-    ],
-    "note": "Los usuarios llegan por VPN, es decir, desde redes privadas, así que hace falta repartir tráfico interno: un equilibrador de carga interno o un Application Gateway con IP privada.",
-    "why": {
-     "B": "Un equilibrador público expone la app a internet, y aquí los usuarios entran por VPN.",
-     "C": "Una CDN sirve contenido estático cacheado, no reparte conexiones a una app interna.",
-     "D": "Traffic Manager funciona por DNS con puntos de conexión públicos."
-    }
-   },
-   "topic": "Redes"
-  },
-  {
-   "n": 8,
-   "text": "You have an Azure subscription.\nYou have 100 Azure virtual machines.\nYou need to quickly identify underutilized virtual machines that can have their service tier changed to a less expensive offering.\nWhich blade should you use?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Monitor"
-    },
-    {
-     "key": "B",
-     "text": "Advisor"
-    },
-    {
-     "key": "C",
-     "text": "Metrics"
-    },
-    {
-     "key": "D",
-     "text": "Customer insights"
-    }
-   ],
-   "correct": [
-    "B"
-   ],
-   "multi": false,
-   "nota": {
-    "agrees": true,
-    "answer": [
-     "B"
-    ],
-    "note": "Advisor analiza el uso de las VMs y recomienda cambiar de tamaño o apagar las que están infrautilizadas para ahorrar.",
-    "why": {
-     "A": "Monitor da métricas, pero no la recomendación directa de ahorro.",
-     "C": "Metrics obliga a revisar VM por VM.",
-     "D": "Customer insights no es una hoja para esto."
-    }
-   },
-   "topic": "Supervisión y copias de seguridad"
-  },
-  {
-   "n": 9,
-   "text": "You have an Azure Active Directory (Azure AD) tenant.\nYou need to create a conditional access policy that requires all users to use multi-factor authentication when they access the Azure portal.\nWhich three settings should you configure?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Users and groups"
-    },
-    {
-     "key": "B",
-     "text": "Cloud apps"
-    },
-    {
-     "key": "C",
-     "text": "Conditions"
-    },
-    {
-     "key": "D",
-     "text": "Grant"
-    },
-    {
-     "key": "E",
-     "text": "Session"
-    }
-   ],
-   "correct": [
-    "A",
-    "B",
-    "D"
-   ],
-   "multi": true,
-   "nota": {
-    "agrees": true,
-    "answer": [
-     "A",
-     "B",
-     "D"
-    ],
-    "note": "En Usuarios y grupos eliges a todos los usuarios, en Aplicaciones en la nube eliges Azure portal (Microsoft Azure Management) y en Conceder exiges MFA.",
-    "why": {
-     "C": "No hace falta ninguna condición: se pide MFA siempre.",
-     "E": "Los controles de sesión no exigen MFA."
-    }
-   },
-   "topic": "Identidades y gobierno"
-  },
-  {
-   "n": 10,
-   "text": "You have an Azure Active Directory (Azure AD) tenant named contoso.onmicrosoft.com.\nThe User administrator role is assigned to a user named Admin1.\nAn external partner has a Microsoft account that uses the [email protected] sign in.\nAdmin1 attempts to invite the external partner to sign in to the Azure AD tenant and receives the following error message: `Unable to invite user\n[email protected] `\" Generic authorization exception.`\nYou need to ensure that Admin1 can invite the external partner to sign in to the Azure AD tenant.\nWhat should you do?",
-   "options": [
-    {
-     "key": "A",
-     "text": "From the Users settings blade, modify the External collaboration settings."
-    },
-    {
-     "key": "B",
-     "text": "From the Custom domain names blade, add a custom domain."
-    },
-    {
-     "key": "C",
-     "text": "From the Organizational relationships blade, add an identity provider."
-    },
-    {
-     "key": "D",
-     "text": "From the Roles and administrators blade, assign the Security administrator role to Admin1."
-    }
-   ],
-   "correct": [
-    "A"
-   ],
-   "multi": false,
-   "nota": {
-    "agrees": true,
-    "answer": [
-     "A"
-    ],
-    "note": "El error de autorización suele deberse a que la configuración de colaboración externa restringe quién puede invitar o a qué dominios; se corrige ahí.",
-    "why": {
-     "B": "Un dominio personalizado no tiene relación con invitar invitados.",
-     "C": "Añadir un proveedor de identidad no arregla un permiso para invitar.",
-     "D": "Security administrator no es el rol que da permiso para invitar."
-    }
-   },
-   "topic": "Identidades y gobierno"
-  },
-  {
-   "n": 11,
-   "text": "You have a Microsoft 365 tenant and an Azure Active Directory (Azure AD) tenant named contoso.com.\nYou plan to grant three users named User1, User2, and User3 access to a temporary Microsoft SharePoint document library named Library1.\nYou need to create groups for the users. The solution must ensure that the groups are deleted automatically after 180 days.\nWhich two groups should you create? Each correct answer presents a complete solution.\nNOTE: Each correct selection is worth one point.",
-   "options": [
-    {
-     "key": "A",
-     "text": "a Microsoft 365 group that uses the Assigned membership type"
-    },
-    {
-     "key": "B",
-     "text": "a Security group that uses the Assigned membership type"
-    },
-    {
-     "key": "C",
-     "text": "a Microsoft 365 group that uses the Dynamic User membership type"
-    },
-    {
-     "key": "D",
-     "text": "a Security group that uses the Dynamic User membership type"
-    },
-    {
-     "key": "E",
-     "text": "a Security group that uses the Dynamic Device membership type"
-    }
-   ],
-   "correct": [
-    "A",
-    "C"
-   ],
-   "multi": true,
-   "nota": {
-    "agrees": true,
-    "answer": [
-     "A",
-     "C"
-    ],
-    "note": "La directiva de expiración de grupos solo se aplica a grupos de Microsoft 365, con pertenencia asignada o dinámica. Los grupos de seguridad no caducan.",
-    "why": {
-     "B": "Los grupos de seguridad no admiten la directiva de expiración.",
-     "D": "Los grupos de seguridad no admiten la directiva de expiración.",
-     "E": "Los grupos de seguridad no admiten la directiva de expiración."
-    }
-   },
-   "topic": "Identidades y gobierno"
-  },
-  {
-   "n": 12,
-   "text": "You have an Azure subscription linked to an Azure Active Directory tenant. The tenant includes a user account named User1.\nYou need to ensure that User1 can assign a policy to the tenant root management group.\nWhat should you do?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Assign the Owner role for the Azure Subscription to User1, and then modify the default conditional access policies."
-    },
-    {
-     "key": "B",
-     "text": "Assign the Owner role for the Azure subscription to User1, and then instruct User1 to configure access management for Azure resources."
-    },
-    {
-     "key": "C",
-     "text": "Assign the Global administrator role to User1, and then instruct User1 to configure access management for Azure resources."
-    },
-    {
-     "key": "D",
-     "text": "Create a new management group and delegate User1 as the owner of the new management group."
-    }
-   ],
-   "correct": [
-    "C"
-   ],
-   "multi": false,
-   "nota": {
-    "agrees": true,
-    "answer": [
-     "C"
-    ],
-    "note": "Un Global Administrator puede activar la opción Administración del acceso a los recursos de Azure, que le da User Access Administrator en el grupo raíz; desde ahí puede asignar directivas o darse otros roles.",
-    "why": {
-     "A": "Ser Owner de una suscripción no da permisos sobre el grupo raíz, y las directivas de acceso condicional no tienen nada que ver.",
-     "B": "Un Owner de suscripción no puede elevar acceso; esa opción es del Global Administrator.",
-     "D": "Ser Owner de un grupo de administración nuevo no da permisos sobre el grupo raíz."
-    }
-   },
-   "topic": "Identidades y gobierno"
-  },
-  {
-   "n": 13,
-   "series": "s275b50",
-   "text": "You need to ensure that an Azure Active Directory (Azure AD) user named Admin1 is assigned the required role to enable Traffic Analytics for an Azure\nsubscription.\nSolution: You assign the Network Contributor role at the subscription level to Admin1.\nDoes this meet the goal?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Yes"
-    },
-    {
-     "key": "B",
-     "text": "No"
-    }
-   ],
-   "correct": [
-    "B"
-   ],
-   "multi": false,
-   "nota": {
-    "agrees": false,
-    "answer": [
-     "A"
-    ],
-    "note": "Discrepo del banco (el voto está casi empatado, 53% No y 47% Sí). La documentación de Traffic Analytics indica que basta uno de estos roles integrados en la suscripción: Owner, Contributor o Network Contributor. Network Contributor cumple el objetivo."
-   },
-   "topic": "Supervisión y copias de seguridad"
-  },
-  {
-   "n": 14,
-   "series": "sc589d1",
-   "text": "You need to ensure that an Azure Active Directory (Azure AD) user named Admin1 is assigned the required role to enable Traffic Analytics for an Azure subscription.\nSolution: You assign the Owner role at the subscription level to Admin1.\nDoes this meet the goal?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Yes"
-    },
-    {
-     "key": "B",
-     "text": "No"
-    }
-   ],
-   "correct": [
-    "A"
-   ],
-   "multi": false,
-   "nota": {
-    "agrees": true,
-    "answer": [
-     "A"
-    ],
-    "note": "Sí. Owner en la suscripción es uno de los roles que permiten habilitar Traffic Analytics."
-   },
-   "topic": "Supervisión y copias de seguridad"
-  },
-  {
-   "n": 15,
-   "series": "sc589d1",
-   "text": "You need to ensure that an Azure Active Directory (Azure AD) user named Admin1 is assigned the required role to enable Traffic Analytics for an Azure subscription.\nSolution: You assign the Reader role at the subscription level to Admin1.\nDoes this meet the goal?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Yes"
-    },
-    {
-     "key": "B",
-     "text": "No"
-    }
-   ],
-   "correct": [
-    "B"
-   ],
-   "multi": false,
-   "nota": {
-    "agrees": true,
-    "answer": [
-     "B"
-    ],
-    "note": "No. Reader solo permite ver; para habilitar Traffic Analytics hace falta Owner, Contributor o Network Contributor."
-   },
-   "topic": "Supervisión y copias de seguridad"
-  },
-  {
-   "n": 16,
-   "text": "You have an Azure subscription that contains a user named User1.\nYou need to ensure that User1 can deploy virtual machines and manage virtual networks. The solution must use the principle of least privilege.\nWhich role-based access control (RBAC) role should you assign to User1?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Owner"
-    },
-    {
-     "key": "B",
-     "text": "Virtual Machine Contributor"
-    },
-    {
-     "key": "C",
-     "text": "Contributor"
-    },
-    {
-     "key": "D",
-     "text": "Virtual Machine Administrator Login"
-    }
-   ],
-   "correct": [
-    "C"
-   ],
-   "multi": false,
-   "nota": {
-    "agrees": true,
-    "answer": [
-     "C"
-    ],
-    "note": "Contributor permite desplegar VMs y gestionar redes virtuales sin poder asignar permisos, que es lo mínimo que cubre las dos cosas entre las opciones.",
-    "why": {
-     "A": "Owner además gestiona accesos: más de lo necesario.",
-     "B": "Virtual Machine Contributor gestiona VMs pero no las redes virtuales.",
-     "D": "Virtual Machine Administrator Login solo permite iniciar sesión como administrador."
-    }
-   },
-   "topic": "Proceso"
-  },
-  {
-   "n": 17,
-   "text": "You have an Azure subscription named Subscription1 that contains an Azure virtual machine named VM1. VM1 is in a resource group named RG1.\nVM1 runs services that will be used to deploy resources to RG1.\nYou need to ensure that a service running on VM1 can manage the resources in RG1 by using the identity of VM1.\nWhat should you do first?",
-   "options": [
-    {
-     "key": "A",
-     "text": "From the Azure portal, modify the Managed Identity settings of VM1"
-    },
-    {
-     "key": "B",
-     "text": "From the Azure portal, modify the Access control (IAM) settings of RG1"
-    },
-    {
-     "key": "C",
-     "text": "From the Azure portal, modify the Access control (IAM) settings of VM1"
-    },
-    {
-     "key": "D",
-     "text": "From the Azure portal, modify the Policies settings of RG1"
-    }
-   ],
-   "correct": [
-    "A"
-   ],
-   "multi": false,
-   "nota": {
-    "agrees": true,
-    "answer": [
-     "A"
-    ],
-    "note": "Primero hay que activar la identidad administrada de VM1; después se le da un rol en RG1 desde su IAM.",
-    "why": {
-     "B": "El IAM de RG1 va después: sin identidad administrada no hay a quién asignar el rol.",
-     "C": "El IAM de VM1 controla quién gestiona la VM, no lo que la VM puede hacer.",
-     "D": "Las directivas no dan permisos."
-    }
-   },
-   "topic": "Identidades y gobierno"
-  },
-  {
-   "n": 18,
-   "text": "You have an Azure DNS zone named adatum.com.\nYou need to delegate a subdomain named research.adatum.com to a different DNS server in Azure.\nWhat should you do?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Create an NS record named research in the adatum.com zone."
-    },
-    {
-     "key": "B",
-     "text": "Create a PTR record named research in the adatum.com zone."
-    },
-    {
-     "key": "C",
-     "text": "Modify the SOA record of adatum.com."
-    },
-    {
-     "key": "D",
-     "text": "Create an A record named *.research in the adatum.com zone."
-    }
-   ],
-   "correct": [
-    "A"
-   ],
-   "multi": false,
-   "nota": {
-    "agrees": true,
-    "answer": [
-     "A"
-    ],
-    "note": "Para delegar un subdominio se crea en la zona padre un registro NS llamado research que apunte a los servidores de la zona hija.",
-    "why": {
-     "B": "PTR es para resolución inversa.",
-     "C": "El SOA describe la zona; no delega subdominios.",
-     "D": "Un registro A comodín resuelve nombres, no delega la zona."
-    }
-   },
-   "topic": "Redes"
-  },
-  {
-   "n": 19,
-   "text": "You have an Azure subscription named Subscription1 that contains an Azure Log Analytics workspace named Workspace1.\nYou need to view the error events from a table named Event.\nWhich query should you run in Workspace1?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Get-Event Event | where {$_.EventType == \"error\"}"
-    },
-    {
-     "key": "B",
-     "text": "Event | search \"error\""
-    },
-    {
-     "key": "C",
-     "text": "select * from Event where EventType == \"error\""
-    },
-    {
-     "key": "D",
-     "text": "search in (Event) * | where EventType -eq \"error\""
-    }
-   ],
-   "correct": [
-    "B"
-   ],
-   "multi": false,
-   "nota": {
-    "agrees": true,
-    "answer": [
-     "B"
-    ],
-    "note": "Event | search \"error\" es KQL válido y busca error en todas las columnas de la tabla Event.",
-    "why": {
-     "A": "Get-Event es PowerShell.",
-     "C": "Es SQL, no KQL.",
-     "D": "Usa el operador -eq de PowerShell, que no existe en KQL."
-    }
-   },
-   "topic": "Supervisión y copias de seguridad"
-  },
-  {
-   "n": 20,
-   "text": "You have a registered DNS domain named contoso.com.\nYou create a public Azure DNS zone named contoso.com.\nYou need to ensure that records created in the contoso.com zone are resolvable from the internet.\nWhat should you do?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Create NS records in contoso.com."
-    },
-    {
-     "key": "B",
-     "text": "Modify the SOA record in the DNS domain registrar."
-    },
-    {
-     "key": "C",
-     "text": "Create the SOA record in contoso.com."
-    },
-    {
-     "key": "D",
-     "text": "Modify the NS records in the DNS domain registrar."
-    }
-   ],
-   "correct": [
-    "D"
-   ],
-   "multi": false,
-   "nota": {
-    "agrees": true,
-    "answer": [
-     "D"
-    ],
-    "note": "Para que internet resuelva la zona de Azure DNS hay que delegar el dominio: cambiar los registros NS en el registrador para que apunten a los servidores de nombres de Azure.",
-    "why": {
-     "A": "Los NS dentro de la zona ya los crea Azure; el cambio hay que hacerlo en el registrador.",
-     "B": "El SOA no se modifica en el registrador.",
-     "C": "El SOA lo crea Azure automáticamente."
-    }
-   },
-   "topic": "Redes"
-  },
-  {
-   "n": 21,
-   "text": "You have an Azure Active Directory (Azure AD) tenant.\nYou plan to delete multiple users by using Bulk delete in the Azure Active Directory admin center.\nYou need to create and upload a file for the bulk delete.\nWhich user attributes should you include in the file?",
-   "options": [
-    {
-     "key": "A",
-     "text": "The user principal name and usage location of each user only"
-    },
-    {
-     "key": "B",
-     "text": "The user principal name of each user only"
-    },
-    {
-     "key": "C",
-     "text": "The display name of each user only"
-    },
-    {
-     "key": "D",
-     "text": "The display name and usage location of each user only"
-    },
-    {
-     "key": "E",
-     "text": "The display name and user principal name of each user only"
-    }
-   ],
-   "correct": [
-    "B"
-   ],
-   "multi": false,
-   "nota": {
-    "agrees": true,
-    "answer": [
-     "B"
-    ],
-    "note": "La plantilla de eliminación masiva solo pide el nombre principal de usuario (UPN) de cada cuenta.",
-    "why": {
-     "A": "La ubicación de uso no hace falta.",
-     "C": "El nombre para mostrar no identifica de forma única al usuario.",
-     "D": "Ni el nombre para mostrar ni la ubicación sirven para borrar.",
-     "E": "El nombre para mostrar sobra; basta el UPN."
-    }
-   },
-   "topic": "Identidades y gobierno"
-  },
-  {
-   "n": 22,
-   "series": "s275b50",
-   "text": "You need to ensure that an Azure Active Directory (Azure AD) user named Admin1 is assigned the required role to enable Traffic Analytics for an Azure\nsubscription.\nSolution: You assign the Traffic Manager Contributor role at the subscription level to Admin1.\nDoes this meet the goal?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Yes"
-    },
-    {
-     "key": "B",
-     "text": "No"
-    }
-   ],
-   "correct": [
-    "B"
-   ],
-   "multi": false,
-   "nota": {
-    "agrees": true,
-    "answer": [
-     "B"
-    ],
-    "note": "No. Traffic Manager Contributor gestiona perfiles de Traffic Manager, no tiene nada que ver con Traffic Analytics."
-   },
-   "topic": "Supervisión y copias de seguridad"
-  },
-  {
-   "n": 23,
-   "text": "You have three offices and an Azure subscription that contains an Azure Active Directory (Azure AD) tenant.\nYou need to grant user management permissions to a local administrator in each office.\nWhat should you use?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Azure AD roles"
-    },
-    {
-     "key": "B",
-     "text": "administrative units"
-    },
-    {
-     "key": "C",
-     "text": "access packages in Azure AD entitlement management"
-    },
-    {
-     "key": "D",
-     "text": "Azure roles"
-    }
-   ],
-   "correct": [
-    "B"
-   ],
-   "multi": false,
-   "nota": {
-    "agrees": true,
-    "answer": [
-     "B"
-    ],
-    "note": "Las unidades administrativas permiten limitar un rol (por ejemplo, Administrador de usuarios) a los usuarios de una oficina concreta.",
-    "why": {
-     "A": "Un rol de Azure AD sin unidad administrativa da permiso sobre todo el inquilino.",
-     "C": "Los paquetes de acceso dan acceso a recursos, no permisos de administración de usuarios.",
-     "D": "Los roles de Azure son para recursos de Azure, no para gestionar usuarios."
-    }
-   },
-   "topic": "Identidades y gobierno"
-  },
-  {
-   "n": 24,
-   "series": "sd20f27",
-   "text": "You have an Azure Directory (Azure AD) tenant named Adatum and an Azure Subscription named Subscription1. Adatum contains a group named Developers.\nSubscription1 contains a resource group named Dev.\nYou need to provide the Developers group with the ability to create Azure logic apps in the Dev resource group.\nSolution: On Dev, you assign the Logic App Contributor role to the Developers group.\nDoes this meet the goal?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Yes"
-    },
-    {
-     "key": "B",
-     "text": "No"
-    }
-   ],
-   "correct": [
-    "A"
-   ],
-   "multi": false,
-   "nota": {
-    "agrees": true,
-    "answer": [
-     "A"
-    ],
-    "note": "Sí. Logic App Contributor permite crear y gestionar aplicaciones lógicas, y asignado en Dev cubre justo lo que se pide."
-   },
-   "topic": "Identidades y gobierno"
-  },
-  {
    "n": 25,
-   "text": "You have an Azure subscription named Subscription1 that contains a virtual network named VNet1. VNet1 is in a resource group named RG1.\nSubscription1 has a user named User1. User1 has the following roles:\n• Reader\n• Security Admin\n• Security Reader\nYou need to ensure that User1 can assign the Reader role for VNet1 to other users.\nWhat should you do?",
+   "text": "You have an Azure subscription. The subscription contains virtual machines that connect to a virtual network named VNet1.\n\nYou plan to configure Azure Monitor for VM Insights.\n\nYou need to ensure that all the virtual machines only communicate with Azure Monitor through VNet1.\n\nWhat should you create first?",
    "options": [
     {
      "key": "A",
-     "text": "Remove User1 from the Security Reader role for Subscription1. Assign User1 the Contributor role for RG1."
+     "text": "a data collection rule (DCR)"
     },
     {
      "key": "B",
-     "text": "Assign User1 the Owner role for VNet1."
+     "text": "a Log Analytics workspace"
     },
     {
      "key": "C",
-     "text": "Assign User1 the Contributor role for VNet1."
+     "text": "an Azure Monitor Private Link Scope (AMPLS)"
     },
     {
      "key": "D",
-     "text": "Assign User1 the Network Contributor role for VNet1."
+     "text": "a private endpoint"
     }
    ],
    "correct": [
-    "B"
+    "C"
    ],
    "multi": false,
    "nota": {
     "agrees": true,
     "answer": [
-     "B"
+     "C"
     ],
-    "note": "Owner sobre VNet1 incluye permiso para asignar roles en ese recurso. Lo mínimo sería User Access Administrator, pero no está entre las opciones.",
+    "note": "Para que las VM hablen con Azure Monitor solo por la red privada hay que crear primero un Azure Monitor Private Link Scope y después su punto de conexión privado.",
     "why": {
-     "A": "Contributor no permite asignar roles.",
-     "C": "Contributor no permite asignar roles.",
-     "D": "Network Contributor no permite asignar roles."
+     "A": "La regla de recopilación no controla la ruta de red.",
+     "B": "El área de trabajo ya puede existir; no fuerza el tráfico privado.",
+     "D": "El punto de conexión privado se crea para el AMPLS, que va antes."
     }
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Supervisión y copias de seguridad"
   },
   {
    "n": 26,
-   "text": "You configure the custom role shown in the following exhibit.\n[Imagen 1]\n\nUse the drop-down menus to select the answer choice that completes each statement based on the information presented in the graphic.\nNOTE: Each correct selection is worth one point.",
+   "text": "You have a Microsoft Entra tenant configured as shown in the following exhibit.\n\n[Imagen 1]\n\nThe tenant contains the identities shown in the following table.\n\n[Imagen 2]\n\nYou purchase a Microsoft Fabric license.\n\nTo which identities can you assign the license?",
    "images": [
-    "https://www.examtopics.com/assets/media/exam-media/04223/0011200001.png"
+    "https://img.examtopics.com/az-104/image875.png",
+    "https://img.examtopics.com/az-104/image876.png"
    ],
-   "type": "hotspot",
-   "boxes": [
+   "options": [
     {
-     "key": "1",
-     "label": "To ensure that users can sign in to virtual machines that are assigned role1, modify the [answer choice] section",
-     "options": [
-      {
-       "key": "A",
-       "text": "actions"
-      },
-      {
-       "key": "B",
-       "text": "roletype"
-      },
-      {
-       "key": "C",
-       "text": "notActions"
-      },
-      {
-       "key": "D",
-       "text": "dataActions"
-      },
-      {
-       "key": "E",
-       "text": "notDataActions"
-      },
-      {
-       "key": "F",
-       "text": "assignableScopes"
-      }
-     ]
+     "key": "A",
+     "text": "User1 only"
     },
     {
-     "key": "2",
-     "label": "To ensure that role1 can be assigned only to a resource group named RG1, modify the [answer choice] section",
-     "options": [
-      {
-       "key": "A",
-       "text": "actions"
-      },
-      {
-       "key": "B",
-       "text": "roletype"
-      },
-      {
-       "key": "C",
-       "text": "notActions"
-      },
-      {
-       "key": "D",
-       "text": "dataActions"
-      },
-      {
-       "key": "E",
-       "text": "notDataActions"
-      },
-      {
-       "key": "F",
-       "text": "assignableScopes"
-      }
-     ]
+     "key": "B",
+     "text": "User1 and Group1 only"
+    },
+    {
+     "key": "C",
+     "text": "User1 and Group2 only"
+    },
+    {
+     "key": "D",
+     "text": "User1, Group1, and Group2"
     }
    ],
    "correct": [
-    "1:D",
-    "2:F"
+    "A"
    ],
+   "multi": false,
    "nota": {
     "agrees": true,
     "answer": [
-     "1:D",
-     "2:F"
+     "A"
     ],
-    "note": "Iniciar sesión en una VM (Microsoft.Compute/virtualMachines/login/action) es una acción de datos, así que va en dataActions. El ámbito donde se puede asignar el rol se limita en assignableScopes."
+    "note": "El inquilino tiene Microsoft Entra ID Free, y las licencias por grupo requieren al menos P1. Por eso solo se puede asignar la licencia directamente a User1.",
+    "why": {
+     "B": "Con Entra ID Free no se pueden asignar licencias a grupos.",
+     "C": "Con Entra ID Free no se pueden asignar licencias a grupos.",
+     "D": "Con Entra ID Free no se pueden asignar licencias a grupos."
+    }
    },
    "topic": "Identidades y gobierno"
   },
   {
    "n": 27,
-   "text": "You have an Azure subscription that contains a storage account named storage1. The storage1 account contains a file share named share1.\nThe subscription is linked to a hybrid Azure Active Directory (Azure AD) tenant that contains a security group named Group1.\nYou need to grant Group1 the Storage File Data SMB Share Elevated Contributor role for share1.\nWhat should you do first?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Enable Active Directory Domain Service (AD DS) authentication for storage1."
-    },
-    {
-     "key": "B",
-     "text": "Grant share-level permissions by using File Explorer."
-    },
-    {
-     "key": "C",
-     "text": "Mount share1 by using File Explorer."
-    },
-    {
-     "key": "D",
-     "text": "Create a private endpoint."
-    }
-   ],
-   "correct": [
-    "A"
-   ],
-   "multi": false,
-   "nota": {
-    "agrees": true,
-    "answer": [
-     "A"
-    ],
-    "note": "Antes de dar roles de datos SMB de Azure Files a grupos híbridos, hay que habilitar en la cuenta la autenticación basada en identidad (AD DS).",
-    "why": {
-     "B": "Los permisos NTFS desde el Explorador van después.",
-     "C": "Montar el recurso no habilita la autenticación por identidad.",
-     "D": "Un punto de conexión privado no tiene que ver con los permisos."
-    }
-   },
-   "topic": "Almacenamiento"
-  },
-  {
-   "n": 28,
-   "text": "You have 15 Azure subscriptions.\nYou have an Azure Active Directory (Azure AD) tenant that contains a security group named Group1.\nYou plan to purchase additional Azure subscription.\nYou need to ensure that Group1 can manage role assignments for the existing subscriptions and the planned subscriptions. The solution must meet the following requirements:\n• Use the principle of least privilege.\n• Minimize administrative effort.\nWhat should you do?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Assign Group1 the Owner role for the root management group."
-    },
-    {
-     "key": "B",
-     "text": "Assign Group1 the User Access Administrator role for the root management group."
-    },
-    {
-     "key": "C",
-     "text": "Create a new management group and assign Group1 the User Access Administrator role for the group."
-    },
-    {
-     "key": "D",
-     "text": "Create a new management group and assign Group1 the Owner role for the group."
-    }
-   ],
-   "correct": [
-    "B"
-   ],
-   "multi": false,
-   "nota": {
-    "agrees": true,
-    "answer": [
-     "B"
-    ],
-    "note": "User Access Administrator en el grupo raíz cubre las 15 suscripciones y las que se compren después, y solo permite gestionar accesos.",
-    "why": {
-     "A": "Owner da mucho más que gestionar asignaciones.",
-     "C": "Un grupo de administración nuevo obliga a mover ahí cada suscripción: más trabajo.",
-     "D": "Owner es más de lo necesario y además requiere mover suscripciones."
-    }
-   },
-   "topic": "Identidades y gobierno"
-  },
-  {
-   "n": 29,
-   "series": "s4321f6",
-   "text": "You have an Azure subscription that contains the following users in an Azure Active Directory tenant named contoso.onmicrosoft.com:\n[Imagen 1]\n\nUser1 creates a new Azure Active Directory tenant named external.contoso.onmicrosoft.com.\nYou need to create new user accounts in external.contoso.onmicrosoft.com.\nSolution: You instruct User2 to create the user accounts.\nDoes that meet the goal?",
-   "images": [
-    "https://www.examtopics.com/assets/media/exam-media/04223/0012100001.png"
-   ],
-   "options": [
-    {
-     "key": "A",
-     "text": "Yes"
-    },
-    {
-     "key": "B",
-     "text": "No"
-    }
-   ],
-   "correct": [
-    "B"
-   ],
-   "multi": false,
-   "nota": {
-    "agrees": true,
-    "answer": [
-     "B"
-    ],
-    "note": "No. Al crear un inquilino nuevo, solo su creador (User1) es Global Administrator allí. User2 es administrador en contoso.onmicrosoft.com, pero no existe en el inquilino nuevo."
-   },
-   "topic": "Identidades y gobierno"
-  },
-  {
-   "n": 30,
-   "series": "s4321f6",
-   "text": "You have an Azure subscription that contains the following users in an Azure Active Directory tenant named contoso.onmicrosoft.com:\n[Imagen 1]\n\nUser1 creates a new Azure Active Directory tenant named external.contoso.onmicrosoft.com.\nYou need to create new user accounts in external.contoso.onmicrosoft.com.\nSolution: You instruct User4 to create the user accounts.\nDoes that meet the goal?",
-   "images": [
-    "https://www.examtopics.com/assets/media/exam-media/04223/0012200001.png"
-   ],
-   "options": [
-    {
-     "key": "A",
-     "text": "Yes"
-    },
-    {
-     "key": "B",
-     "text": "No"
-    }
-   ],
-   "correct": [
-    "B"
-   ],
-   "multi": false,
-   "nota": {
-    "agrees": true,
-    "answer": [
-     "B"
-    ],
-    "note": "No. Ser Owner de una suscripción no da permisos en un inquilino de Azure AD, y menos en uno nuevo. Solo User1 puede crear cuentas allí."
-   },
-   "topic": "Identidades y gobierno"
-  },
-  {
-   "n": 31,
-   "text": "You have an Azure policy as shown in the following exhibit:\n[Imagen 1]\n\nWhat is the effect of the policy?",
-   "images": [
-    "https://www.examtopics.com/assets/media/exam-media/04223/0004500001.png"
-   ],
-   "options": [
-    {
-     "key": "A",
-     "text": "You are prevented from creating Azure SQL servers anywhere in Subscription 1."
-    },
-    {
-     "key": "B",
-     "text": "You can create Azure SQL servers in ContosoRG1 only."
-    },
-    {
-     "key": "C",
-     "text": "You are prevented from creating Azure SQL Servers in ContosoRG1 only."
-    },
-    {
-     "key": "D",
-     "text": "You can create Azure SQL servers in any resource group within Subscription 1."
-    }
-   ],
-   "correct": [
-    "B"
-   ],
-   "multi": false,
-   "nota": {
-    "agrees": true,
-    "answer": [
-     "B"
-    ],
-    "note": "La directiva Not allowed resource types prohíbe Microsoft.Sql/servers en toda la suscripción, excepto en ContosoRG1, que está excluido. Solo se pueden crear servidores SQL ahí.",
-    "why": {
-     "A": "ContosoRG1 está excluido, así que allí sí se puede.",
-     "C": "Es al revés: ContosoRG1 es el único sitio donde se permite.",
-     "D": "En el resto de la suscripción está prohibido."
-    }
-   },
-   "topic": "Identidades y gobierno"
-  },
-  {
-   "n": 32,
    "series": "s4321f6",
    "text": "You have an Azure subscription that contains the following users in an Azure Active Directory tenant named contoso.onmicrosoft.com:\n[Imagen 1]\n\nUser1 creates a new Azure Active Directory tenant named external.contoso.onmicrosoft.com.\nYou need to create new user accounts in external.contoso.onmicrosoft.com.\nSolution: You instruct User3 to create the user accounts.\nDoes that meet the goal?",
    "images": [
@@ -1200,431 +1341,18 @@
    "topic": "Identidades y gobierno"
   },
   {
-   "n": 33,
-   "text": "You have two Azure subscriptions named Sub1 and Sub2.\nAn administrator creates a custom role that has an assignable scope to a resource group named RG1 in Sub1.\nYou need to ensure that you can apply the custom role to any resource group in Sub1 and Sub2. The solution must minimize administrative effort.\nWhat should you do?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Select the custom role and add Sub1 and Sub2 to the assignable scopes. Remove RG1 from the assignable scopes."
-    },
-    {
-     "key": "B",
-     "text": "Create a new custom role for Sub1. Create a new custom role for Sub2. Remove the role from RG1."
-    },
-    {
-     "key": "C",
-     "text": "Create a new custom role for Sub1 and add Sub2 to the assignable scopes. Remove the role from RG1."
-    },
-    {
-     "key": "D",
-     "text": "Select the custom role and add Sub1 to the assignable scopes. Remove RG1 from the assignable scopes. Create a new custom role for Sub2."
-    }
-   ],
-   "correct": [
-    "A"
-   ],
-   "multi": false,
-   "nota": {
-    "agrees": true,
-    "answer": [
-     "A"
-    ],
-    "note": "Se edita el rol personalizado existente: se añaden Sub1 y Sub2 a assignableScopes y se quita RG1. Un solo rol para las dos suscripciones es lo más sencillo.",
-    "why": {
-     "B": "Dos roles nuevos es más trabajo.",
-     "C": "Crear otro rol cuando ya existe uno que se puede editar es trabajo extra.",
-     "D": "Dos roles en lugar de uno es más trabajo."
-    }
-   },
-   "topic": "Identidades y gobierno"
-  },
-  {
-   "n": 34,
-   "text": "You have an Azure subscription named Subscription1 that contains an Azure Log Analytics workspace named Workspace1.\n\nYou need to view the error events from a table named Event.\n\nWhich query should you run in Workspace1?",
-   "options": [
-    {
-     "key": "A",
-     "text": "select * from Event where EventType == \"error\""
-    },
-    {
-     "key": "B",
-     "text": "Event | search \"error\""
-    },
-    {
-     "key": "C",
-     "text": "Event | where EventType is \"error\""
-    },
-    {
-     "key": "D",
-     "text": "Get-Event Event | where {$_.EventType == \"error\"}"
-    }
-   ],
-   "correct": [
-    "B"
-   ],
-   "multi": false,
-   "nota": {
-    "agrees": true,
-    "answer": [
-     "B"
-    ],
-    "note": "Event | search \"error\" es la única consulta KQL válida de la lista.",
-    "why": {
-     "A": "Es SQL.",
-     "C": "En KQL no existe el operador is; sería == \"error\".",
-     "D": "Get-Event es PowerShell."
-    }
-   },
-   "topic": "Supervisión y copias de seguridad"
-  },
-  {
-   "n": 35,
-   "text": "You have an Azure App Services web app named App1.\n\nYou plan to deploy App1 by using Web Deploy.\n\nYou need to ensure that the developers of App1 can use their Azure AD credentials to deploy content to App1. The solution must use the principle of least privilege.\n\nWhat should you do?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Assign the Owner role to the developers"
-    },
-    {
-     "key": "B",
-     "text": "Configure app-level credentials for FTPS"
-    },
-    {
-     "key": "C",
-     "text": "Assign the Website Contributor role to the developers"
-    },
-    {
-     "key": "D",
-     "text": "Configure user-level credentials for FTPS"
-    }
-   ],
-   "correct": [
-    "C"
-   ],
-   "multi": false,
-   "nota": {
-    "agrees": true,
-    "answer": [
-     "C"
-    ],
-    "note": "Website Contributor permite gestionar la app web, incluido desplegar con Web Deploy usando credenciales de Azure AD, y es el mínimo privilegio.",
-    "why": {
-     "A": "Owner da mucho más de lo necesario.",
-     "B": "Las credenciales FTPS de la aplicación no son credenciales de Azure AD.",
-     "D": "Las credenciales FTPS de usuario tampoco son las de Azure AD."
-    }
-   },
-   "topic": "Proceso"
-  },
-  {
-   "n": 36,
-   "series": "s4fd7d7",
-   "text": "You have an Azure Active Directory (Azure AD) tenant named contoso.com.\n\nYou have a CSV file that contains the names and email addresses of 500 external users.\n\nYou need to create a guest user account in contoso.com for each of the 500 external users.\n\nSolution: From Azure AD in the Azure portal, you use the Bulk invite users operation.\n\nDoes this meet the goal?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Yes"
-    },
-    {
-     "key": "B",
-     "text": "No"
-    }
-   ],
-   "correct": [
-    "B"
-   ],
-   "multi": false,
-   "nota": {
-    "agrees": false,
-    "answer": [
-     "A"
-    ],
-    "note": "Discrepo del banco (voto dividido: 62% No). La invitación masiva del portal (Bulk invite) usa precisamente un CSV con el correo y el nombre de cada invitado y crea las cuentas de invitado B2B. Cumple el objetivo."
-   },
-   "topic": "Identidades y gobierno"
-  },
-  {
-   "n": 37,
-   "text": "You have an Azure subscription that is linked to an Azure AD tenant. The tenant contains the custom role-based access control (RBAC) roles shown in the following table.\n\n[Imagen 1]\n\nFrom the Azure portal, you need to create two custom roles named Role3 and Role4. Role3 will be an Azure subscription role. Role4 will be an Azure AD role.\n\nWhich roles can you clone to create the new roles? To answer, select the appropriate options in the answer area.\n\nNOTE: Each correct selection is worth one point.",
+   "n": 28,
+   "text": "You have an Azure subscription that contains the Azure virtual machines shown in the following table.\n[Imagen 1]\n\nYou configure the network interfaces of the virtual machines to use the settings shown in the following table.\n[Imagen 2]\n\nFrom the settings of VNET1 you configure the DNS servers shown in the following exhibit.\n[Imagen 3]\n\nThe virtual machines can successfully connect to the DNS server that has an IP address of 192.168.10.15 and the DNS server that has an IP address of\n193.77.134.10.\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.\nNOTE: Each correct selection is worth one point.",
    "images": [
-    "https://img.examtopics.com/az-104/image567.png"
+    "https://www.examtopics.com/assets/media/exam-media/04223/0042600001.png",
+    "https://www.examtopics.com/assets/media/exam-media/04223/0042600002.png",
+    "https://www.examtopics.com/assets/media/exam-media/04223/0042700001.png"
    ],
    "type": "hotspot",
    "boxes": [
     {
      "key": "1",
-     "label": "Role3:",
-     "options": [
-      {
-       "key": "A",
-       "text": "Role1 only"
-      },
-      {
-       "key": "B",
-       "text": "Built-in Azure subscription roles only"
-      },
-      {
-       "key": "C",
-       "text": "Role1 and built-in Azure subscription roles only"
-      },
-      {
-       "key": "D",
-       "text": "Built-in Azure subscription roles and built-in Azure AD roles only"
-      },
-      {
-       "key": "E",
-       "text": "Role1, Role2, built-in Azure subscription roles, and built-in Azure AD roles"
-      }
-     ]
-    },
-    {
-     "key": "2",
-     "label": "Role4:",
-     "options": [
-      {
-       "key": "A",
-       "text": "Role2 only"
-      },
-      {
-       "key": "B",
-       "text": "Built-in Azure AD roles only"
-      },
-      {
-       "key": "C",
-       "text": "Role2 and built-in Azure AD roles only"
-      },
-      {
-       "key": "D",
-       "text": "Built-in Azure AD roles and built-in Azure subscription roles only"
-      },
-      {
-       "key": "E",
-       "text": "Role1, Role2, built-in Azure AD, and built-in Azure subscription roles"
-      }
-     ]
-    }
-   ],
-   "correct": [
-    "1:C",
-    "2:A"
-   ],
-   "nota": {
-    "agrees": true,
-    "answer": [
-     "1:C",
-     "2:A"
-    ],
-    "note": "Un rol de Azure personalizado se puede clonar desde roles integrados o personalizados de Azure. En Entra ID solo se puede clonar desde otro rol personalizado de Entra ID; los roles integrados de Entra no se pueden clonar."
-   },
-   "topic": "Identidades y gobierno"
-  },
-  {
-   "n": 38,
-   "text": "You have an Azure subscription named Sub1 that contains two users named User1 and User2.\n\nYou need to assign role-based access control (RBAC) roles to User1 and User2. The users must be able to perform the following tasks in Sub1:\n\n• User1 must view the data in any storage account.\n• User2 must assign users the Contributor role for storage accounts.\n\nThe solution must use the principle of least privilege.\n\nWhich RBAC role should you assign to each user? To answer, drag the appropriate roles to the correct users. Each role may be used once, more than once, or not at all. You may need to drag the split bar between panes or scroll to view content.\n\nNOTE: Each correct selection is worth one point.",
-   "type": "dragdrop",
-   "options": [
-    {
-     "key": "A",
-     "text": "Owner"
-    },
-    {
-     "key": "B",
-     "text": "Contributor"
-    },
-    {
-     "key": "C",
-     "text": "Reader and Data Access"
-    },
-    {
-     "key": "D",
-     "text": "Storage Account Contributor"
-    }
-   ],
-   "boxes": [
-    {
-     "key": "1",
-     "label": "User1"
-    },
-    {
-     "key": "2",
-     "label": "User2"
-    }
-   ],
-   "correct": [
-    "1:C",
-    "2:A"
-   ],
-   "nota": {
-    "agrees": true,
-    "answer": [
-     "1:C",
-     "2:A"
-    ],
-    "note": "Reader and Data Access deja ver la cuenta y sus claves, con lo que se leen los datos. Para asignar el rol Contributor hace falta permiso de asignar roles; de las opciones, solo Owner lo tiene."
-   },
-   "topic": "Almacenamiento"
-  },
-  {
-   "n": 39,
-   "text": "You have an Azure subscription that contains 10 virtual machines, a key vault named Vault1, and a network security group (NSG) named NSG1. All the resources are deployed to the East US Azure region.\n\nThe virtual machines are protected by using NSG1. NSG1 is configured to block all outbound traffic to the internet.\n\nYou need to ensure that the virtual machines can access Vault1. The solution must use the principle of least privilege and minimize administrative effort\n\nWhat should you configure as the destination of the outbound security rule for NSG1?",
-   "options": [
-    {
-     "key": "A",
-     "text": "an application security group"
-    },
-    {
-     "key": "B",
-     "text": "a service tag"
-    },
-    {
-     "key": "C",
-     "text": "an IP address range"
-    }
-   ],
-   "correct": [
-    "B"
-   ],
-   "multi": false,
-   "nota": {
-    "agrees": true,
-    "answer": [
-     "B"
-    ],
-    "note": "Una etiqueta de servicio (AzureKeyVault, o AzureKeyVault.EastUS) cubre las IPs de Key Vault y Microsoft la mantiene actualizada; es lo que menos trabajo da.",
-    "why": {
-     "A": "Un ASG agrupa tus propias VMs, no servicios de Azure.",
-     "C": "Un rango de IPs a mano hay que mantenerlo cuando cambien las direcciones."
-    }
-   },
-   "topic": "Redes"
-  },
-  {
-   "n": 40,
-   "text": "You have an Azure AD tenant named adatum.com that contains the groups shown in the following table.\n\n[Imagen 1]\n\nAdatum.com contains the users shown in the following table.\n\n[Imagen 2]\n\nYou assign the Azure Active Directory Premium Plan 2 license to Group1 and User4.\n\nWhich users are assigned the Azure Active Directory Premium Plan 2 license?",
-   "images": [
-    "https://img.examtopics.com/az-104/image572.png",
-    "https://img.examtopics.com/az-104/image573.png"
-   ],
-   "options": [
-    {
-     "key": "A",
-     "text": "User4 only"
-    },
-    {
-     "key": "B",
-     "text": "User1 and User4 only"
-    },
-    {
-     "key": "C",
-     "text": "User1, User2, and User4 only"
-    },
-    {
-     "key": "D",
-     "text": "User1, User2, User3, and User4"
-    }
-   ],
-   "correct": [
-    "B"
-   ],
-   "multi": false,
-   "nota": {
-    "agrees": true,
-    "answer": [
-     "B"
-    ],
-    "note": "Las licencias por grupo solo llegan a los miembros directos, no a los de grupos anidados. User1 es miembro directo de Group1 y User4 la tiene asignada directamente.",
-    "why": {
-     "A": "User1 también la recibe por ser miembro directo de Group1.",
-     "C": "User2 es miembro de Group2, que está anidado en Group1; no hereda la licencia.",
-     "D": "User2 y User3 están en grupos anidados y no reciben la licencia."
-    }
-   },
-   "topic": "Identidades y gobierno"
-  },
-  {
-   "n": 41,
-   "text": "You have an Azure subscription that contains the resources shown in the following table:\n[Imagen 1]\n\nYou assign a policy to RG6 as shown in the following table:\n[Imagen 2]\n\nTo RG6, you apply the tag: RGroup: RG6.\nYou deploy a virtual network named VNET2 to RG6.\nWhich tags apply to VNET1 and VNET2? To answer, select the appropriate options in the answer area.\nNOTE: Each correct selection is worth one point.",
-   "images": [
-    "https://www.examtopics.com/assets/media/exam-media/04223/0004600001.png",
-    "https://www.examtopics.com/assets/media/exam-media/04223/0004600002.png"
-   ],
-   "type": "hotspot",
-   "boxes": [
-    {
-     "key": "1",
-     "label": "VNET1:",
-     "options": [
-      {
-       "key": "A",
-       "text": "None"
-      },
-      {
-       "key": "B",
-       "text": "Department: D1 only"
-      },
-      {
-       "key": "C",
-       "text": "Department: D1, and RGroup: RG6 only"
-      },
-      {
-       "key": "D",
-       "text": "Department: D1, and Label: Value1 only"
-      },
-      {
-       "key": "E",
-       "text": "Department: D1, RGroup: RG6, and Label: Value1"
-      }
-     ]
-    },
-    {
-     "key": "2",
-     "label": "VNET2:",
-     "options": [
-      {
-       "key": "A",
-       "text": "None"
-      },
-      {
-       "key": "B",
-       "text": "RGroup: RG6 only"
-      },
-      {
-       "key": "C",
-       "text": "Label: Value1 only"
-      },
-      {
-       "key": "D",
-       "text": "RGroup: RG6, and Label: Value1"
-      }
-     ]
-    }
-   ],
-   "correct": [
-    "1:B",
-    "2:C"
-   ],
-   "nota": {
-    "agrees": true,
-    "answer": [
-     "1:B",
-     "2:C"
-    ],
-    "note": "Las etiquetas del grupo de recursos no se heredan. La directiva solo actúa sobre recursos que se crean o actualizan después de asignarla: VNET1 ya existía y se queda con Department: D1, y VNET2, que es nueva, recibe Label: Value1."
-   },
-   "topic": "Identidades y gobierno"
-  },
-  {
-   "n": 42,
-   "text": "You have an Azure AD tenant named contoso.com.\n\nYou have two external partner organizations named fabrikam.com and litwareinc.com. Fabrikam.com is configured as a connected organization.\n\nYou create an access package as shown in the Access package exhibit. (Click the Access package tab.)\n\n[Imagen 1]\n\nYou configure the external user lifecycle settings as shown in the Lifecycle exhibit. (Click the Lifecycle tab.)\n\n[Imagen 2]\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.\n\nNOTE: Each correct selection is worth one point.",
-   "images": [
-    "https://img.examtopics.com/az-104/image574.png",
-    "https://img.examtopics.com/az-104/image575.png"
-   ],
-   "type": "hotspot",
-   "boxes": [
-    {
-     "key": "1",
-     "label": "Litwareinc.com users can be assigned to package1.",
+     "label": "VM1 connects to 193.77.134.10 for DNS queries.",
      "options": [
       {
        "key": "A",
@@ -1638,7 +1366,7 @@
     },
     {
      "key": "2",
-     "label": "After 365 days, fabrikam.com users will be removed from Group1.",
+     "label": "VM2 connects to 193.77.134.10 for DNS queries.",
      "options": [
       {
        "key": "A",
@@ -1652,264 +1380,7 @@
     },
     {
      "key": "3",
-     "label": "After 395 days, fabrikam.com users will be removed from the contoso.com tenant.",
-     "options": [
-      {
-       "key": "A",
-       "text": "Yes"
-      },
-      {
-       "key": "B",
-       "text": "No"
-      }
-     ]
-    }
-   ],
-   "correct": [
-    "1:B",
-    "2:A",
-    "3:A"
-   ],
-   "nota": {
-    "agrees": true,
-    "answer": [
-     "1:B",
-     "2:A",
-     "3:A"
-    ],
-    "note": "El paquete solo admite organizaciones conectadas, y litwareinc.com no lo es. Las asignaciones caducan a los 365 días y se pierde Group1; como está activado quitar al usuario externo a los 30 días de perder su última asignación, a los 395 días sale del inquilino."
-   },
-   "topic": "Identidades y gobierno"
-  },
-  {
-   "n": 43,
-   "text": "You have an Azure subscription named Subscription1 that contains a virtual network named VNet1. VNet1 is in a resource group named RG1.\n\nSubscription1 has a user named User1. User1 has the following roles:\n\n• Reader\n• Security Admin\n• Security Reader\n\nYou need to ensure that User1 can assign the Reader role for VNet1 to other users.\n\nWhat should you do?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Assign User1 the Network Contributor role for VNet1."
-    },
-    {
-     "key": "B",
-     "text": "Remove User1 from the Security Reader role for Subscription1. Assign User1 the Contributor role for RG1."
-    },
-    {
-     "key": "C",
-     "text": "Assign User1 the Owner role for VNet1."
-    },
-    {
-     "key": "D",
-     "text": "Assign User1 the Network Contributor role for RG1."
-    }
-   ],
-   "correct": [
-    "C"
-   ],
-   "multi": false,
-   "nota": {
-    "agrees": true,
-    "answer": [
-     "C"
-    ],
-    "note": "Owner sobre VNet1 permite asignar roles en ese recurso; User Access Administrator sería lo mínimo, pero no está entre las opciones.",
-    "why": {
-     "A": "Network Contributor no puede asignar roles.",
-     "B": "Contributor no puede asignar roles.",
-     "D": "Network Contributor no puede asignar roles."
-    }
-   },
-   "topic": "Identidades y gobierno"
-  },
-  {
-   "n": 44,
-   "text": "You have an Azure subscription that contains the users shown in the following table.\n\n[Imagen 1]\n\nThe groups are configured as shown in the following table.\n\n[Imagen 2]\n\nYou have a resource group named RG1 as shown in the following exhibit.\n\n[Imagen 3]\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.\n\nNOTE: Each correct selection is worth one point.",
-   "images": [
-    "https://img.examtopics.com/az-104/image627.png",
-    "https://img.examtopics.com/az-104/image628.png",
-    "https://img.examtopics.com/az-104/image629.png"
-   ],
-   "type": "hotspot",
-   "boxes": [
-    {
-     "key": "1",
-     "label": "You can assign User2 the Owner role for RG1 by adding Group2 as a member of Group1.",
-     "options": [
-      {
-       "key": "A",
-       "text": "Yes"
-      },
-      {
-       "key": "B",
-       "text": "No"
-      }
-     ]
-    },
-    {
-     "key": "2",
-     "label": "You can assign User3 the Owner role for RG1 by adding Group3 as a member of Group1.",
-     "options": [
-      {
-       "key": "A",
-       "text": "Yes"
-      },
-      {
-       "key": "B",
-       "text": "No"
-      }
-     ]
-    },
-    {
-     "key": "3",
-     "label": "You can assign User3 the Owner role for RG1 by assigning the Owner role to Group3 for RG1.",
-     "options": [
-      {
-       "key": "A",
-       "text": "Yes"
-      },
-      {
-       "key": "B",
-       "text": "No"
-      }
-     ]
-    }
-   ],
-   "correct": [
-    "1:B",
-    "2:B",
-    "3:A"
-   ],
-   "nota": {
-    "agrees": true,
-    "answer": [
-     "1:B",
-     "2:B",
-     "3:A"
-    ],
-    "note": "Group1 es un grupo al que se pueden asignar roles de Azure AD, y esos grupos no admiten otros grupos como miembros. Por eso no se puede anidar Group2 ni Group3 dentro de Group1. Lo que sí funciona es dar el rol Owner directamente a Group3 en RG1."
-   },
-   "topic": "Identidades y gobierno"
-  },
-  {
-   "n": 45,
-   "text": "You have an Azure subscription named Subscription1 that contains a virtual network named VNet1. VNet1 is in a resource group named RG1.\n\nSubscription1 has a user named User1. User1 has the following roles:\n\n• Reader\n• Security Admin\n• Security Reader\n\nYou need to ensure that User1 can assign the Reader role for VNet1 to other users.\n\nWhat should you do?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Remove User1 from the Security Reader role for Subscript on 1. Assign User1 the Contributor role for RG1."
-    },
-    {
-     "key": "B",
-     "text": "Assign User1 the Owner role for VNet1."
-    },
-    {
-     "key": "C",
-     "text": "Remove User1 from the Security Reader and Reader roles for Subscription1. Assign User1 the Contributor role for Subscription 1."
-    },
-    {
-     "key": "D",
-     "text": "Assign User1 the Contributor role for VNet1."
-    }
-   ],
-   "correct": [
-    "B"
-   ],
-   "multi": false,
-   "nota": {
-    "agrees": true,
-    "answer": [
-     "B"
-    ],
-    "note": "Owner sobre VNet1 permite asignar el rol Reader en VNet1.",
-    "why": {
-     "A": "Contributor no puede asignar roles.",
-     "C": "Contributor no puede asignar roles.",
-     "D": "Contributor no puede asignar roles."
-    }
-   },
-   "topic": "Identidades y gobierno"
-  },
-  {
-   "n": 46,
-   "text": "Your on-premises network contains a VPN gateway.\n\nYou have an Azure subscription that contains the resources shown in the following table.\n\n[Imagen 1]\n\nYou need to ensure that all the traffic from VM1 to storage1 travels across the Microsoft backbone network.\n\nWhat should you configure?",
-   "images": [
-    "https://img.examtopics.com/az-104/image646.png"
-   ],
-   "options": [
-    {
-     "key": "A",
-     "text": "Azure Application Gateway"
-    },
-    {
-     "key": "B",
-     "text": "private endpoints"
-    },
-    {
-     "key": "C",
-     "text": "a network security group (NSG)"
-    },
-    {
-     "key": "D",
-     "text": "Azure Virtual WAN"
-    }
-   ],
-   "correct": [
-    "B"
-   ],
-   "multi": false,
-   "nota": {
-    "agrees": true,
-    "answer": [
-     "B"
-    ],
-    "note": "Un punto de conexión privado da a storage1 una IP privada en la red virtual, y el tráfico desde VM1 va por la red troncal de Microsoft.",
-    "why": {
-     "A": "Application Gateway es un equilibrador web; no cambia cómo VM1 llega al almacenamiento.",
-     "C": "Un NSG filtra tráfico pero no cambia su ruta.",
-     "D": "Virtual WAN no hace falta para esto."
-    }
-   },
-   "topic": "Redes"
-  },
-  {
-   "n": 47,
-   "text": "You have an Azure subscription that contains a user named User1 and the resources shown in the following table.\n\n[Imagen 1]\n\nNSG1 is associated to networkinterface1.\n\nUser1 has role assignments for NSG1 as shown in the following table.\n\n[Imagen 2]\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.\n\nNOTE: Each correct selection is worth one point.",
-   "images": [
-    "https://img.examtopics.com/az-104/image647.png",
-    "https://img.examtopics.com/az-104/image648.png"
-   ],
-   "type": "hotspot",
-   "boxes": [
-    {
-     "key": "1",
-     "label": "User1 can create a storage account in RG1.",
-     "options": [
-      {
-       "key": "A",
-       "text": "Yes"
-      },
-      {
-       "key": "B",
-       "text": "No"
-      }
-     ]
-    },
-    {
-     "key": "2",
-     "label": "User1 can modify the DNS settings of networkinterface1.",
-     "options": [
-      {
-       "key": "A",
-       "text": "Yes"
-      },
-      {
-       "key": "B",
-       "text": "No"
-      }
-     ]
-    },
-    {
-     "key": "3",
-     "label": "User1 can create an inbound security rule to filter inbound traffic to networkinterface1.",
+     "label": "VM3 connects to 192.168.10.15 for DNS queries.",
      "options": [
       {
        "key": "A",
@@ -1934,51 +1405,217 @@
      "2:B",
      "3:A"
     ],
-    "note": "User1 hereda Storage Account Contributor del grupo de recursos, así que puede crear cuentas de almacenamiento. Sobre la NIC solo hereda Reader, por lo que no cambia su DNS. Es Contributor directamente en NSG1, que está asociado a la NIC, así que puede crear reglas de entrada."
+    "note": "El DNS configurado en la NIC tiene prioridad sobre el de la red virtual. VM1 no tiene DNS en la NIC y usa el de VNET1 (193.77.134.10). VM2 y VM3 tienen 192.168.10.15 en la NIC y usan ese."
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Redes"
   },
   {
-   "n": 48,
-   "text": "You have an Azure subscription named Subscription1 that contains a virtual network named VNet1. VNet1 is in a resource group named RG1.\n\nSubscription1 has a user named User1. User1 has the following roles:\n\n• Reader\n• Security Admin\n• Security Reader\n\nYou need to ensure that User1 can assign the Reader role for VNet1 to other users.\n\nWhat should you do?",
+   "n": 29,
+   "text": "You have an Azure subscription named Subscription1 that contains virtual network named VNet1. VNet1 is in a resource group named RG1.\n\nUser named User1 has the following roles for Subscription1:\n\n• Reader\n• Security Admin\n• Security Reader\n\nYou need to ensure that User1 can assign the Reader role for VNet1 to other users.\nWhat should you do?",
    "options": [
     {
      "key": "A",
-     "text": "Remove User1 from the Security Reader role for Subscription1. Assign User1 the Contributor role for RG1."
-    },
-    {
-     "key": "B",
-     "text": "Assign User1 the Access Administrator role for VNet1."
-    },
-    {
-     "key": "C",
      "text": "Remove User1 from the Security Reader and Reader roles for Subscription1. Assign User1 the Contributor role for Subscription1."
     },
     {
+     "key": "B",
+     "text": "Remove User1 from the Security Reader role for Subscription1. Assign User1 the Contributor role for RG1."
+    },
+    {
+     "key": "C",
+     "text": "Assign User1 the Network Contributor role for VNet1."
+    },
+    {
      "key": "D",
-     "text": "Assign User1 the Network Contributor role for RG1."
+     "text": "Assign User1 the User Access Administrator role for VNet1."
     }
    ],
    "correct": [
-    "B"
+    "D"
    ],
    "multi": false,
    "nota": {
     "agrees": true,
     "answer": [
-     "B"
+     "D"
     ],
-    "note": "Es el rol User Access Administrator sobre VNet1: permite asignar roles en ese recurso con el mínimo privilegio.",
+    "note": "User Access Administrator sobre VNet1 es el rol mínimo que permite asignar Reader en ese recurso.",
     "why": {
      "A": "Contributor no puede asignar roles.",
-     "C": "Contributor no puede asignar roles, aunque sea en toda la suscripción.",
-     "D": "Network Contributor no puede asignar roles."
+     "B": "Contributor no puede asignar roles.",
+     "C": "Network Contributor no puede asignar roles."
     }
    },
    "topic": "Identidades y gobierno"
   },
   {
-   "n": 49,
+   "n": 30,
+   "text": "You have an Azure virtual machine named VM1 that connects to a virtual network named VNet1. VM1 has the following configurations:\n• Subnet: 10.0.0.0/24\n• Availability set: AVSet\n• Network security group (NSG): None\n• Private IP address: 10.0.0.4 (dynamic)\n• Public IP address: 40.90.219.6 (dynamic)\nYou deploy a standard, Internet-facing load balancer named slb1.\nYou need to configure slb1 to allow connectivity to VM1.\nWhich changes should you apply to VM1 as you configure slb1? To answer, select the appropriate options in the answer area.\nNOTE: Each correct selection is worth one point.",
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "Before you create a backend pool on slb1, you must:",
+     "options": [
+      {
+       "key": "A",
+       "text": "Create and assign an NSG to VM1"
+      },
+      {
+       "key": "B",
+       "text": "Remove the public IP address from VM1"
+      },
+      {
+       "key": "C",
+       "text": "Change the private IP address of VM1 to static"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "Before you can connect to VM1 from slb1, you must:",
+     "options": [
+      {
+       "key": "A",
+       "text": "Create and configure an NSG"
+      },
+      {
+       "key": "B",
+       "text": "Remove the public IP address from VM1"
+      },
+      {
+       "key": "C",
+       "text": "Change the private IP address of VM1 to static"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:B",
+    "2:A"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:B",
+     "2:A"
+    ],
+    "note": "La IP pública dinámica de VM1 es Basic, y un equilibrador Standard no admite VM con IP Basic, así que hay que quitarla. El equilibrador Standard es seguro por defecto: sin un NSG que lo permita no entra tráfico."
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 31,
+   "text": "You have an Azure virtual machine named VM1 that runs Windows Server 2019.\nYou save VM1 as a template named Template1 to the Azure Resource Manager library.\nYou plan to deploy a virtual machine named VM2 from Template1.\nWhat can you configure during the deployment of VM2?",
+   "options": [
+    {
+     "key": "A",
+     "text": "operating system"
+    },
+    {
+     "key": "B",
+     "text": "administrator username"
+    },
+    {
+     "key": "C",
+     "text": "virtual machine size"
+    },
+    {
+     "key": "D",
+     "text": "resource group"
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Al desplegar desde una plantilla guardada se elige la suscripción y el grupo de recursos; el resto está fijado en la plantilla.",
+    "why": {
+     "A": "El sistema operativo lo define la plantilla.",
+     "B": "El nombre de administrador lo define la plantilla.",
+     "C": "El tamaño de la VM lo define la plantilla."
+    }
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 32,
+   "text": "You have an Azure subscription that contains the virtual networks shown in the following table.\n[Imagen 1]\nYou have the virtual machines shown in the following table.\n[Imagen 2]\nYou have the virtual network interfaces shown in the following table.\n[Imagen 3]\nServer1 is a DNS server that contains the resources shown in the following table.\n[Imagen 4]\nYou have an Azure private DNS zone named contoso.com that has a virtual network link to VNET2 and the records shown in the following table.\n[Imagen 5]\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://winitexam.com/static/microsoft/AZ-104_images/AZ-104_406Q_1.png",
+    "https://winitexam.com/static/microsoft/AZ-104_images/AZ-104_406Q_2.png",
+    "https://winitexam.com/static/microsoft/AZ-104_images/AZ-104_406Q_3.png",
+    "https://winitexam.com/static/microsoft/AZ-104_images/AZ-104_406Q_4.png",
+    "https://winitexam.com/static/microsoft/AZ-104_images/AZ-104_406Q_5.png"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "Server2 resolves host2.contoso.com to 131.107.50.50.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "Server2 resolves host1.contoso.com to 131.107.10.15.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    },
+    {
+     "key": "3",
+     "label": "Server3 resolves host2.contoso.com to 131.107.50.50.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:B",
+    "2:A",
+    "3:B"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:B",
+     "2:A",
+     "3:B"
+    ],
+    "note": "NIC2 usa como DNS a Server1 (10.10.0.4), que es autoritativo para contoso.com y solo tiene Host1 con 131.107.10.15; para host2 responde que no existe. NIC3 hereda el DNS de VNET2, que también es 10.10.0.4, así que Server3 tampoco usa la zona privada y no resuelve host2."
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 33,
    "text": "You have three Azure subscriptions named Sub1, Sub2, and Sub3 that are linked to an Azure AD tenant.\n\nThe tenant contains a user named User1, a security group named Group1, and a management group named MG1. User is a member of Group1.\n\nSub1 and Sub2 are members of MG1. Sub1 contains a resource group named RG1. RG1 contains five Azure functions.\n\nYou create the following role assignments for MG1:\n\n• Group1: Reader\n• User1: User Access Administrator\n\nYou assign User the Virtual Machine Contributor role for Sub1 and Sub2.",
    "type": "hotspot",
    "boxes": [
@@ -2042,27 +1679,71 @@
    "topic": "Identidades y gobierno"
   },
   {
-   "n": 50,
-   "text": "You have an Azure subscription that contains the resources shown in the following table.\n\n[Imagen 1]\n\nYou need to assign User1 the Storage File Data SMB Share Contributor role for share1.\n\nWhat should you do first?",
+   "n": 34,
+   "text": "You have an Azure subscription that contains the resources in the following table.\n[Imagen 1]\n\nTo which subnets can you apply NSG1?",
    "images": [
-    "https://img.examtopics.com/az-104/image657.png"
+    "https://www.examtopics.com/assets/media/exam-media/04223/0036300001.png"
    ],
    "options": [
     {
      "key": "A",
-     "text": "Enable identity-based data access for the file shares in storage1."
+     "text": "the subnets on VNet1 only"
     },
     {
      "key": "B",
-     "text": "Modify the security profile for the file shares in storage1."
+     "text": "the subnets on VNet2 and VNet3 only"
     },
     {
      "key": "C",
-     "text": "Select Default to Azure Active Directory authorization in the Azure portal for storage1."
+     "text": "the subnets on VNet2 only"
     },
     {
      "key": "D",
-     "text": "Configure Access control (IAM) for share1."
+     "text": "the subnets on VNet3 only"
+    },
+    {
+     "key": "E",
+     "text": "the subnets on VNet1, VNet2, and VNet3"
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Un NSG solo se puede asociar a subredes de su misma región. NSG1 está en East US, igual que VNet3.",
+    "why": {
+     "A": "VNet1 está en West US.",
+     "B": "VNet2 está en West US.",
+     "C": "VNet2 está en West US.",
+     "E": "VNet1 y VNet2 están en West US."
+    }
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 35,
+   "text": "You are planning the move of App1 to Azure.\nYou create a network security group (NSG).\nYou need to recommend a solution to provide users with access to App1.\nWhat should you recommend?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Create an incoming security rule for port 443 from the Internet. Associate the NSG to the subnet that contains the web servers."
+    },
+    {
+     "key": "B",
+     "text": "Create an outgoing security rule for port 443 from the Internet. Associate the NSG to the subnet that contains the web servers."
+    },
+    {
+     "key": "C",
+     "text": "Create an incoming security rule for port 443 from the Internet. Associate the NSG to all the subnets."
+    },
+    {
+     "key": "D",
+     "text": "Create an outgoing security rule for port 443 from the Internet. Associate the NSG to all the subnets."
     }
    ],
    "correct": [
@@ -2074,34 +1755,27 @@
     "answer": [
      "A"
     ],
-    "note": "Antes de asignar roles de datos SMB a usuarios de Azure AD hay que habilitar el acceso basado en identidad para los recursos compartidos de storage1. Sin eso, el rol no sirve para montar el recurso (por eso se descarta empezar por IAM, la D, que es la otra respuesta votada).",
+    "note": "Hay que permitir el 443 entrante desde Internet y aplicar el NSG solo a la subred de los servidores web.",
     "why": {
-     "B": "El perfil de seguridad de los recursos compartidos ajusta protocolos y cifrado, no habilita la identidad.",
-     "C": "Esa opción afecta al acceso del portal a blobs, no a SMB.",
-     "D": "El IAM va después: el rol solo funciona si antes se habilita la autenticación por identidad."
+     "B": "El tráfico desde Internet es entrante, no saliente.",
+     "C": "Asociarlo a todas las subredes expondría más de lo necesario.",
+     "D": "El tráfico desde Internet es entrante, no saliente."
     }
    },
-   "topic": "Almacenamiento"
+   "topic": "Redes"
   },
   {
-   "n": 51,
-   "text": "You have an Azure subscription named Subscription1 that contains a virtual network named VNet1. VNet1 is in a resource group named RG1.\n\nSubscription1 has a user named User1. User1 has the following roles:\n\n• Reader\n• Security Admin\n• Security Reader\n\nYou need to ensure that User1 can assign the Reader role for VNet1 to other users.\n\nWhat should you do?",
+   "n": 36,
+   "series": "sbc2929",
+   "text": "You have an Azure subscription that contains 10 virtual networks. The virtual networks are hosted in separate resource groups.\nAnother administrator plans to create several network security groups (NSGs) in the subscription.\nYou need to ensure that when an NSG is created, it automatically blocks TCP port 8080 between the virtual networks.\nSolution: You create a resource lock, and then you assign the lock to the subscription.\nDoes this meet the goal?",
    "options": [
     {
      "key": "A",
-     "text": "Remove User1 from the Security Reader role for Subscription1. Assign User1 the Contributor role for RG1."
+     "text": "Yes"
     },
     {
      "key": "B",
-     "text": "Assign User1 the User Access Administrator role for VNet1."
-    },
-    {
-     "key": "C",
-     "text": "Remove User1 from the Security Reader and Reader roles for Subscription1."
-    },
-    {
-     "key": "D",
-     "text": "Assign User1 the Contributor role for VNet1."
+     "text": "No"
     }
    ],
    "correct": [
@@ -2113,28 +1787,648 @@
     "answer": [
      "B"
     ],
-    "note": "User Access Administrator sobre VNet1 permite asignar roles ahí con el mínimo privilegio.",
-    "why": {
-     "A": "Contributor no puede asignar roles.",
-     "C": "Quitar roles no le da permiso de asignar.",
-     "D": "Contributor no puede asignar roles."
+    "note": "Un bloqueo de recursos impide borrar o modificar recursos, pero no añade reglas a los NSG nuevos."
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 37,
+   "text": "You have an Azure subscription that contains the resources shown in the following table.\n[Imagen 1]\nYou need to load balance HTTPS connections to vm1 and vm2 by using lb1.\nWhich three actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the\ncorrect order.",
+   "images": [
+    "https://winitexam.com/static/microsoft/AZ-104_images/AZ-104_402Q_1.png"
+   ],
+   "type": "order",
+   "options": [
+    {
+     "key": "A",
+     "text": "Remove nsg1."
+    },
+    {
+     "key": "B",
+     "text": "Remove the public IP addresses from vm1 and vm2."
+    },
+    {
+     "key": "C",
+     "text": "Create a health probe and backend pool on lb1."
+    },
+    {
+     "key": "D",
+     "text": "Create an availability set."
+    },
+    {
+     "key": "E",
+     "text": "Create a load balancing rule on lb1."
     }
+   ],
+   "correct": [
+    "B",
+    "C",
+    "E"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B",
+     "C",
+     "E"
+    ],
+    "note": "Un equilibrador Standard no acepta en su back-end VM con IP pública Basic, así que primero hay que quitarlas. Después se crean el sondeo y el grupo de back-end, que la regla de equilibrio necesita, y por último la regla. nsg1 ya permite el 443 y no hace falta un conjunto de disponibilidad."
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 38,
+   "text": "You have an Azure subscription named Subscription1 that contains an Azure Log Analytics workspace named Workspace1.\nYou need to view the error events from a table named Event.\nWhich query should you run in Workspace1?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Get-Event Event | where {$_.EventType == \"error\"}"
+    },
+    {
+     "key": "B",
+     "text": "Event | search \"error\""
+    },
+    {
+     "key": "C",
+     "text": "select * from Event where EventType == \"error\""
+    },
+    {
+     "key": "D",
+     "text": "search in (Event) * | where EventType -eq \"error\""
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Event | search \"error\" es KQL válido y busca error en todas las columnas de la tabla Event.",
+    "why": {
+     "A": "Get-Event es PowerShell.",
+     "C": "Es SQL, no KQL.",
+     "D": "Usa el operador -eq de PowerShell, que no existe en KQL."
+    }
+   },
+   "topic": "Supervisión y copias de seguridad"
+  },
+  {
+   "n": 39,
+   "series": "sdd99f8",
+   "text": "You have an Azure Active Directory (Azure AD) tenant named contoso.com.\nYou have a CSV file that contains the names and email addresses of 500 external users.\nYou need to create a guest user account in contoso.com for each of the 500 external users.\nSolution: From Azure AD in the Azure portal, you use the Bulk create user operation.\nDoes this meet the goal?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Yes"
+    },
+    {
+     "key": "B",
+     "text": "No"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "No. Crear usuarios en bloque genera cuentas miembro. Para invitados existe la operación de invitación en bloque (Bulk invite)."
+   },
+   "topic": "Identidades y gobierno"
+  },
+  {
+   "n": 40,
+   "text": "You have five Azure virtual machines that run Windows Server 2016. The virtual machines are configured as web servers.\nYou have an Azure load balancer named LB1 that provides load balancing services for the virtual machines.\nYou need to ensure that visitors are serviced by the same web server for each request.\nWhat should you configure?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Floating IP (direct server return) to Enabled"
+    },
+    {
+     "key": "B",
+     "text": "Floating IP (direct server return) to Disabled"
+    },
+    {
+     "key": "C",
+     "text": "a health probe"
+    },
+    {
+     "key": "D",
+     "text": "Session persistence to Client IP and Protocol"
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "La persistencia de sesión por IP del cliente y protocolo envía al visitante siempre al mismo servidor.",
+    "why": {
+     "A": "La IP flotante no da afinidad de sesión.",
+     "B": "La IP flotante no da afinidad de sesión.",
+     "C": "El sondeo de estado no da afinidad."
+    }
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 41,
+   "text": "Your on-premises network contains a VPN gateway.\n\nYou have an Azure subscription that contains the resources shown in the following table.\n\n[Imagen 1]\n\nYou need to ensure that all the traffic from VM1 to storage1 travels across the Microsoft backbone network.\n\nWhat should you configure?",
+   "images": [
+    "https://img.examtopics.com/az-104/image768.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "Azure AD Application Proxy"
+    },
+    {
+     "key": "B",
+     "text": "private endpoints"
+    },
+    {
+     "key": "C",
+     "text": "a network security group (NSG)"
+    },
+    {
+     "key": "D",
+     "text": "Azure Peering Service"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Un punto de conexión privado da a storage1 una IP privada en la red virtual, y el tráfico desde VM1 va por la red troncal de Microsoft.",
+    "why": {
+     "A": "Application Proxy publica apps web locales; no sirve aquí.",
+     "C": "Un NSG filtra pero no cambia la ruta.",
+     "D": "Peering Service mejora la conexión de internet hacia Microsoft desde tu proveedor; no aplica a una VM de Azure."
+    }
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 42,
+   "series": "s0458c2",
+   "text": "Your company has a Microsoft SQL Server Always On availability group configured on their Azure virtual machines (VMs).\nYou need to configure an Azure internal load balancer as a listener for the availability group.\nSolution: You create an HTTP health probe on port 1433.\nDoes the solution meet the goal?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Yes"
+    },
+    {
+     "key": "B",
+     "text": "No"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "No. Para el agente de escucha de un grupo Always On, la sonda debe ser TCP en un puerto de sonda propio (por ejemplo 59999), no HTTP en el 1433."
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 43,
+   "text": "You have an Azure subscription that contains a storage account named storage1 in the North Europe Azure region.\n\nYou need to ensure that when blob data is added to storage1, a secondary copy is created in the East US region. The solution must minimize administrative effort.\n\nWhat should you configure?",
+   "options": [
+    {
+     "key": "A",
+     "text": "operational backup"
+    },
+    {
+     "key": "B",
+     "text": "object replication"
+    },
+    {
+     "key": "C",
+     "text": "geo-redundant storage (GRS)"
+    },
+    {
+     "key": "D",
+     "text": "a lifecycle management rule"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "La replicación de objetos copia los blobs de forma asíncrona a una cuenta de otra región que elijas, como East US.",
+    "why": {
+     "A": "La copia de seguridad operativa es local, no a otra región.",
+     "C": "GRS replica a la región emparejada de North Europe (West Europe), no a East US.",
+     "D": "Las reglas de ciclo de vida cambian niveles o borran; no copian."
+    }
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 44,
+   "text": "Your company has three offices. The offices are located in Miami, Los Angeles, and New York. Each office contains datacenter.\nYou have an Azure subscription that contains resources in the East US and West US Azure regions. Each region contains a virtual network. The virtual networks\nare peered.\nYou need to connect the datacenters to the subscription. The solution must minimize network latency between the datacenters.\nWhat should you create?",
+   "options": [
+    {
+     "key": "A",
+     "text": "three Azure Application Gateways and one On-premises data gateway"
+    },
+    {
+     "key": "B",
+     "text": "three virtual hubs and one virtual WAN"
+    },
+    {
+     "key": "C",
+     "text": "three virtual WANs and one virtual hub"
+    },
+    {
+     "key": "D",
+     "text": "three On-premises data gateways and one Azure Application Gateway"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Virtual WAN conecta varias sedes a través de la red troncal de Microsoft: una Virtual WAN con un hub virtual por cada ubicación reduce la latencia entre centros de datos.",
+    "why": {
+     "A": "Application Gateway y la puerta de enlace de datos local no conectan centros de datos.",
+     "C": "Solo hace falta una Virtual WAN; lo que se multiplica son los hubs.",
+     "D": "Las puertas de enlace de datos locales no conectan redes."
+    }
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 45,
+   "text": "Your company has an Azure Active Directory (Azure AD) subscription.\nYou need to deploy five virtual machines (VMs) to your company's virtual network subnet.\nThe VMs will each have both a public and private IP address. Inbound and outbound security rules for all of these virtual machines must be identical.\nWhich of the following is the least amount of network interfaces needed for this configuration?",
+   "options": [
+    {
+     "key": "A",
+     "text": "5"
+    },
+    {
+     "key": "B",
+     "text": "10"
+    },
+    {
+     "key": "C",
+     "text": "20"
+    },
+    {
+     "key": "D",
+     "text": "40"
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Cada VM necesita al menos una interfaz de red, y esa única NIC puede llevar a la vez la IP privada y la pública. Con cinco VMs bastan cinco NICs.",
+    "why": {
+     "B": "10 supone dos NICs por VM, que no hacen falta.",
+     "C": "20 no tiene sentido para cinco VMs.",
+     "D": "40 no tiene sentido para cinco VMs."
+    }
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 46,
+   "text": "You have an Azure web app named App1. App1 has the deployment slots shown in the following table:\n[Imagen 1]\n\nIn webapp1-test, you test several changes to App1.\nYou back up App1.\nYou swap webapp1-test for webapp1-prod and discover that App1 is experiencing performance issues.\nYou need to revert to the previous version of App1 as quickly as possible.\nWhat should you do?",
+   "images": [
+    "https://www.examtopics.com/assets/media/exam-media/04223/0030900002.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "Redeploy App1"
+    },
+    {
+     "key": "B",
+     "text": "Swap the slots"
+    },
+    {
+     "key": "C",
+     "text": "Clone App1"
+    },
+    {
+     "key": "D",
+     "text": "Restore the backup of App1"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Tras un intercambio, la versión anterior queda en el slot de pruebas; volver a intercambiar los slots es lo más rápido.",
+    "why": {
+     "A": "Volver a desplegar es más lento.",
+     "C": "Clonar crea otra app; no restaura la anterior.",
+     "D": "Restaurar una copia es más lento que el intercambio."
+    }
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 47,
+   "text": "You have an Azure subscription that contains the resources shown in the following table.\n\n[Imagen 1]\n\nYou need to configure a proximity placement group for VMSS1.\n\nWhich proximity placement groups should you use?",
+   "images": [
+    "https://img.examtopics.com/az-104/image790.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "Proximity2 only"
+    },
+    {
+     "key": "B",
+     "text": "Proximity1, Proximity2, and Proximity3"
+    },
+    {
+     "key": "C",
+     "text": "Proximity1 only"
+    },
+    {
+     "key": "D",
+     "text": "Proximity1 and Proximity3 only"
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Un grupo de proximidad tiene que estar en la misma región que el conjunto de escalado. Proximity1 es el único en West US, como VMSS1.",
+    "why": {
+     "A": "Proximity2 está en otra región.",
+     "B": "Proximity2 y Proximity3 están en otras regiones.",
+     "D": "Proximity3 está en otra región."
+    }
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 48,
+   "text": "Your company has three virtual machines (VMs) that are included in an availability set.\nYou try to resize one of the VMs, which returns an allocation failure message.\nIt is imperative that the VM is resized.\nWhich of the following actions should you take?",
+   "options": [
+    {
+     "key": "A",
+     "text": "You should only stop one of the VMs."
+    },
+    {
+     "key": "B",
+     "text": "You should stop two of the VMs."
+    },
+    {
+     "key": "C",
+     "text": "You should stop all three VMs."
+    },
+    {
+     "key": "D",
+     "text": "You should remove the necessary VM from the availability set."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Si el tamaño nuevo no está disponible en el clúster de hardware donde vive el conjunto de disponibilidad, hay que detener (desasignar) todas las VMs del conjunto para que se puedan reubicar en otro clúster.",
+    "why": {
+     "A": "Parar una sola VM no basta: las demás siguen ancladas al mismo clúster.",
+     "B": "Parar dos tampoco; hacen falta todas las del conjunto.",
+     "D": "Una VM no se puede sacar de un conjunto de disponibilidad; habría que recrearla."
+    }
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 49,
+   "text": "You plan to use Azure Network Watcher to perform the following tasks:\n• Task1: Identify a security rule that prevents a network packet from reaching an Azure virtual machine.\n• Task2: Validate outbound connectivity from an Azure virtual machine to an external host.\nWhich feature should you use for each task? To answer, select the appropriate options in the answer area.\nNOTE: Each correct selection is worth one point.",
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "Task1:",
+     "options": [
+      {
+       "key": "A",
+       "text": "IP flow verify"
+      },
+      {
+       "key": "B",
+       "text": "Next hop"
+      },
+      {
+       "key": "C",
+       "text": "Packet capture"
+      },
+      {
+       "key": "D",
+       "text": "Security group view"
+      },
+      {
+       "key": "E",
+       "text": "Traffic Analytics"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "Task2:",
+     "options": [
+      {
+       "key": "A",
+       "text": "Connection troubleshoot"
+      },
+      {
+       "key": "B",
+       "text": "IP flow verify"
+      },
+      {
+       "key": "C",
+       "text": "Next hop"
+      },
+      {
+       "key": "D",
+       "text": "NSG flow logs"
+      },
+      {
+       "key": "E",
+       "text": "Traffic Analytics"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:A",
+    "2:A"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:A",
+     "2:A"
+    ],
+    "note": "IP flow verify indica qué regla de seguridad bloquea un paquete. Connection troubleshoot comprueba la conexión de salida desde una VM hasta un host externo."
+   },
+   "topic": "Supervisión y copias de seguridad"
+  },
+  {
+   "n": 50,
+   "text": "You have an Azure subscription that has Traffic Analytics configured.\n\nYou deploy a new virtual machine named VM1 that has the following settings:\n\n• Region: East US\n• Virtual network: VNet1\n• NIC network security group: NSG1\n\nYou need to monitor VM1 traffic by using Traffic Analytics.\n\nWhich settings should you configure?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Diagnostic settings for VM1"
+    },
+    {
+     "key": "B",
+     "text": "NSG flow logs for NSG1"
+    },
+    {
+     "key": "C",
+     "text": "Diagnostic settings for NSG1"
+    },
+    {
+     "key": "D",
+     "text": "Insights for VM1"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Traffic Analytics se basa en los registros de flujo de NSG, así que hay que habilitarlos para NSG1.",
+    "why": {
+     "A": "La configuración de diagnóstico de la VM no da datos de flujo.",
+     "C": "La configuración de diagnóstico del NSG no son los registros de flujo.",
+     "D": "Insights de la VM no alimenta Traffic Analytics."
+    }
+   },
+   "topic": "Supervisión y copias de seguridad"
+  },
+  {
+   "n": 51,
+   "series": "sf41ea4",
+   "text": "Your company has an Azure Active Directory (Azure AD) tenant named weyland.com that is configured for hybrid coexistence with the on-premises Active\nDirectory domain.\nYou have a server named DirSync1 that is configured as a DirSync server.\nYou create a new user account in the on-premise Active Directory. You now need to replicate the user information to Azure AD immediately.\nSolution: You restart the NetLogon service on a domain controller.\nDoes the solution meet the goal?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Yes"
+    },
+    {
+     "key": "B",
+     "text": "No"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "No. Reiniciar el servicio NetLogon no tiene nada que ver con la sincronización hacia Azure AD; solo afecta a la autenticación en el dominio local."
    },
    "topic": "Identidades y gobierno"
   },
   {
    "n": 52,
-   "text": "You have an Azure AD tenant named adatum.com that contains the groups shown in the following table.\n\n[Imagen 1]\n\nAdatum.com contains the users shown in the following table.\n\n[Imagen 2]\n\nYou assign an Azure Active Directory Premium P2 license to Group1 as shown in the following exhibit.\n\n[Imagen 3]\n\nGroup2 is NOT directly assigned a license.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.\n\nNOTE: Each correct selection is worth one point.",
+   "series": "sdde794",
+   "text": "You have an Azure subscription that contains the resources shown in the following table.\n[Imagen 1]\nVM1 connects to VNET1.\nYou need to connect VM1 to VNET2.\nSolution: You turn off VM1, and then you add a new network interface to VM1.\nDoes this meet the goal?",
    "images": [
-    "https://img.examtopics.com/az-104/image666.png",
-    "https://img.examtopics.com/az-104/image667.png",
-    "https://img.examtopics.com/az-104/image668.png"
+    "https://winitexam.com/static/microsoft/AZ-104_images/AZ-104_248Q.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "Yes"
+    },
+    {
+     "key": "B",
+     "text": "No"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Una NIC tiene que estar en la misma región que la red virtual y que la VM. VNET2 está en East Asia y VM1 en West US, así que no se puede conectar VM1 a VNET2 añadiendo una NIC."
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 53,
+   "text": "You have an Azure subscription that contains a virtual network named VNET1 in the East US 2 region. A network interface named VM1-NI is connected to\nVNET1.\nYou successfully deploy the following Azure Resource Manager template.\n[Imagen 1]\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://winitexam.com/static/microsoft/AZ-104_images/AZ-104_62Q_1.jpg"
    ],
    "type": "hotspot",
    "boxes": [
     {
      "key": "1",
-     "label": "You can assign User1 the Microsoft Defender for Cloud Apps Discovery license.",
+     "label": "VM1 and VM2 can connect to VNET1",
      "options": [
       {
        "key": "A",
@@ -2148,7 +2442,7 @@
     },
     {
      "key": "2",
-     "label": "You can remove the Azure Active Directory Premium P2 license from User1.",
+     "label": "If an Azure datacenter becomes unavailable, VM1 or VM2 will be available.",
      "options": [
       {
        "key": "A",
@@ -2162,7 +2456,7 @@
     },
     {
      "key": "3",
-     "label": "User2 is assigned the Azure Active Directory Premium P2.",
+     "label": "If the East US 2 region becomes unavailable, VM1 or VM2 will be available.",
      "options": [
       {
        "key": "A",
@@ -2177,91 +2471,142 @@
    ],
    "correct": [
     "1:A",
-    "2:B",
+    "2:A",
     "3:B"
    ],
    "nota": {
     "agrees": true,
     "answer": [
      "1:A",
-     "2:B",
+     "2:A",
      "3:B"
     ],
-    "note": "El plan de Defender quedó desactivado en la licencia del grupo, pero se puede asignar directamente a User1. Una licencia heredada de un grupo no se puede quitar desde el usuario; hay que sacarlo del grupo. User2 está en Group2, anidado en Group1, y las licencias por grupo no llegan a grupos anidados."
+    "note": "Las dos VM están en East US 2, la región de VNET1, y usan interfaces de esa red. Están en zonas distintas (1 y 2), así que la caída de un centro de datos deja una disponible. Si cae toda la región, caen las dos."
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Proceso"
   },
   {
-   "n": 53,
-   "text": "You have a hybrid deployment of Azure Active Directory (Azure AD) that contains the users shown in the following table.\n\n[Imagen 1]\n\nYou need to modify the JobTitle and UsageLocation attributes for the users.\n\nFor which users can you modify the attributes from Azure AD? To answer, select the appropriate options in the answer area.\n\nNOTE: Each correct selection is worth one point.",
+   "n": 54,
+   "text": "You have web apps in the West US, Central US and East US Azure regions.\nYou have the App Service plans shown in the following table.\n[Imagen 1]\nYou plan to create an additional App Service plan named ASP5 that will use the Linux operating system.\nYou need to identify in which of the currently used locations you can deploy ASP5.\nWhat should you recommend?",
    "images": [
-    "https://img.examtopics.com/az-104/image683.png"
+    "https://winitexam.com/static/microsoft/AZ-104_images/AZ-104_292Q.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "West US, Central US, or East US"
+    },
+    {
+     "key": "B",
+     "text": "Central US only"
+    },
+    {
+     "key": "C",
+     "text": "East US only"
+    },
+    {
+     "key": "D",
+     "text": "West US only"
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Un plan Linux se puede crear en cualquiera de esas regiones. La antigua restricción era no mezclar Windows y Linux en el mismo grupo de recursos, no en la misma región.",
+    "why": {
+     "B": "East US y West US también son válidas.",
+     "C": "Central US y West US también son válidas.",
+     "D": "Central US y East US también son válidas."
+    }
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 55,
+   "text": "You have an Azure subscription that contains the resource groups shown in the following table.\n[Imagen 1]\nRG1 contains the resources shown in the following table.\n[Imagen 2]\nYou need to identify which resources you can move from RG1 to RG2, and which resources you can move from RG2 to RG1.\nWhich resources should you identify? To answer, select the appropriate options in the answer area.\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://winitexam.com/static/microsoft/AZ-104_images/AZ-104_375Q_1.png",
+    "https://winitexam.com/static/microsoft/AZ-104_images/AZ-104_375Q_2.png"
    ],
    "type": "hotspot",
    "boxes": [
     {
      "key": "1",
-     "label": "JobTitle:",
+     "label": "Resources that you can move from RG1 to RG2:",
      "options": [
       {
        "key": "A",
-       "text": "User1 only"
+       "text": "None"
       },
       {
        "key": "B",
-       "text": "User1 and User2 only"
+       "text": "IP1 only"
       },
       {
        "key": "C",
-       "text": "User1 and User3 only"
+       "text": "IP1 and storage1 only"
       },
       {
        "key": "D",
-       "text": "User1, User2, and User3"
+       "text": "IP1 and VNET1 only"
+      },
+      {
+       "key": "E",
+       "text": "IP1, VNET2, and storage1"
       }
      ]
     },
     {
      "key": "2",
-     "label": "UsageLocation:",
+     "label": "Resources that you can move from RG2 to RG1:",
      "options": [
       {
        "key": "A",
-       "text": "User1 only"
+       "text": "None"
       },
       {
        "key": "B",
-       "text": "User1 and User2 only"
+       "text": "IP2 only"
       },
       {
        "key": "C",
-       "text": "User1 and User3 only"
+       "text": "IP2 and storage2 only"
       },
       {
        "key": "D",
-       "text": "User1, User2, and User3"
+       "text": "IP2 and VNET2 only"
+      },
+      {
+       "key": "E",
+       "text": "IP2, VNET2, and storage2"
       }
      ]
     }
    ],
    "correct": [
-    "1:C",
-    "2:D"
+    "1:E",
+    "2:E"
    ],
    "nota": {
     "agrees": true,
     "answer": [
-     "1:C",
-     "2:D"
+     "1:E",
+     "2:E"
     ],
-    "note": "JobTitle viene de Active Directory local en los usuarios sincronizados (User2), así que en Azure AD solo se cambia en User1 y User3. UsageLocation es un atributo propio de Azure AD y se puede cambiar en todos."
+    "note": "Los bloqueos de borrado (en RG2 y en storage2) no impiden mover recursos: solo evitan que se eliminen. IP públicas, redes virtuales y cuentas de almacenamiento admiten el traslado entre grupos, así que el banco da por movibles todos los recursos en ambos sentidos."
    },
    "topic": "Identidades y gobierno"
   },
   {
-   "n": 54,
-   "series": "s4fd7d7",
-   "text": "You have an Azure Active Directory (Azure AD) tenant named contoso.com.\n\nYou have a CSV file that contains the names and email addresses of 500 external users.\n\nYou need to create a guest user account in contoso.com for each of the 500 external users.\n\nSolution: You create a PowerShell script that runs the New-MgUser cmdlet for each external user.\n\nDoes this meet the goal?",
+   "n": 56,
+   "series": "sc58e12",
+   "text": "You have an Azure container registry named Registry1 that contains an image named image1.\n\nYou receive an error message when you attempt to deploy a container instance by using image1.\n\nYou need to be able to deploy a container instance by using image1.\n\nSolution: You assign the AcrPull role to ACR-Tasks-Network for Registry1.\n\nDoes this meet the goal?",
    "options": [
     {
      "key": "A",
@@ -2281,56 +2626,150 @@
     "answer": [
      "B"
     ],
-    "note": "No. New-MgUser crea usuarios miembros del inquilino, no invitados; para invitados hace falta una invitación (New-MgInvitation)."
+    "note": "ACR-Tasks-Network es una identidad interna de ACR Tasks; asignarle AcrPull no da permiso a la instancia de contenedor para extraer la imagen."
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Proceso"
   },
   {
-   "n": 55,
-   "series": "s4fd7d7",
-   "text": "You have an Azure Active Directory (Azure AD) tenant named contoso.com.\n\nYou have a CSV file that contains the names and email addresses of 500 external users.\n\nYou need to create a guest user account in contoso.com for each of the 500 external users.\n\nSolution: You create a PowerShell script that runs the New-MgInvitation cmdlet for each external user.\n\nDoes this meet the goal?",
+   "n": 57,
+   "text": "You have an Azure subscription that has a Recovery Services vault named Vault1. The subscription contains the virtual machines shown in the following table:\n[Imagen 1]\n\nYou plan to schedule backups to occur every night at 23:00.\nWhich virtual machines can you back up by using Azure Backup?",
+   "images": [
+    "https://www.examtopics.com/assets/media/exam-media/04223/0052600001.png"
+   ],
    "options": [
     {
      "key": "A",
-     "text": "Yes"
+     "text": "VM1 and VM3 only"
     },
     {
      "key": "B",
-     "text": "No"
+     "text": "VM1, VM2, VM3 and VM4"
+    },
+    {
+     "key": "C",
+     "text": "VM1 and VM2 only"
+    },
+    {
+     "key": "D",
+     "text": "VM1 only"
     }
    ],
    "correct": [
-    "A"
+    "B"
    ],
    "multi": false,
    "nota": {
     "agrees": true,
     "answer": [
-     "A"
+     "B"
     ],
-    "note": "Sí. New-MgInvitation (Microsoft Graph) crea la invitación B2B y la cuenta de invitado; en un bucle sobre el CSV sirve para los 500 usuarios."
+    "note": "Azure Backup puede hacer copias de las cuatro VM con la programación nocturna, sin importar el sistema operativo ni el estado de la tabla.",
+    "why": {
+     "A": "VM2 y VM4 también se pueden proteger.",
+     "C": "VM3 y VM4 también se pueden proteger.",
+     "D": "Las otras tres VM también se pueden proteger."
+    }
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Supervisión y copias de seguridad"
   },
   {
-   "n": 56,
-   "text": "You have an Azure subscription named Subscription1 that contains virtual network named VNet1. VNet1 is in a resource group named RG1.\n\nA user named User1 has the following roles for Subscription1:\n\n• Reader\n• Security Admin\n• Security Reader\n\nYou need to ensure that User1 can assign the Reader role for VNet1 to other users.\n\nWhat should you do?",
+   "n": 58,
+   "text": "You have an Azure subscription named Subscription1 that contains a virtual network VNet1.\nYou add the users in the following table.\n[Imagen 1]\nWhich user can perform each configuration? To answer, select the appropriate options in the answer area.\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://winitexam.com/static/microsoft/AZ-104_images/AZ-104_84Q_1.png"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "Add a subnet to VNet1:",
+     "options": [
+      {
+       "key": "A",
+       "text": "User1 only"
+      },
+      {
+       "key": "B",
+       "text": "User3 only"
+      },
+      {
+       "key": "C",
+       "text": "User1 and User3 only"
+      },
+      {
+       "key": "D",
+       "text": "User2 and User3 only"
+      },
+      {
+       "key": "E",
+       "text": "User1, User2, and User3"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "Assign a user the Reader role to VNet1:",
+     "options": [
+      {
+       "key": "A",
+       "text": "User1 only"
+      },
+      {
+       "key": "B",
+       "text": "User2 only"
+      },
+      {
+       "key": "C",
+       "text": "User3 only"
+      },
+      {
+       "key": "D",
+       "text": "User1 and User2 only"
+      },
+      {
+       "key": "E",
+       "text": "User2 and User3 only"
+      },
+      {
+       "key": "F",
+       "text": "User1, User2, and User3"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:C",
+    "2:A"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:C",
+     "2:A"
+    ],
+    "note": "Owner y Network Contributor pueden modificar la red y crear subredes; Security Admin no. Asignar roles requiere Microsoft.Authorization/roleAssignments/write, que de los tres solo tiene Owner."
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 59,
+   "text": "You recently created a new Azure subscription that contains a user named Admin1.\nAdmin1 attempts to deploy an Azure Marketplace resource by using an Azure Resource Manager template. Admin1 deploys the template by using Azure\nPowerShell and receives the following error message: `User failed validation to purchase resources. Error message: `Legal terms have not been accepted for this item on this subscription. To accept legal terms, please go to the Azure portal (http://go.microsoft.com/fwlink/?LinkId=534873) and configure programmatic deployment for the Marketplace item or create it there for the first time.`\nYou need to ensure that Admin1 can deploy the Marketplace resource successfully.\nWhat should you do?",
    "options": [
     {
      "key": "A",
-     "text": "Assign User1 the Contributor role for VNet1."
+     "text": "From Azure PowerShell, run the Set-AzApiManagementSubscription cmdlet"
     },
     {
      "key": "B",
-     "text": "Assign User1 the Network Contributor role for VNet1."
+     "text": "From the Azure portal, register the Microsoft.Marketplace resource provider"
     },
     {
      "key": "C",
-     "text": "Assign User1 the User Access Administrator role for VNet1."
+     "text": "From Azure PowerShell, run the Set-AzMarketplaceTerms cmdlet"
     },
     {
      "key": "D",
-     "text": "Remove User1 from the Security Reader and Reader roles for Subscription1. Assign User1 the Contributor role for Subscription1."
+     "text": "From the Azure portal, assign the Billing administrator role to Admin1"
     }
    ],
    "correct": [
@@ -2342,92 +2781,89 @@
     "answer": [
      "C"
     ],
-    "note": "User Access Administrator sobre VNet1 permite asignar roles ahí y es el mínimo privilegio.",
+    "note": "Para desplegar por código un elemento de Marketplace hay que aceptar antes sus términos en la suscripción; Set-AzMarketplaceTerms -Accept lo hace desde PowerShell.",
     "why": {
-     "A": "Contributor no puede asignar roles.",
-     "B": "Network Contributor no puede asignar roles.",
-     "D": "Contributor no puede asignar roles, aunque sea en toda la suscripción."
+     "A": "Set-AzApiManagementSubscription es de API Management, no tiene nada que ver.",
+     "B": "No existe un proveedor Microsoft.Marketplace que resuelva la aceptación de términos.",
+     "D": "El rol de facturación no acepta los términos legales del elemento."
     }
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Proceso"
   },
   {
-   "n": 57,
-   "text": "You have an Azure subscription named Subscription1 that contains virtual network named VNet1. VNet1 is in a resource group named RG1.\n\nUser named User1 has the following roles for Subscription1:\n\n• Reader\n• Security Admin\n• Security Reader\n\nYou need to ensure that User1 can assign the Reader role for VNet1 to other users.\nWhat should you do?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Remove User1 from the Security Reader and Reader roles for Subscription1. Assign User1 the Contributor role for Subscription1."
-    },
-    {
-     "key": "B",
-     "text": "Remove User1 from the Security Reader role for Subscription1. Assign User1 the Contributor role for RG1."
-    },
-    {
-     "key": "C",
-     "text": "Assign User1 the Network Contributor role for VNet1."
-    },
-    {
-     "key": "D",
-     "text": "Assign User1 the User Access Administrator role for VNet1."
-    }
+   "n": 60,
+   "caseTitle": "Caso práctico",
+   "case": "Overview -\n\nADatum Corporation is consulting firm that has a main office in Montreal and branch offices in Seattle and New York.\n\nExisting Environment -\n\nAzure Environment -\n\nADatum has an Azure subscription that contains three resource groups named RG1, RG2, and RG3.\n\nThe subscription contains the storage accounts shown in the following table.\n\n[Imagen 1]\n\nThe subscription contains the virtual machines shown in the following table.\n\n[Imagen 2]\n\nThe subscription has an Azure container registry that contains the images shown in the following table.\n\n[Imagen 3]\n\nThe subscription contains the resources shown in the following table.\n\n[Imagen 4]\n\nAzure Key Vault -\n\nThe subscription contains an Azure key vault named Vault1.\n\nVault1 contains the certificates shown in the following table.\n\n[Imagen 5]\n\nVault1 contains the keys shown in the following table.\n\n[Imagen 6]\n\nMicrosoft Entra Environment -\n\nADatum has a Microsoft Entra tenant named adatum.com that is linked to the Azure subscription and contains the users shown in the following table.\n\n[Imagen 7]\n\nThe tenant contains the groups shown in the following table.\n\n[Imagen 8]\n\nThe adatum.com tenant has a custom security attribute named Attribute1.\n\nPlanned Changes -\n\nADatum plans to implement the following changes:\n\n• Configure a data collection rule (DCR) named DCR1 to collect only system events that have an event ID of 4648 from VM2 and VM4.\n• In storage1, create a new container named cont2 that has the following access policies: o Three stored access policies named Stored1, Stored2, and Stored3 o A legal hold for immutable blob storage\n• Whenever possible, use directories to organize storage account content.\n• Grant User1 the permissions required to link Zone1 to VNet1.\n• Assign Attribute1 to supported adatum.com resources.\n• In storage2, create an encryption scope named Scope1.\n• Deploy new containers by using Image1 or Image2.\n\nTechnical Requirements -\n\nADatum must meet the following technical requirements:\n\n• Use TLS for WebApp1.\n• Follow the principle of least privilege.\n• Grant permissions at the required scope only.\n• Ensure that Scope1 is used to encrypt storage services.\n• Use Azure Backup to back up cont1 and share1 as frequently as possible.\n• Whenever possible, use Azure Disk Encryption and a key encryption key (KEK) to encrypt the virtual machines.",
+   "text": "You implement the planned changes for cont2.\n\nWhat is the maximum number of additional access policies you can create for cont2? To answer, select the appropriate options in the answer area.\n\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://img.examtopics.com/az-104/image865.png",
+    "https://img.examtopics.com/az-104/image866.png",
+    "https://img.examtopics.com/az-104/image867.png",
+    "https://img.examtopics.com/az-104/image868.png",
+    "https://img.examtopics.com/az-104/image869.png",
+    "https://img.examtopics.com/az-104/image870.png",
+    "https://img.examtopics.com/az-104/image871.png",
+    "https://img.examtopics.com/az-104/image872.png"
    ],
-   "correct": [
-    "D"
-   ],
-   "multi": false,
-   "nota": {
-    "agrees": true,
-    "answer": [
-     "D"
-    ],
-    "note": "User Access Administrator sobre VNet1 es el rol mínimo que permite asignar Reader en ese recurso.",
-    "why": {
-     "A": "Contributor no puede asignar roles.",
-     "B": "Contributor no puede asignar roles.",
-     "C": "Network Contributor no puede asignar roles."
-    }
-   },
-   "topic": "Identidades y gobierno"
-  },
-  {
-   "n": 58,
-   "text": "You have an Azure Storage account named storage1 that uses Azure Blob storage and Azure File storage.\n\nYou need to use AzCopy to copy data to the blob storage and file storage in storage1.\n\nWhich authentication method should you use for each type of storage? To answer, select the appropriate options in the answer area.\n\nNOTE: Each correct selection is worth one point.",
    "type": "hotspot",
    "boxes": [
     {
      "key": "1",
-     "label": "Blob storage:",
+     "label": "Stored access policies",
      "options": [
       {
        "key": "A",
-       "text": "Azure AD only"
+       "text": "0"
       },
       {
        "key": "B",
-       "text": "Shared access signatures (SAS) only"
+       "text": "1"
       },
       {
        "key": "C",
-       "text": "Azure AD and shared access signatures (SAS)"
+       "text": "2"
+      },
+      {
+       "key": "D",
+       "text": "3"
+      },
+      {
+       "key": "E",
+       "text": "4"
+      },
+      {
+       "key": "F",
+       "text": "5"
       }
      ]
     },
     {
      "key": "2",
-     "label": "File storage:",
+     "label": "Immutable blob storage policies",
      "options": [
       {
        "key": "A",
-       "text": "Azure AD only"
+       "text": "0"
       },
       {
        "key": "B",
-       "text": "Shared access signatures (SAS) only"
+       "text": "1"
       },
       {
        "key": "C",
-       "text": "Azure AD and shared access signatures (SAS)"
+       "text": "2"
+      },
+      {
+       "key": "D",
+       "text": "3"
+      },
+      {
+       "key": "E",
+       "text": "4"
+      },
+      {
+       "key": "F",
+       "text": "5"
       }
      ]
     }
@@ -2442,99 +2878,7 @@
      "1:C",
      "2:B"
     ],
-    "note": "Para blobs, AzCopy admite tanto Azure AD como SAS. Para Azure Files la respuesta clásica del examen es solo SAS. Las versiones recientes de AzCopy también aceptan Entra ID con Files, pero el examen sigue esperando SAS."
-   },
-   "topic": "Almacenamiento"
-  },
-  {
-   "n": 59,
-   "text": "You have an Azure AD tenant that contains a user named External User.\nExternal User authenticates to the tenant by using external195@gmail.com.\nYou need to ensure that External User authenticates to the tenant by using contractor@gmail.com.\nWhich two settings should you configure from the Overview blade of the user?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Edit properties > User principal name"
-    },
-    {
-     "key": "B",
-     "text": "Reset password"
-    },
-    {
-     "key": "C",
-     "text": "Identities (mail)"
-    },
-    {
-     "key": "D",
-     "text": "B2B collaboration > Reset redemption status"
-    },
-    {
-     "key": "E",
-     "text": "Revoke sessions"
-    },
-    {
-     "key": "F",
-     "text": "Account status"
-    }
-   ],
-   "correct": [
-    "C",
-    "D"
-   ],
-   "multi": true,
-   "nota": {
-    "agrees": true,
-    "answer": [
-     "C",
-     "D"
-    ],
-    "note": "Se cambia la identidad de correo del invitado a contractor@gmail.com y se restablece el estado de canje B2B, para que vuelva a aceptar la invitación con la nueva cuenta.",
-    "why": {
-     "A": "El UPN de un invitado no es la cuenta con la que se autentica.",
-     "B": "Un invitado de Gmail no usa una contraseña de tu inquilino.",
-     "E": "Revocar sesiones solo cierra las sesiones activas.",
-     "F": "El estado de la cuenta solo la habilita o deshabilita."
-    }
-   },
-   "topic": "Identidades y gobierno"
-  },
-  {
-   "n": 60,
-   "text": "You have an Azure subscription that contains the resources shown in the following table.\n\n[Imagen 1]\n\nYou need to assign Workspace1 a role to allow read, write, and delete operations for the data stored in the containers of storage1.\n\nWhich role should you assign?",
-   "images": [
-    "https://img.examtopics.com/az-104/image695.png"
-   ],
-   "options": [
-    {
-     "key": "A",
-     "text": "Storage Account Contributor"
-    },
-    {
-     "key": "B",
-     "text": "Contributor"
-    },
-    {
-     "key": "C",
-     "text": "Storage Blob Data Contributor"
-    },
-    {
-     "key": "D",
-     "text": "Reader and Data Access"
-    }
-   ],
-   "correct": [
-    "C"
-   ],
-   "multi": false,
-   "nota": {
-    "agrees": true,
-    "answer": [
-     "C"
-    ],
-    "note": "Storage Blob Data Contributor permite leer, escribir y borrar datos en los contenedores, que es justo lo que pide la identidad de Workspace1.",
-    "why": {
-     "A": "Storage Account Contributor gestiona la cuenta, pero no da acceso a datos por Azure AD.",
-     "B": "Contributor tampoco incluye acciones de datos.",
-     "D": "Reader and Data Access da las claves de la cuenta, más de lo necesario y sin control fino."
-    }
+    "note": "Un contenedor admite como máximo cinco directivas de acceso almacenadas y ya tiene tres, así que quedan dos. Las directivas de inmutabilidad son una de retención por tiempo y una retención legal; la legal ya existe, así que se puede añadir una más (la de tiempo)."
    },
    "topic": "Almacenamiento"
   }
