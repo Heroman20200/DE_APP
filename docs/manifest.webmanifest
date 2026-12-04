@@ -1,14 +1,23 @@
 {
-  "name": "Práctica Data Engineer",
-  "short_name": "Práctica DE",
+  "name": "Práctica de certificaciones",
+  "short_name": "Certificaciones",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f3f6f7",
-  "theme_color": "#0f3b4c",
+  "theme_color": "#14232b",
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }
