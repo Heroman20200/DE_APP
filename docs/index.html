@@ -6,7 +6,8 @@
 <title>Práctica de certificaciones</title>
 <meta name="theme-color" content="#14232b">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Certificaciones">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <script>
@@ -34,7 +35,7 @@ if(/^#(exam-\d+|result-\d+|repaso|apuntes)$/.test(location.hash)) location.repla
   <p class="muted" style="margin:0">Elige la certificación que quieres practicar. Cada una guarda su propio progreso.</p>
   <nav class="certs" aria-label="Certificaciones">
     <a class="cert de" href="data-engineer/" data-key="gcpde-progress-v1" data-code="GCP PDE" data-exams="data-engineer/exams/index.json">
-      <img class="logo" src="icon.svg" alt="" width="52" height="52">
+      <img class="logo" src="data-engineer/icon.svg" alt="" width="52" height="52">
       <span class="t"><strong>Data Engineer</strong><span class="muted" style="font-size:.9rem">Google Cloud Professional Data Engineer</span><span class="mono muted info"></span></span>
       <span class="go" aria-hidden="true">›</span></a>
     <a class="cert az" href="az-104/" data-key="az104-progress-v1" data-code="AZ-104" data-exams="az-104/exams/index.json">
