@@ -12,11 +12,17 @@ let ui = { sheet:false, confirmReset:false, confirmRestart:false, confirmFinish:
 /* ---------- storage ---------- */
 function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {exams:{}, last:null}; }catch(e){ return {exams:{}, last:null}; } }
 let store = load();
-// C.resetOnce = {flag, ids}: borra una vez el progreso de esos exámenes (p. ej. el examen de ejemplo que antes ocupaba el 1).
-// Se hace como un "empezar de cero" para que la nube tampoco lo vuelva a traer.
-if(C.resetOnce && !(store.flags||{})[C.resetOnce.flag]){
-  for(const id of C.resetOnce.ids){ if(store.exams[id]) store.exams[id] = {answers:{}, checked:{}, flagged:{}, current:1, updated:Date.now(), reset:Date.now(), attempts:[]}; }
-  (store.flags ||= {})[C.resetOnce.flag] = Date.now();
+// C.resetOnce = {flag, ids, at, repaso}: borra el progreso de esos exámenes anterior a la fecha fija "at" (ms),
+// igual en todos los dispositivos. Cuenta como un "empezar de cero" (reset) que además borra los intentos
+// (wipe): al fusionar con la nube lo anterior a "at" se descarta y lo respondido después se conserva.
+function wipeOld(exams){
+  const R = C.resetOnce; if(!R || !R.at) return;
+  for(const id of R.ids){ if(((exams[id]||{}).wipe||0) < R.at) exams[id] = {answers:{}, checked:{}, flagged:{}, current:1, updated:R.at, reset:R.at, wipe:R.at, attempts:[]}; }
+}
+if(C.resetOnce && C.resetOnce.at){
+  wipeOld(store.exams);
+  if(C.resetOnce.repaso && !(store.flags||{})[C.resetOnce.flag]){ delete store.repasoHist; delete store.repasoDef; delete store.exams[99]; }
+  (store.flags ||= {})[C.resetOnce.flag] = 1;
   try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){}
 }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} schedulePush(); }
@@ -543,8 +549,9 @@ function mergeExam(a, b){
   // el repaso cambia de preguntas en cada tanda: gana entero el más reciente
   if(a === b || +a.id === REPASO_ID) return newer;
   const R = Math.max(a.reset||0, b.reset||0);           // último "reiniciar examen"
+  const W = Math.max(a.wipe||0, b.wipe||0);             // borrado total (también los intentos)
   const out = {answers:{}, checked:{}, flagged:{}, t:{}, current:newer.current||1,
-               updated:Math.max(a.updated||0, b.updated||0), reset:R};
+               updated:Math.max(a.updated||0, b.updated||0), reset:R, wipe:W};
   const has = (x,n) => n in x.answers || n in x.checked || n in x.flagged;
   const when = (x,n) => (x.t && x.t[n]) || (has(x,n) ? (x.updated||0) : 0);
   const ns = new Set([a,b].flatMap(x=>[...Object.keys(x.answers||{}),...Object.keys(x.checked||{}),...Object.keys(x.flagged||{}),...Object.keys(x.t||{})]));
@@ -558,7 +565,7 @@ function mergeExam(a, b){
   }
   // intentos terminados: se juntan los de los dos dispositivos (cada uno tiene su hora)
   const seen = new Map(); for(const x of [...(a.attempts||[]), ...(b.attempts||[])]) seen.set(x.at, x);
-  out.attempts = [...seen.values()].sort((x,y)=>x.at-y.at);
+  out.attempts = [...seen.values()].filter(x=>x.at>=W).sort((x,y)=>x.at-y.at);
   const fin = Math.max(a.finished||0, b.finished||0); if(fin && fin >= R) out.finished = fin;
   return out;
 }
@@ -574,6 +581,7 @@ function mergeExams(a, b){
 function applyMerged(merged){
   const before = JSON.stringify(store.exams);
   store.exams = mergeExams(store.exams, merged);
+  wipeOld(store.exams);
   try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){}
   return before !== JSON.stringify(store.exams);
 }
@@ -599,6 +607,7 @@ async function pullRemote(fresh){
   try{
     const remote = await readRemote();
     store.exams = (fresh || (store.owner && store.owner!==sync.user)) ? remote : mergeExams(store.exams, remote);
+    wipeOld(store.exams);
     store.owner = sync.user;
     try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){}
     await Promise.all(Object.keys(store.exams).filter(id=>entry(+id)).map(id=>getExam(+id).catch(()=>null)));
