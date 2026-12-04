@@ -1,10 +1,16 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Progreso por nombre de usuario (sin contraseña).
+    // Progreso de Data Engineer por nombre de usuario (sin contraseña).
     // Solo se puede leer un documento concreto o guardarlo con el formato de la app.
     // No se puede listar la colección ni borrar nada.
     match /progress/{user} {
+      allow get: if validUser(user);
+      allow create, update: if validUser(user) && validProgress(request.resource.data);
+      allow list, delete: if false;
+    }
+    // Progreso de AZ-104: mismo formato y mismas reglas, en su propia colección.
+    match /progress_az104/{user} {
       allow get: if validUser(user);
       allow create, update: if validUser(user) && validProgress(request.resource.data);
       allow list, delete: if false;
