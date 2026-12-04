@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0078d4">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../icon-192.png">
-<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&family=Space+Grotesk:wght@500;700&display=swap">
@@ -24,7 +24,10 @@ window.CERT = {
   name: 'Práctica AZ-104',
   code: 'AZ-104',
   badge: 'AZ',
-  totalExams: 15,
+  icon: 'icon.svg',
+  // el examen de ejemplo ocupaba antes el 1: se borra una vez ese progreso para que no se mezcle con el Examen 1 real
+  resetOnce: {flag: 'sample-was-1', ids: [1]},
+  totalExams: 8,
   storageKey: 'az104-progress-v1',
   apselKey: 'az104-apsel',
   collection: 'progress_az104',

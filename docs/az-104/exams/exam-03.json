@@ -1,0 +1,2984 @@
+{
+ "id": 3,
+ "title": "Examen 3",
+ "source": "https://www.examprepper.co/exam/45/1",
+ "questions": [
+  {
+   "n": 1,
+   "text": "You have an Azure subscription named Subscription1 that contains virtual network named VNet1. VNet1 is in a resource group named RG1.\n\nA user named User1 has the following roles for Subscription1:\n\n• Reader\n• Security Admin\n• Security Reader\n\nYou need to ensure that User1 can assign the Reader role for VNet1 to other users.\n\nWhat should you do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Remove User1 from the Security Reader and Reader roles for Subscription1. Assign User1 the Contributor role for Subscription1."
+    },
+    {
+     "key": "B",
+     "text": "Assign User1 the Contributor role for VNet1."
+    },
+    {
+     "key": "C",
+     "text": "Assign User1 the Owner role for VNet1."
+    },
+    {
+     "key": "D",
+     "text": "Assign User1 the Network Contributor role for RG1."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Owner sobre VNet1 permite asignar roles en ese recurso; es la única opción que da ese permiso.",
+    "why": {
+     "A": "Contributor no puede asignar roles, aunque sea en toda la suscripción.",
+     "B": "Contributor no puede asignar roles.",
+     "D": "Network Contributor no puede asignar roles."
+    }
+   },
+   "topic": "Identidades y gobierno"
+  },
+  {
+   "n": 2,
+   "text": "You recently created a new Azure subscription that contains a user named Admin1.\nAdmin1 attempts to deploy an Azure Marketplace resource by using an Azure Resource Manager template. Admin1 deploys the template by using Azure\nPowerShell and receives the following error message: `User failed validation to purchase resources. Error message: `Legal terms have not been accepted for this item on this subscription. To accept legal terms, please go to the Azure portal (http://go.microsoft.com/fwlink/?LinkId=534873) and configure programmatic deployment for the Marketplace item or create it there for the first time.`\nYou need to ensure that Admin1 can deploy the Marketplace resource successfully.\nWhat should you do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "From Azure PowerShell, run the Set-AzApiManagementSubscription cmdlet"
+    },
+    {
+     "key": "B",
+     "text": "From the Azure portal, register the Microsoft.Marketplace resource provider"
+    },
+    {
+     "key": "C",
+     "text": "From Azure PowerShell, run the Set-AzMarketplaceTerms cmdlet"
+    },
+    {
+     "key": "D",
+     "text": "From the Azure portal, assign the Billing administrator role to Admin1"
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Para desplegar por código un elemento de Marketplace hay que aceptar antes sus términos en la suscripción; Set-AzMarketplaceTerms -Accept lo hace desde PowerShell.",
+    "why": {
+     "A": "Set-AzApiManagementSubscription es de API Management, no tiene nada que ver.",
+     "B": "No existe un proveedor Microsoft.Marketplace que resuelva la aceptación de términos.",
+     "D": "El rol de facturación no acepta los términos legales del elemento."
+    }
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 3,
+   "text": "You have an Azure AD tenant that contains the groups shown in the following table.\n\n[Imagen 1]\n\nYou purchase Azure Active Directory Premium P2 licenses.\n\nTo which groups can you assign a license?",
+   "images": [
+    "https://img.examtopics.com/az-104/image696.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "Group1 only"
+    },
+    {
+     "key": "B",
+     "text": "Group1 and Group3 only"
+    },
+    {
+     "key": "C",
+     "text": "Group3 and Group4 only"
+    },
+    {
+     "key": "D",
+     "text": "Group1, Group2, and Group3 only"
+    },
+    {
+     "key": "E",
+     "text": "Group1, Group2, Group3, and Group4"
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Las licencias por grupo se pueden asignar a grupos de seguridad (también con correo habilitado) y a grupos de Microsoft 365 que tengan la seguridad habilitada. Group4 tiene la seguridad deshabilitada, así que queda fuera.",
+    "why": {
+     "A": "Group2 y Group3 también admiten licencias.",
+     "B": "Group2, de seguridad con correo habilitado, también admite licencias.",
+     "C": "Group4 no tiene la seguridad habilitada.",
+     "E": "Group4 no tiene la seguridad habilitada."
+    }
+   },
+   "topic": "Identidades y gobierno"
+  },
+  {
+   "n": 4,
+   "text": "You have an Azure AD tenant.\n\nYou need to create a Microsoft 365 group that contains only members of a marketing department in France.\n\nHow should you complete the dynamic membership rule? To answer, select the appropriate options in the answer area.\n\nNOTE: Each correct answer is worth one point.",
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "Attribute",
+     "options": [
+      {
+       "key": "A",
+       "text": "device.managementType"
+      },
+      {
+       "key": "B",
+       "text": "device.organizationalUnit"
+      },
+      {
+       "key": "C",
+       "text": "user.department"
+      },
+      {
+       "key": "D",
+       "text": "user.usageLocation"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "Operator between the expressions",
+     "options": [
+      {
+       "key": "A",
+       "text": "and"
+      },
+      {
+       "key": "B",
+       "text": "or"
+      },
+      {
+       "key": "C",
+       "text": "typeof"
+      }
+     ]
+    },
+    {
+     "key": "3",
+     "label": "Operator for user.country",
+     "options": [
+      {
+       "key": "A",
+       "text": "-and"
+      },
+      {
+       "key": "B",
+       "text": "-eq"
+      },
+      {
+       "key": "C",
+       "text": "-in"
+      },
+      {
+       "key": "D",
+       "text": "-match"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:C",
+    "2:A",
+    "3:B"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:C",
+     "2:A",
+     "3:B"
+    ],
+    "note": "La regla queda (user.department -eq \"Marketing\") and (user.country -eq \"France\"). Hay que usar atributos de usuario, unir las dos condiciones con and y comparar el país con -eq."
+   },
+   "topic": "Identidades y gobierno"
+  },
+  {
+   "n": 5,
+   "text": "You have an Azure AD tenant.\nYou need to modify the Default user role permissions settings for the tenant. The solution must meet the following requirements:\n• Standard users must be prevented from creating new service principals.\n• Standard users must only be able to use PowerShell or Microsoft Graph to manage their own Azure resources.\nWhich two settings should you modify?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Users can register applications"
+    },
+    {
+     "key": "B",
+     "text": "Restrict non-admin users from creating tenants"
+    },
+    {
+     "key": "C",
+     "text": "Users can create security groups"
+    },
+    {
+     "key": "D",
+     "text": "Guest user access restrictions"
+    },
+    {
+     "key": "E",
+     "text": "Restrict access to Azure AD administration portal"
+    },
+    {
+     "key": "F",
+     "text": "Allow users to connect their work or school account with LinkedIn"
+    },
+    {
+     "key": "G",
+     "text": "Show keep user signed in"
+    }
+   ],
+   "correct": [
+    "A",
+    "E"
+   ],
+   "multi": true,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A",
+     "E"
+    ],
+    "note": "Al poner Users can register applications en No, los usuarios no pueden registrar aplicaciones, que es lo que crea entidades de servicio. Con Restrict access to Azure AD administration portal en Yes no pueden usar el portal de administración y les quedan PowerShell o Graph.",
+    "why": {
+     "B": "Crear inquilinos no tiene que ver con las entidades de servicio ni con el portal.",
+     "C": "Los grupos de seguridad no son entidades de servicio.",
+     "D": "Afecta a los invitados, no a los usuarios estándar.",
+     "F": "LinkedIn no tiene relación con lo que se pide.",
+     "G": "Mantener la sesión iniciada no limita herramientas."
+    }
+   },
+   "topic": "Identidades y gobierno"
+  },
+  {
+   "n": 6,
+   "text": "You have an Azure subscription named Sub1 that contains the blob containers shown in the following table.\n\n[Imagen 1]\n\nSub1 contains two users named User1 and User2. Both users are assigned the Reader role at the Sub1 scope.\n\nYou have a condition named Condition1 as shown in the following exhibit.\n\n[Imagen 2]\n\nYou have a condition named Condition2 as shown in the following exhibit.\n\n[Imagen 3]\n\nYou assign roles to User1 and User2 as shown in the following table.\n\n[Imagen 4]\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.\n\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://img.examtopics.com/az-104/image701.png",
+    "https://img.examtopics.com/az-104/image702.png",
+    "https://img.examtopics.com/az-104/image703.png",
+    "https://img.examtopics.com/az-104/image704.png"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "User1 can read blob2.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "User1 can read blob3.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    },
+    {
+     "key": "3",
+     "label": "User2 can read blob1.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:B",
+    "2:B",
+    "3:A"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:B",
+     "2:B",
+     "3:A"
+    ],
+    "note": "Condition1 solo deja leer cuando el contenedor se llama cont1, así que User1 solo lee blob1. Condition2 limita las escrituras, no las lecturas, y User2 es Storage Blob Data Owner en storage1, donde está blob1: puede leerlo."
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 7,
+   "series": "s4fd7d7",
+   "text": "You have an Azure Active Directory (Azure AD) tenant named contoso.com.\n\nYou have a CSV file that contains the names and email addresses of 500 external users.\n\nYou need to create a guest user account in contoso.com for each of the 500 external users.\n\nSolution: You create a PowerShell script that runs the New-MgUser cmdlet for each user.\n\nDoes this meet the goal?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Yes"
+    },
+    {
+     "key": "B",
+     "text": "No"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "No. New-MgUser crea usuarios miembros, no invitados; para invitados se usa New-MgInvitation."
+   },
+   "topic": "Identidades y gobierno"
+  },
+  {
+   "n": 8,
+   "text": "You purchase a new Azure subscription.\n\nYou create an Azure Resource Manager (ARM) template named deploy.json as shown in the following exhibit.\n\n[Imagen 1]\n\nYou connect to the subscription and run the following command.\n\nNew-AzDeployment –Location westus –TemplateFile “deploy.json”\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.\n\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://img.examtopics.com/az-104/image764.png"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "Three resource groups are created when you run the script.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "A resource group named RGroup5 is created.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    },
+    {
+     "key": "3",
+     "label": "All the resource groups are created in the East US Azure region.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:B",
+    "2:B",
+    "3:A"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:B",
+     "2:B",
+     "3:A"
+    ],
+    "note": "El bucle copy crea dos grupos (RGS0 y RGS1), y se suman ResGrp8 y RGroup4: cuatro, no tres. length(obj1) es 4 porque el objeto tiene cuatro propiedades, así que el nombre es RGroup4. Las ubicaciones son eastus, el último elemento de var1 (eastus) y el valor por defecto de par1 (eastus): todos en East US."
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 9,
+   "text": "Your on-premises network contains a VPN gateway.\n\nYou have an Azure subscription that contains the resources shown in the following table.\n\n[Imagen 1]\n\nYou need to ensure that all the traffic from VM1 to storage1 travels across the Microsoft backbone network.\n\nWhat should you configure?",
+   "images": [
+    "https://img.examtopics.com/az-104/image768.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "Azure AD Application Proxy"
+    },
+    {
+     "key": "B",
+     "text": "private endpoints"
+    },
+    {
+     "key": "C",
+     "text": "a network security group (NSG)"
+    },
+    {
+     "key": "D",
+     "text": "Azure Peering Service"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Un punto de conexión privado da a storage1 una IP privada en la red virtual, y el tráfico desde VM1 va por la red troncal de Microsoft.",
+    "why": {
+     "A": "Application Proxy publica apps web locales; no sirve aquí.",
+     "C": "Un NSG filtra pero no cambia la ruta.",
+     "D": "Peering Service mejora la conexión de internet hacia Microsoft desde tu proveedor; no aplica a una VM de Azure."
+    }
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 10,
+   "text": "Your on-premises network contains a VPN gateway.\n\nYou have an Azure subscription that contains the resources shown in the following table.\n\n[Imagen 1]\n\nYou need to ensure that all the traffic from VM1 to storage1 travels across the Microsoft backbone network.\n\nWhat should you configure?",
+   "images": [
+    "https://img.examtopics.com/az-104/image768.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "Azure AD Application Proxy"
+    },
+    {
+     "key": "B",
+     "text": "service endpoints"
+    },
+    {
+     "key": "C",
+     "text": "a network security group (NSG)"
+    },
+    {
+     "key": "D",
+     "text": "Azure Firewall"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Con un punto de conexión de servicio en la subred de VM1, el tráfico hacia storage1 va por la red troncal de Azure en lugar de por internet.",
+    "why": {
+     "A": "Application Proxy publica apps web locales; no sirve aquí.",
+     "C": "Un NSG filtra pero no cambia la ruta.",
+     "D": "Azure Firewall filtra tráfico; no cambia por dónde llega al almacenamiento."
+    }
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 11,
+   "text": "Your on-premises network contains a VPN gateway.\n\nYou have an Azure subscription that contains the resources shown in the following table.\n\n[Imagen 1]\n\nYou need to ensure that all the traffic from VM1 to storage1 travels across the Microsoft backbone network.\n\nWhat should you configure?",
+   "images": [
+    "https://img.examtopics.com/az-104/image768.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "Azure Application Gateway"
+    },
+    {
+     "key": "B",
+     "text": "service endpoints"
+    },
+    {
+     "key": "C",
+     "text": "a network security group (NSG)"
+    },
+    {
+     "key": "D",
+     "text": "Azure Peering Service"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Un punto de conexión de servicio hace que el tráfico de VM1 a storage1 vaya por la red troncal de Azure.",
+    "why": {
+     "A": "Application Gateway es un equilibrador web.",
+     "C": "Un NSG filtra pero no cambia la ruta.",
+     "D": "Peering Service es para conexiones desde redes de proveedores hacia Microsoft."
+    }
+   },
+   "topic": "Redes"
+  },
+  {
+   "n": 12,
+   "text": "You have an Azure subscription named Sub1 that contains the resources shown in the following table.\n\n[Imagen 1]\n\nYou create a user named Admin1.\n\nTo what can you add Admin1 as a co-administrator?",
+   "images": [
+    "https://img.examtopics.com/az-104/image769.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "RG1"
+    },
+    {
+     "key": "B",
+     "text": "MG1"
+    },
+    {
+     "key": "C",
+     "text": "Sub1"
+    },
+    {
+     "key": "D",
+     "text": "VM1"
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Los coadministradores son un rol clásico que solo existe a nivel de suscripción.",
+    "why": {
+     "A": "No se puede añadir un coadministrador en un grupo de recursos.",
+     "B": "Ni en un grupo de administración.",
+     "D": "Ni en una VM."
+    }
+   },
+   "topic": "Identidades y gobierno"
+  },
+  {
+   "n": 13,
+   "text": "You have an Azure subscription named Subscription1 that contains the storage accounts shown in the following table:\n[Imagen 1]\n\nYou plan to use the Azure Import/Export service to export data from Subscription1.\nYou need to identify which storage account can be used to export the data.\nWhat should you identify?",
+   "images": [
+    "https://www.examtopics.com/assets/media/exam-media/04223/0014000001.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "storage1"
+    },
+    {
+     "key": "B",
+     "text": "storage2"
+    },
+    {
+     "key": "C",
+     "text": "storage3"
+    },
+    {
+     "key": "D",
+     "text": "storage4"
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Import/Export solo exporta desde Blob Storage. storage4 es una cuenta BlobStorage con datos en blobs; las demás tienen archivos, tablas o colas, que no se pueden exportar.",
+    "why": {
+     "A": "storage1 solo tiene datos en Files.",
+     "B": "storage2 tiene Files y Tables, que no se exportan.",
+     "C": "storage3 tiene colas, que no se exportan."
+    }
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 14,
+   "text": "You have an Azure subscription named Subscription1.\nYou create an Azure Storage account named contosostorage, and then you create a file share named data.\nWhich UNC path should you include in a script that references files from the data file share?\nComplete the path: \\\\[1].[2]\\[3]",
+   "type": "dragdrop",
+   "options": [
+    {
+     "key": "A",
+     "text": "blob"
+    },
+    {
+     "key": "B",
+     "text": "blob.core.windows.net"
+    },
+    {
+     "key": "C",
+     "text": "contosostorage"
+    },
+    {
+     "key": "D",
+     "text": "data"
+    },
+    {
+     "key": "E",
+     "text": "file"
+    },
+    {
+     "key": "F",
+     "text": "file.core.windows.net"
+    },
+    {
+     "key": "G",
+     "text": "portal.azure.com"
+    },
+    {
+     "key": "H",
+     "text": "subscription1"
+    }
+   ],
+   "boxes": [
+    {
+     "key": "1",
+     "label": "[1]"
+    },
+    {
+     "key": "2",
+     "label": "[2]"
+    },
+    {
+     "key": "3",
+     "label": "[3]"
+    }
+   ],
+   "correct": [
+    "1:C",
+    "2:F",
+    "3:D"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:C",
+     "2:F",
+     "3:D"
+    ],
+    "note": "La ruta es \\\\contosostorage.file.core.windows.net\\data: nombre de la cuenta, el punto de conexión de Files y el nombre del recurso compartido."
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 15,
+   "text": "You have a sync group named Sync1 that has a cloud endpoint. The cloud endpoint includes a file named File1.txt.\nYour on-premises network contains servers that run Windows Server 2016. The servers are configured as shown in the following table.\n[Imagen 1]\n\nYou add Share1 as an endpoint for Sync1. One hour later, you add Share2 as an endpoint for Sync1.\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://www.examtopics.com/assets/media/exam-media/04223/0016700001.png"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "On the cloud endpoint, File1.txt is overwritten by File1.txt from Share1.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "On Server1, File1.txt is overwritten by File1.txt from the cloud endpoint.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    },
+    {
+     "key": "3",
+     "label": "File1.txt from Share1 replicates to Share2.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:B",
+    "2:B",
+    "3:A"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:B",
+     "2:B",
+     "3:A"
+    ],
+    "note": "Si File Sync encuentra el mismo archivo en dos sitios, no sobrescribe nada: conserva los dos y renombra uno como conflicto. Las versiones se replican a todos los puntos del grupo, así que la de Share1 llega a Share2."
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 16,
+   "text": "You have an Azure subscription that contains the storage accounts shown in the following table.\n[Imagen 1]\n\nYou need to identify which storage account can be converted to zone-redundant storage (ZRS) replication by requesting a live migration from Azure support.\nWhat should you identify?",
+   "images": [
+    "https://www.examtopics.com/assets/media/exam-media/04223/0016900001.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "storage1"
+    },
+    {
+     "key": "B",
+     "text": "storage2"
+    },
+    {
+     "key": "C",
+     "text": "storage3"
+    },
+    {
+     "key": "D",
+     "text": "storage4"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "La migración en vivo a ZRS se admite para cuentas Standard de uso general v2 con LRS o GRS. storage2 es Standard, v2 y LRS.",
+    "why": {
+     "A": "storage1 es v1 y Premium: no admite migración en vivo.",
+     "C": "storage3 es Premium con RA-GRS.",
+     "D": "storage4 es BlobStorage (heredada), no admite la migración en vivo."
+    }
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 17,
+   "text": "You have an Azure subscription that contains a storage account named account1.\nYou plan to upload the disk files of a virtual machine to account1 from your on-premises network. The on-premises network uses a public IP address space of\n131.107.1.0/24.\nYou plan to use the disk files to provision an Azure virtual machine named VM1. VM1 will be attached to a virtual network named VNet1. VNet1 uses an IP address space of 192.168.0.0/24.\nYou need to configure account1 to meet the following requirements:\n• Ensure that you can upload the disk files to account1.\n• Ensure that you can attach the disks to VM1.\n• Prevent all other access to account1.\nWhich two actions should you perform? Each correct answer presents part of the solution.\nNOTE: Each correct selection is worth one point.",
+   "options": [
+    {
+     "key": "A",
+     "text": "From the Networking blade of account1, select Selected networks."
+    },
+    {
+     "key": "B",
+     "text": "From the Networking blade of account1, select Allow trusted Microsoft services to access this storage account."
+    },
+    {
+     "key": "C",
+     "text": "From the Networking blade of account1, add the 131.107.1.0/24 IP address range."
+    },
+    {
+     "key": "D",
+     "text": "From the Networking blade of account1, add VNet1."
+    },
+    {
+     "key": "E",
+     "text": "From the Service endpoints blade of VNet1, add a service endpoint."
+    }
+   ],
+   "correct": [
+    "A",
+    "C"
+   ],
+   "multi": true,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A",
+     "C"
+    ],
+    "note": "Seleccionando Redes seleccionadas y añadiendo el rango 131.107.1.0/24 solo puede entrar tu red local para subir los discos; Azure accede a ellos como discos de VM sin necesidad de permitir VNet1.",
+    "why": {
+     "B": "Permitir servicios de confianza abre la cuenta a otros servicios de Microsoft, y no hace falta.",
+     "D": "Añadir VNet1 no es necesario: la VM no lee los discos por la red virtual.",
+     "E": "Un punto de conexión de servicio solo hace falta si se añade la VNet a la regla, y no es el caso."
+    }
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 18,
+   "text": "You plan to use the Azure Import/Export service to copy files to a storage account.\nWhich two files should you create before you prepare the drives for the import job? Each correct answer presents part of the solution.\nNOTE: Each correct selection is worth one point.",
+   "options": [
+    {
+     "key": "A",
+     "text": "an XML manifest file"
+    },
+    {
+     "key": "B",
+     "text": "a dataset CSV file"
+    },
+    {
+     "key": "C",
+     "text": "a JSON configuration file"
+    },
+    {
+     "key": "D",
+     "text": "a PowerShell PS1 file"
+    },
+    {
+     "key": "E",
+     "text": "a driveset CSV file"
+    }
+   ],
+   "correct": [
+    "B",
+    "E"
+   ],
+   "multi": true,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B",
+     "E"
+    ],
+    "note": "Antes de preparar los discos con WAImportExport hay que crear el CSV del conjunto de datos (qué se copia y adónde) y el CSV del conjunto de unidades (qué discos se usan).",
+    "why": {
+     "A": "El manifiesto XML lo genera la herramienta, no lo creas tú antes.",
+     "C": "No se usa un JSON de configuración.",
+     "D": "No hace falta ningún script PS1."
+    }
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 19,
+   "text": "You have Azure Storage accounts as shown in the following exhibit.\n[Imagen 1]\n\nUse the drop-down menus to select the answer choice that completes each statement based on the information presented in the graphic.\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://www.examtopics.com/assets/media/exam-media/04223/0014100001.jpg"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "You can use [answer choice] for Azure Table Storage.",
+     "options": [
+      {
+       "key": "A",
+       "text": "storageaccount1 only"
+      },
+      {
+       "key": "B",
+       "text": "storageaccount2 only"
+      },
+      {
+       "key": "C",
+       "text": "storageaccount3 only"
+      },
+      {
+       "key": "D",
+       "text": "storageaccount1 and storageaccount2 only"
+      },
+      {
+       "key": "E",
+       "text": "storageaccount2 and storageaccount3 only"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "You can use [answer choice] for Azure Blob storage.",
+     "options": [
+      {
+       "key": "A",
+       "text": "storageaccount3 only"
+      },
+      {
+       "key": "B",
+       "text": "storageaccount2 and storageaccount3 only"
+      },
+      {
+       "key": "C",
+       "text": "storageaccount1 and storageaccount3 only"
+      },
+      {
+       "key": "D",
+       "text": "all the storage accounts"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:D",
+    "2:D"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:D",
+     "2:D"
+    ],
+    "note": "Las cuentas de uso general (Storage v1 y StorageV2) admiten tablas; una cuenta BlobStorage solo admite blobs. Las tres admiten blobs."
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 20,
+   "text": "You have a Recovery Service vault that you use to test backups. The test backups contain two protected virtual machines.\nYou need to delete the Recovery Services vault.\nWhat should you do first?",
+   "options": [
+    {
+     "key": "A",
+     "text": "From the Recovery Service vault, delete the backup data."
+    },
+    {
+     "key": "B",
+     "text": "Modify the disaster recovery properties of each virtual machine."
+    },
+    {
+     "key": "C",
+     "text": "Modify the locks of each virtual machine."
+    },
+    {
+     "key": "D",
+     "text": "From the Recovery Service vault, stop the backup of each backup item."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "No se puede borrar un almacén con elementos protegidos: primero hay que detener la copia de seguridad de cada elemento (y borrar sus datos).",
+    "why": {
+     "A": "Borrar los datos forma parte de detener la protección; lo primero es detener la copia de cada elemento.",
+     "B": "Las propiedades de recuperación ante desastres no tienen que ver con Backup.",
+     "C": "Los bloqueos de las VMs no impiden borrar el almacén."
+    }
+   },
+   "topic": "Supervisión y copias de seguridad"
+  },
+  {
+   "n": 21,
+   "text": "You have an Azure subscription named Subscription1 that contains the resources shown in the following table.\n[Imagen 1]\n\nIn storage1, you create a blob container named blob1 and a file share named share1.\nWhich resources can be backed up to Vault1 and Vault2? To answer, select the appropriate options in the answer area.\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://www.examtopics.com/assets/media/exam-media/04223/0017800001.png"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "Can use Vault1 for backups:",
+     "options": [
+      {
+       "key": "A",
+       "text": "VM1 only"
+      },
+      {
+       "key": "B",
+       "text": "VM1 and share1 only"
+      },
+      {
+       "key": "C",
+       "text": "VM1 and SQL1 only"
+      },
+      {
+       "key": "D",
+       "text": "VM1, storage1, and SQL1 only"
+      },
+      {
+       "key": "E",
+       "text": "VM1, blob1, share1, and SQL1"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "Can use Vault2 for backups:",
+     "options": [
+      {
+       "key": "A",
+       "text": "storage1 only"
+      },
+      {
+       "key": "B",
+       "text": "share1 only"
+      },
+      {
+       "key": "C",
+       "text": "VM1 and share1 only"
+      },
+      {
+       "key": "D",
+       "text": "blob1 and share1 only"
+      },
+      {
+       "key": "E",
+       "text": "storage1 and SQL1 only"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:A",
+    "2:B"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:A",
+     "2:B"
+    ],
+    "note": "Un almacén de Recovery Services solo protege recursos de su misma región. Vault1 (Central US) solo tiene a VM1 en su región. Vault2 (West US) puede proteger share1 de storage1; los blobs no van a Recovery Services (van a un almacén de Backup) y SQL1 está en East US."
+   },
+   "topic": "Supervisión y copias de seguridad"
+  },
+  {
+   "n": 22,
+   "text": "You have an Azure subscription named Subscription1.\nYou have 5 TB of data that you need to transfer to Subscription1.\nYou plan to use an Azure Import/Export job.\nWhat can you use as the destination of the imported data?",
+   "options": [
+    {
+     "key": "A",
+     "text": "a virtual machine"
+    },
+    {
+     "key": "B",
+     "text": "an Azure Cosmos DB database"
+    },
+    {
+     "key": "C",
+     "text": "Azure File Storage"
+    },
+    {
+     "key": "D",
+     "text": "the Azure File Sync Storage Sync Service"
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Import/Export importa en Azure Blob Storage o en Azure Files.",
+    "why": {
+     "A": "Una VM no es destino de Import/Export.",
+     "B": "Cosmos DB no es destino de Import/Export.",
+     "D": "El servicio de File Sync no recibe datos de Import/Export."
+    }
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 23,
+   "text": "You have an Azure subscription.\nYou create the Azure Storage account shown in the following exhibit.\n[Imagen 1]\n\nUse the drop-down menus to select the answer choice that completes each statement based on the information presented in the graphic.\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://www.examtopics.com/assets/media/exam-media/04223/0018300001.jpg"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "The minimum number of copies of the storage account will be [answer choice]",
+     "options": [
+      {
+       "key": "A",
+       "text": "1"
+      },
+      {
+       "key": "B",
+       "text": "2"
+      },
+      {
+       "key": "C",
+       "text": "3"
+      },
+      {
+       "key": "D",
+       "text": "4"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "To reduce the cost of infrequently accessed data in the storage account, you must modify the [answer choice] setting",
+     "options": [
+      {
+       "key": "A",
+       "text": "Access tier (default)"
+      },
+      {
+       "key": "B",
+       "text": "Performance"
+      },
+      {
+       "key": "C",
+       "text": "Account kind"
+      },
+      {
+       "key": "D",
+       "text": "Replication"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:C",
+    "2:A"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:C",
+     "2:A"
+    ],
+    "note": "LRS guarda tres copias en un centro de datos. Para abaratar datos poco usados se cambia el nivel de acceso a Cool (o Cold)."
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 24,
+   "text": "You have an Azure Storage account named storage1.\nYou plan to use AzCopy to copy data to storage1.\nYou need to identify the storage services in storage1 to which you can copy the data.\nWhich storage services should you identify?",
+   "options": [
+    {
+     "key": "A",
+     "text": "blob, file, table, and queue"
+    },
+    {
+     "key": "B",
+     "text": "blob and file only"
+    },
+    {
+     "key": "C",
+     "text": "file and table only"
+    },
+    {
+     "key": "D",
+     "text": "file only"
+    },
+    {
+     "key": "E",
+     "text": "blob, table, and queue only"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "AzCopy copia datos a Blob Storage y Azure Files; no admite tablas ni colas.",
+    "why": {
+     "A": "Tablas y colas no son compatibles con AzCopy (versión actual).",
+     "C": "Tablas no son compatibles con AzCopy.",
+     "D": "También admite blobs.",
+     "E": "Tablas y colas no son compatibles con AzCopy."
+    }
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 25,
+   "text": "You have an Azure subscription that contains an Azure Storage account.\nYou plan to create an Azure container instance named container1 that will use a Docker image named Image1. Image1 contains a Microsoft SQL Server instance\nthat requires persistent storage.\nYou need to configure a storage service for Container1.\nWhat should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Azure Files"
+    },
+    {
+     "key": "B",
+     "text": "Azure Blob storage"
+    },
+    {
+     "key": "C",
+     "text": "Azure Queue storage"
+    },
+    {
+     "key": "D",
+     "text": "Azure Table storage"
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Azure Container Instances solo monta Azure Files como volumen persistente.",
+    "why": {
+     "B": "ACI no monta Blob Storage como volumen.",
+     "C": "Las colas no son almacenamiento para un SQL Server.",
+     "D": "Table Storage es NoSQL clave/valor, no un volumen."
+    }
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 26,
+   "text": "You have an app named App1 that runs on two Azure virtual machines named VM1 and VM2.\nYou plan to implement an Azure Availability Set for App1. The solution must ensure that App1 is available during planned maintenance of the hardware hosting\nVM1 and VM2.\nWhat should you include in the Availability Set?",
+   "options": [
+    {
+     "key": "A",
+     "text": "one update domain"
+    },
+    {
+     "key": "B",
+     "text": "two fault domains"
+    },
+    {
+     "key": "C",
+     "text": "one fault domain"
+    },
+    {
+     "key": "D",
+     "text": "two update domains"
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "El mantenimiento planeado se hace por dominios de actualización. Con dos, VM1 y VM2 se actualizan en momentos distintos y siempre queda una en marcha.",
+    "why": {
+     "A": "Con un dominio de actualización las dos se reinician a la vez.",
+     "B": "Los dominios de error protegen ante fallos de hardware, no ante el mantenimiento planeado.",
+     "C": "Un dominio de error no protege de nada."
+    }
+   },
+   "topic": "Proceso"
+  },
+  {
+   "n": 27,
+   "text": "You have an Azure subscription named Subscription1.\nYou have 5 TB of data that you need to transfer to Subscription1.\nYou plan to use an Azure Import/Export job.\nWhat can you use as the destination of the imported data?",
+   "options": [
+    {
+     "key": "A",
+     "text": "an Azure Cosmos DB database"
+    },
+    {
+     "key": "B",
+     "text": "Azure Blob storage"
+    },
+    {
+     "key": "C",
+     "text": "Azure Data Lake Store"
+    },
+    {
+     "key": "D",
+     "text": "the Azure File Sync Storage Sync Service"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Import/Export importa en Blob Storage o en Azure Files.",
+    "why": {
+     "A": "Cosmos DB no es destino de Import/Export.",
+     "C": "Data Lake Store (Gen1) no es destino de Import/Export.",
+     "D": "El servicio de File Sync no es destino."
+    }
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 28,
+   "text": "You have an Azure subscription that contains the file shares shown in the following table.\n[Imagen 1]\n\nYou have the on-premises file shares shown in the following table.\n[Imagen 2]\n\nYou create an Azure file sync group named Sync1 and perform the following actions:\n• Add share1 as the cloud endpoint for Sync1.\n• Add data1 as a server endpoint for Sync1.\n• Register Server1 and Server2 to Sync1.\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://www.examtopics.com/assets/media/exam-media/04223/0019200001.png",
+    "https://www.examtopics.com/assets/media/exam-media/04223/0019200002.png"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "You can add share3 as an additional cloud endpoint for Sync1.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "You can add data2 as an additional server endpoint for Sync1.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    },
+    {
+     "key": "3",
+     "label": "You can add data3 as an additional server endpoint for Sync1.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:B",
+    "2:A",
+    "3:B"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:B",
+     "2:A",
+     "3:B"
+    ],
+    "note": "Un grupo de sincronización tiene un único punto de conexión en la nube. data2 está en Server2, que está registrado, así que se puede añadir. Server3 no está registrado, así que data3 no."
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 29,
+   "text": "You have two Azure virtual machines named VM1 and VM2. You have two Recovery Services vaults named RSV1 and RSV2.\nVM2 is backed up to RSV1.\nYou need to back up VM2 to RSV2.\nWhat should you do first?",
+   "options": [
+    {
+     "key": "A",
+     "text": "From the RSV1 blade, click Backup items and stop the VM2 backup"
+    },
+    {
+     "key": "B",
+     "text": "From the RSV2 blade, click Backup. From the Backup blade, select the backup for the virtual machine, and then click Backup"
+    },
+    {
+     "key": "C",
+     "text": "From the VM2 blade, click Disaster recovery, click Replication settings, and then select RSV2 as the Recovery Services vault"
+    },
+    {
+     "key": "D",
+     "text": "From the RSV1 blade, click Backup Jobs and export the VM2 job"
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Una VM solo puede estar protegida por un almacén. Hay que detener primero la copia en RSV1 y después configurarla en RSV2.",
+    "why": {
+     "B": "No se puede configurar en RSV2 mientras siga protegida en RSV1.",
+     "C": "La recuperación ante desastres es Site Recovery, no Backup.",
+     "D": "Exportar trabajos no cambia la protección."
+    }
+   },
+   "topic": "Supervisión y copias de seguridad"
+  },
+  {
+   "n": 30,
+   "text": "You have a general-purpose v1 Azure Storage account named storage1 that uses locally-redundant storage (LRS).\nYou need to ensure that the data in the storage account is protected if a zone fails. The solution must minimize costs and administrative effort.\nWhat should you do first?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Create a new storage account."
+    },
+    {
+     "key": "B",
+     "text": "Configure object replication rules."
+    },
+    {
+     "key": "C",
+     "text": "Upgrade the account to general-purpose v2."
+    },
+    {
+     "key": "D",
+     "text": "Modify the Replication setting of storage1."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Una cuenta v1 no admite ZRS. Lo primero es actualizarla a uso general v2, que no requiere migrar datos; después ya se puede cambiar la replicación.",
+    "why": {
+     "A": "Crear otra cuenta y copiar datos es más trabajo y más caro.",
+     "B": "La replicación de objetos copia blobs entre cuentas, no protege ante un fallo de zona.",
+     "D": "En una cuenta v1 no se puede elegir ZRS."
+    }
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 31,
+   "text": "You create an Azure Storage account named contosostorage.\nYou plan to create a file share named data.\nUsers need to map a drive to the data file share from home computers that run Windows 10.\nWhich outbound port should you open between the home computers and the data file share?",
+   "options": [
+    {
+     "key": "A",
+     "text": "80"
+    },
+    {
+     "key": "B",
+     "text": "443"
+    },
+    {
+     "key": "C",
+     "text": "445"
+    },
+    {
+     "key": "D",
+     "text": "3389"
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "SMB usa el puerto TCP 445, que debe estar abierto hacia el recurso compartido.",
+    "why": {
+     "A": "El 80 es HTTP.",
+     "B": "El 443 es HTTPS (REST), no para mapear unidades por SMB.",
+     "D": "El 3389 es RDP."
+    }
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 32,
+   "text": "You have an Azure subscription named Subscription1.\nYou have 5 TB of data that you need to transfer to Subscription1.\nYou plan to use an Azure Import/Export job.\nWhat can you use as the destination of the imported data?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Azure File Storage"
+    },
+    {
+     "key": "B",
+     "text": "an Azure Cosmos DB database"
+    },
+    {
+     "key": "C",
+     "text": "Azure Data Factory"
+    },
+    {
+     "key": "D",
+     "text": "Azure SQL Database"
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Import/Export importa en Azure Files o en Blob Storage.",
+    "why": {
+     "B": "Cosmos DB no es destino.",
+     "C": "Data Factory no es un almacén de destino.",
+     "D": "SQL Database no es destino."
+    }
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 33,
+   "text": "You have an Azure subscription that contains an Azure Storage account named storageaccount1.\nYou export storageaccount1 as an Azure Resource Manager template. The template contains the following sections.\n[Imagen 1]\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.\nNOTE: Each correct selection is worth one point",
+   "images": [
+    "https://www.examtopics.com/assets/media/exam-media/04223/0020500001.jpg"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "A server that has a public IP address of 131.107.103.10 can access storageaccount1",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "Individual blobs in storageaccount1 can be set to use the archive tier",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    },
+    {
+     "key": "3",
+     "label": "Global administrators in Azure Active Directory (Azure AD) can access a file share hosted in storageaccount1 by using their Azure AD credentials",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:A",
+    "2:A",
+    "3:B"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:A",
+     "2:A",
+     "3:B"
+    ],
+    "note": "defaultAction es Allow, así que cualquier IP pública puede llegar a la cuenta. Una StorageV2 con LRS permite poner blobs concretos en Archive. No hay autenticación por identidad configurada para Files, y ser Global Administrator no da acceso a datos."
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 34,
+   "text": "You have an Azure subscription that contains a storage account named storage1.\nYou have the devices shown in the following table.\n[Imagen 1]\n\nFrom which devices can you use AzCopy to copy data to storage1?",
+   "images": [
+    "https://www.examtopics.com/assets/media/exam-media/04223/0020700001.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "Device 1 only"
+    },
+    {
+     "key": "B",
+     "text": "Device1, Device2 and Device3"
+    },
+    {
+     "key": "C",
+     "text": "Device1 and Device2 only"
+    },
+    {
+     "key": "D",
+     "text": "Device1 and Device3 only"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "AzCopy funciona en Windows, Linux y macOS, así que vale en los tres dispositivos.",
+    "why": {
+     "A": "También funciona en Linux y macOS.",
+     "C": "También funciona en macOS.",
+     "D": "También funciona en Linux."
+    }
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 35,
+   "text": "You have an Azure Storage account named storage1 that contains a blob container named container1.\nYou need to prevent new content added to container1 from being modified for one year.\nWhat should you configure?",
+   "options": [
+    {
+     "key": "A",
+     "text": "the access tier"
+    },
+    {
+     "key": "B",
+     "text": "an access policy"
+    },
+    {
+     "key": "C",
+     "text": "the Access control (IAM) settings"
+    },
+    {
+     "key": "D",
+     "text": "the access level"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "En la directiva de acceso del contenedor se configura almacenamiento inmutable con retención por tiempo (un año), y los blobs nuevos no se pueden modificar.",
+    "why": {
+     "A": "El nivel de acceso es de coste y rendimiento, no de inmutabilidad.",
+     "C": "IAM controla quién accede, pero un administrador podría seguir modificando.",
+     "D": "El nivel de acceso público solo regula la lectura anónima."
+    }
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 36,
+   "text": "You are configuring Azure Active Directory (Azure AD) authentication for an Azure Storage account named storage1.\nYou need to ensure that the members of a group named Group1 can upload files by using the Azure portal. The solution must use the principle of least privilege.\nWhich two roles should you configure for storage1? Each correct answer presents part of the solution.\nNOTE: Each correct selection is worth one point.",
+   "options": [
+    {
+     "key": "A",
+     "text": "Storage Account Contributor"
+    },
+    {
+     "key": "B",
+     "text": "Storage Blob Data Contributor"
+    },
+    {
+     "key": "C",
+     "text": "Reader"
+    },
+    {
+     "key": "D",
+     "text": "Contributor"
+    },
+    {
+     "key": "E",
+     "text": "Storage Blob Data Reader"
+    }
+   ],
+   "correct": [
+    "B",
+    "C"
+   ],
+   "multi": true,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B",
+     "C"
+    ],
+    "note": "Storage Blob Data Contributor permite subir blobs con Azure AD, y Reader permite ver la cuenta en el portal para llegar hasta el contenedor.",
+    "why": {
+     "A": "Storage Account Contributor da control de la cuenta y sus claves: más de lo necesario.",
+     "D": "Contributor también es más de lo necesario.",
+     "E": "Storage Blob Data Reader solo permite leer, no subir."
+    }
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 37,
+   "text": "You have an on-premises server that contains a folder named D:\\Folder1.\nYou need to copy the contents of D:\\Folder1 to the public container in an Azure Storage account named contosodata.\nWhich command should you run?",
+   "options": [
+    {
+     "key": "A",
+     "text": "https://contosodata.blob.core.windows.net/public"
+    },
+    {
+     "key": "B",
+     "text": "azcopy sync D:\\folder1 https://contosodata.blob.core.windows.net/public --snapshot"
+    },
+    {
+     "key": "C",
+     "text": "azcopy copy D:\\folder1 https://contosodata.blob.core.windows.net/public --recursive"
+    },
+    {
+     "key": "D",
+     "text": "az storage blob copy start-batch D:\\Folder1 https://contosodata.blob.core.windows.net/public"
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "azcopy copy con --recursive copia el contenido de la carpeta y sus subcarpetas al contenedor.",
+    "why": {
+     "A": "Es solo una URL, no un comando.",
+     "B": "--snapshot no es una opción de azcopy sync para esto.",
+     "D": "az storage blob copy start-batch copia entre ubicaciones de almacenamiento, no desde una carpeta local."
+    }
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 38,
+   "text": "You have an Azure subscription.\nIn the Azure portal, you plan to create a storage account named storage1 that will have the following settings:\n• Performance: Standard\n• Replication: Zone-redundant storage (ZRS)\n• Access tier (default): Cool\n• Hierarchical namespace: Disabled\nYou need to ensure that you can set Account kind for storage1 to BlockBlobStorage.\nWhich setting should you modify first?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Performance"
+    },
+    {
+     "key": "B",
+     "text": "Replication"
+    },
+    {
+     "key": "C",
+     "text": "Access tier (default)"
+    },
+    {
+     "key": "D",
+     "text": "Hierarchical namespace"
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "BlockBlobStorage solo existe con rendimiento Premium. Lo primero es cambiar Performance a Premium (además, Premium no tiene niveles de acceso).",
+    "why": {
+     "B": "La replicación no impide elegir BlockBlobStorage.",
+     "C": "El nivel de acceso desaparece al elegir Premium, pero lo que manda es Performance.",
+     "D": "El espacio de nombres jerárquico no bloquea ese tipo de cuenta."
+    }
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 39,
+   "text": "You create an Azure Storage account.\nYou plan to add 10 blob containers to the storage account.\nFor one of the containers, you need to use a different key to encrypt data at rest.\nWhat should you do before you create the container?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Generate a shared access signature (SAS)."
+    },
+    {
+     "key": "B",
+     "text": "Modify the minimum TLS version."
+    },
+    {
+     "key": "C",
+     "text": "Rotate the access keys."
+    },
+    {
+     "key": "D",
+     "text": "Create an encryption scope."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Un ámbito de cifrado permite cifrar un contenedor (o blobs) con una clave distinta de la del resto de la cuenta. Se crea antes del contenedor y se asigna al crearlo.",
+    "why": {
+     "A": "Una SAS da acceso, no cambia la clave de cifrado.",
+     "B": "La versión TLS cifra el tránsito, no los datos almacenados.",
+     "C": "Rotar las claves de acceso no cambia la clave de cifrado de los datos."
+    }
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 40,
+   "text": "You have an Azure subscription. The subscription contains a storage account named storage1 that has the lifecycle management rules shown in the following table.\n\n[Imagen 1]\n\nOn June 1, you store two blobs in storage1 as shown in the following table.\n\n[Imagen 2]\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.\n\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://img.examtopics.com/az-104/image578.png",
+    "https://img.examtopics.com/az-104/image579.png"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "On June 6, File1 will be stored in the Cool access tier.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "On June 1, File2 will be stored in the Cool access tier.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    },
+    {
+     "key": "3",
+     "label": "On June 16, File2 will be stored in the Archive access tier.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:B",
+    "2:B",
+    "3:B"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:B",
+     "2:B",
+     "3:B"
+    ],
+    "note": "File1 se mueve a Archive a los 3 días (Rule1), así que el 6 ya no está en Cool. El día 1 File2 acaba de subirse y sigue en Hot. File2 se borra a los 10 días (Rule3), antes de que se aplique la regla de Archive de 15 días."
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 41,
+   "text": "You need to create an Azure Storage account that meets the following requirements:\n• Minimizes costs\n• Supports hot, cool, and archive blob tiers\n• Provides fault tolerance if a disaster affects the Azure region where the account resides\nHow should you complete the command? To answer, select the appropriate options in the answer area.\nNOTE: Each correct selection is worth one point.",
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "--kind",
+     "options": [
+      {
+       "key": "A",
+       "text": "FileStorage"
+      },
+      {
+       "key": "B",
+       "text": "Storage"
+      },
+      {
+       "key": "C",
+       "text": "StorageV2"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "--sku",
+     "options": [
+      {
+       "key": "A",
+       "text": "Standard_GRS"
+      },
+      {
+       "key": "B",
+       "text": "Standard_LRS"
+      },
+      {
+       "key": "C",
+       "text": "Standard_RAGRS"
+      },
+      {
+       "key": "D",
+       "text": "Premium_LRS"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:C",
+    "2:A"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:C",
+     "2:A"
+    ],
+    "note": "StorageV2 admite los niveles Hot, Cool y Archive. Standard_GRS replica a otra región (protege ante un desastre regional) y es más barato que RA-GRS."
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 42,
+   "text": "You have an Azure subscription.\n\nYou plan to deploy a storage account named storage1 by using the following Azure Resource Manager (ARM) template.\n\n[Imagen 1]\n\nFor each of the following statements, select Yes if the statement is hue. Otherwise, select No.\n\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://img.examtopics.com/az-104/image582.png"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "Changes made to the data in storage1 can be rolled back after seven days.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "Only users located in the East US Azure region can connect to storage1.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    },
+    {
+     "key": "3",
+     "label": "Three copies of storage1 will be maintained in the East US Azure region.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Yes"
+      },
+      {
+       "key": "B",
+       "text": "No"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:B",
+    "2:B",
+    "3:A"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:B",
+     "2:B",
+     "3:A"
+    ],
+    "note": "La restauración a un momento dado está configurada para 6 días, así que no se puede volver atrás más allá. defaultAction Allow deja conectarse desde cualquier lugar. Standard_LRS guarda tres copias en la región de la cuenta, East US."
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 43,
+   "text": "You have an on-premises server that contains a folder named D:\\Folder1.\n\nYou need to copy the contents of D:\\Folder1 to the public container in an Azure Storage account named contosodata.\n\nWhich command should you run?",
+   "options": [
+    {
+     "key": "A",
+     "text": "az storage blob copy start D:\\Folder1 https://contosodata.blob.core.windows.net/public"
+    },
+    {
+     "key": "B",
+     "text": "azcopy sync D:\\folder1 https://contosodata.blob.core.windows.net/public --snapshot"
+    },
+    {
+     "key": "C",
+     "text": "azcopy copy D:\\folder1 https://contosodata.blob.core.windows.net/public --recursive"
+    },
+    {
+     "key": "D",
+     "text": "az storage blob copy start-batch D:\\Folder1 https://contosodata.blob.core.windows.net/public"
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "azcopy copy con --recursive copia todo el contenido de D:\\Folder1 al contenedor.",
+    "why": {
+     "A": "az storage blob copy start copia un blob ya existente en almacenamiento, no una carpeta local.",
+     "B": "--snapshot no es una opción válida de azcopy sync para esto.",
+     "D": "start-batch copia entre ubicaciones de almacenamiento, no desde una carpeta local."
+    }
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 44,
+   "text": "You have an Azure subscription that contains a storage account named storage1. The storage1 account contains a container named container1.\n\nYou need to create a lifecycle management rule for storage1 that will automatically move the blobs in container1 to the lowest-cost tier after 90 days.\n\nHow should you complete the rule? To answer, select the appropriate options in the answer area.\n\nNOTE: Each correct selection is worth one point.",
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "Action in baseBlob",
+     "options": [
+      {
+       "key": "A",
+       "text": "\"enableAutoTierToHotFromCool\""
+      },
+      {
+       "key": "B",
+       "text": "\"tierToArchive\""
+      },
+      {
+       "key": "C",
+       "text": "\"tierToCool\""
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "Filter",
+     "options": [
+      {
+       "key": "A",
+       "text": "\"blobIndexMatch\""
+      },
+      {
+       "key": "B",
+       "text": "\"blobTypes\""
+      },
+      {
+       "key": "C",
+       "text": "\"prefixMatch\""
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:B",
+    "2:C"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:B",
+     "2:C"
+    ],
+    "note": "El nivel más barato es Archive, así que la acción es tierToArchive a los 90 días. Para limitarlo a container1 se usa prefixMatch con \"container1/\"."
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 45,
+   "text": "You have an Azure subscription that contains a virtual machine named VM1.\n\nYou need to back up VM1. The solution must ensure that backups are stored across three availability zones in the primary region.\n\nWhich three actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
+   "type": "order",
+   "options": [
+    {
+     "key": "A",
+     "text": "Configure a replication policy."
+    },
+    {
+     "key": "B",
+     "text": "Set Replication to Zone-redundant storage (ZRS)."
+    },
+    {
+     "key": "C",
+     "text": "For VM1, create a backup policy and configure the backup."
+    },
+    {
+     "key": "D",
+     "text": "Set Replication to Locally-redundant storage (LRS)."
+    },
+    {
+     "key": "E",
+     "text": "Create a Recovery Services vault."
+    }
+   ],
+   "correct": [
+    "E",
+    "B",
+    "C"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "E",
+     "B",
+     "C"
+    ],
+    "note": "Se crea el almacén de Recovery Services, se cambia su redundancia a ZRS (antes de proteger nada, porque después no se puede cambiar) y se configura la copia de VM1 con su directiva."
+   },
+   "topic": "Supervisión y copias de seguridad"
+  },
+  {
+   "n": 46,
+   "text": "You have an Azure subscription named Subscription1.\n\nYou have 5 TB of data that you need to transfer to Subscription1.\n\nYou plan to use an Azure Import/Export job.\n\nWhat can you use as the destination of the imported data?",
+   "options": [
+    {
+     "key": "A",
+     "text": "an Azure Cosmos DB database"
+    },
+    {
+     "key": "B",
+     "text": "Azure File Storage"
+    },
+    {
+     "key": "C",
+     "text": "Azure SQL Database"
+    },
+    {
+     "key": "D",
+     "text": "a virtual machine"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Import/Export importa en Azure Files o en Blob Storage.",
+    "why": {
+     "A": "Cosmos DB no es destino.",
+     "C": "SQL Database no es destino.",
+     "D": "Una VM no es destino."
+    }
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 47,
+   "text": "You have an Azure subscription that contains the resources shown in the following table.\n\n[Imagen 1]\n\nYou need to perform the tasks shown in the following table.\n\n[Imagen 2]\n\nWhich tasks can you perform by using Azure Storage Explorer?",
+   "images": [
+    "https://img.examtopics.com/az-104/image589.png",
+    "https://img.examtopics.com/az-104/image590.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "Task1 and Task3 only"
+    },
+    {
+     "key": "B",
+     "text": "Task1, Task2, and Task3 only"
+    },
+    {
+     "key": "C",
+     "text": "Task1, Task3, and Task4 only"
+    },
+    {
+     "key": "D",
+     "text": "Task2, Task3, and Task4 only"
+    },
+    {
+     "key": "E",
+     "text": "Task1, Task2, Task3, and Task4"
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Storage Explorer gestiona el contenido de cuentas existentes: subir blobs (incluidos los de anexión), crear recursos compartidos y añadir entidades a tablas. No crea cuentas de almacenamiento.",
+    "why": {
+     "A": "Deja fuera Task2 y Task4, que sí se pueden hacer, e incluye Task1, que no.",
+     "B": "Task1 (crear una cuenta) no se puede hacer con Storage Explorer.",
+     "C": "Task1 no se puede hacer y Task2 sí.",
+     "E": "Task1 no se puede hacer con Storage Explorer."
+    }
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 48,
+   "text": "You have an Azure AD user named User1 and a read-access geo-redundant storage (RA-GRS) account named contoso2023.\nYou need to meet the following requirements:\n• User1 must be able to write blob data to contoso2023.\n• The contoso2023 account must fail over to its secondary endpoint.\nWhich two settings should you configure in the storage account blade?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Access Control (IAM)"
+    },
+    {
+     "key": "B",
+     "text": "Shared access signature"
+    },
+    {
+     "key": "C",
+     "text": "Networking"
+    },
+    {
+     "key": "D",
+     "text": "Geo-replication"
+    },
+    {
+     "key": "E",
+     "text": "Data protection"
+    },
+    {
+     "key": "F",
+     "text": "Object replication"
+    },
+    {
+     "key": "G",
+     "text": "Lifecycle management"
+    }
+   ],
+   "correct": [
+    "A",
+    "D"
+   ],
+   "multi": true,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A",
+     "D"
+    ],
+    "note": "En IAM se da a User1 un rol de datos como Storage Blob Data Contributor. La conmutación por error a la secundaria se inicia desde Geo-replication (Redundancia).",
+    "why": {
+     "B": "Una SAS no es un permiso de Azure AD para User1.",
+     "C": "Redes no inicia la conmutación por error.",
+     "E": "La protección de datos configura eliminación temporal y versiones.",
+     "F": "La replicación de objetos copia blobs a otra cuenta, no es la conmutación por error.",
+     "G": "El ciclo de vida mueve o borra blobs."
+    }
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 49,
+   "text": "You have an Azure subscription that contains a storage account named storage1.\n\nYou plan to create a blob container named container1.\n\nYou need to use customer-managed key encryption for container1.\n\nWhich key should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "an EC key that uses the P-384 curve only"
+    },
+    {
+     "key": "B",
+     "text": "an EC key that uses the P-521 curve only"
+    },
+    {
+     "key": "C",
+     "text": "an EC key that uses the P-384 curve or P-521 curve only"
+    },
+    {
+     "key": "D",
+     "text": "an RSA key with a key size of 4096 only"
+    },
+    {
+     "key": "E",
+     "text": "an RSA key type with a key size of 2048, 3072, or 4096 only"
+    }
+   ],
+   "correct": [
+    "E"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "E"
+    ],
+    "note": "Las claves administradas por el cliente para Azure Storage deben ser RSA (o RSA-HSM) de 2048, 3072 o 4096 bits.",
+    "why": {
+     "A": "Las claves EC no se admiten para el cifrado de Storage.",
+     "B": "Las claves EC no se admiten.",
+     "C": "Las claves EC no se admiten.",
+     "D": "4096 vale, pero también 2048 y 3072."
+    }
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 50,
+   "text": "You have an Azure subscription that contains a user named User1 and a storage account named storage1. The storage1 account contains the resources shown in the following table.\n\n[Imagen 1]\n\nUser1 is assigned the following roles for storage1:\n\n• Storage Blob Data Reader\n• Storage Table Data Contributor\n• Storage File Data SMB Share Contributor\n\nFor storage1, you create a shared access signature (SAS) named SAS1 that has the settings shown in the following exhibit. (Click the Exhibit tab.)\n\n[Imagen 2]\n\nTo which resources can User1 write by using SAS1 and key1? To answer, select the appropriate options in the answer area.\n\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://img.examtopics.com/az-104/image632.png",
+    "https://img.examtopics.com/az-104/image633.png"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "key1:",
+     "options": [
+      {
+       "key": "A",
+       "text": "Table1 only"
+      },
+      {
+       "key": "B",
+       "text": "Table1 and container1 only"
+      },
+      {
+       "key": "C",
+       "text": "folder1 and Table1 only"
+      },
+      {
+       "key": "D",
+       "text": "folder1 and container1 only"
+      },
+      {
+       "key": "E",
+       "text": "Table1, folder1, and container1"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "SAS1:",
+     "options": [
+      {
+       "key": "A",
+       "text": "Table1 only"
+      },
+      {
+       "key": "B",
+       "text": "Table1 and container1 only"
+      },
+      {
+       "key": "C",
+       "text": "folder1 and Table1 only"
+      },
+      {
+       "key": "D",
+       "text": "folder1 and container1 only"
+      },
+      {
+       "key": "E",
+       "text": "Table1, folder1, and container1"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:E",
+    "2:A"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:E",
+     "2:A"
+    ],
+    "note": "La clave de cuenta da acceso total a todos los servicios, sin importar los roles de User1. SAS1 solo tiene marcado el servicio Table, así que solo permite escribir en Table1."
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 51,
+   "text": "You have an Azure subscription that contains the storage account shown in the following exhibit.\n\n[Imagen 1]\n\nUse the drop-down menus to select the answer choice that completes each statement based on the information presented in the graphic\n\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://img.examtopics.com/az-104/image636.png"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "The maximum number of additional stored access policies that you can create for container1 is [answer choice].",
+     "options": [
+      {
+       "key": "A",
+       "text": "0"
+      },
+      {
+       "key": "B",
+       "text": "1"
+      },
+      {
+       "key": "C",
+       "text": "3"
+      },
+      {
+       "key": "D",
+       "text": "5"
+      },
+      {
+       "key": "E",
+       "text": "6"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "The maximum number of additional immutable blob storage policies that you can create for container1 is [answer choice].",
+     "options": [
+      {
+       "key": "A",
+       "text": "0"
+      },
+      {
+       "key": "B",
+       "text": "1"
+      },
+      {
+       "key": "C",
+       "text": "2"
+      },
+      {
+       "key": "D",
+       "text": "4"
+      },
+      {
+       "key": "E",
+       "text": "5"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:C",
+    "2:B"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:C",
+     "2:B"
+    ],
+    "note": "Un contenedor admite hasta 5 directivas de acceso almacenadas y ya hay 2, así que quedan 3. Ya tiene una directiva de retención por tiempo; solo se puede añadir además una retención legal (legal hold)."
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 52,
+   "text": "You have an Azure subscription that contains the resources in the following table.\n[Imagen 1]\n\nStore1 contains a file share named data. Data contains 5,000 files.\nYou need to synchronize the files in the file share named data to an on-premises server named Server1.\nWhich three actions should you perform? Each correct answer presents part of the solution.\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://www.examtopics.com/assets/media/exam-media/04223/0014900001.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "Create a container instance"
+    },
+    {
+     "key": "B",
+     "text": "Register Server1"
+    },
+    {
+     "key": "C",
+     "text": "Install the Azure File Sync agent on Server1"
+    },
+    {
+     "key": "D",
+     "text": "Download an automation script"
+    },
+    {
+     "key": "E",
+     "text": "Create a sync group"
+    }
+   ],
+   "correct": [
+    "B",
+    "C",
+    "E"
+   ],
+   "multi": true,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B",
+     "C",
+     "E"
+    ],
+    "note": "Para sincronizar con File Sync se instala el agente en Server1, se registra el servidor en el servicio de sincronización y se crea un grupo de sincronización con el recurso compartido y el servidor.",
+    "why": {
+     "A": "Una instancia de contenedor no interviene en File Sync.",
+     "D": "No hace falta ningún script de automatización."
+    }
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 53,
+   "text": "You have an Azure subscription named Subscription1.\n\nYou have 5 TB of data that you need to transfer to Subscription1.\n\nYou plan to use an Azure Import/Export job.\n\nWhat can you use as the destination of the imported data?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Azure Blob Storage"
+    },
+    {
+     "key": "B",
+     "text": "Azure Data Lake Store"
+    },
+    {
+     "key": "C",
+     "text": "Azure SQL Database"
+    },
+    {
+     "key": "D",
+     "text": "a virtual machine"
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Import/Export importa en Blob Storage o en Azure Files.",
+    "why": {
+     "B": "Data Lake Store (Gen1) no es destino.",
+     "C": "SQL Database no es destino.",
+     "D": "Una VM no es destino."
+    }
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 54,
+   "text": "You have an Azure subscription. The subscription contains a storage account named storage1 that has the lifecycle management rules shown in the following table.\n\n[Imagen 1]\n\nOn June 1, you store a blob named File1 in the Hot access tier of storage1.\n\nWhat is the state of File1 on June 7?",
+   "images": [
+    "https://img.examtopics.com/az-104/image639.png"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "stored in the Cool access tier"
+    },
+    {
+     "key": "B",
+     "text": "stored in the Archive access tier"
+    },
+    {
+     "key": "C",
+     "text": "stored in the Hot access tier"
+    },
+    {
+     "key": "D",
+     "text": "deleted"
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Las tres reglas se cumplen a los 5 días y, cuando coinciden varias acciones, gana la de menor coste: borrar el blob. El 7 de junio File1 ya está eliminado.",
+    "why": {
+     "A": "Pasar a Cool pierde frente a borrar.",
+     "B": "Pasar a Archive pierde frente a borrar.",
+     "C": "A los 6 días ya se han aplicado las reglas."
+    }
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 55,
+   "text": "You have an Azure subscription that contains the storage accounts shown in the following table.\n\n[Imagen 1]\n\nYou need to identify which storage accounts support lifecycle management, and which storage accounts support moving data to the Archive access tier.\n\nWhich storage accounts should you use? To answer, select the appropriate options in the answer area.\n\nNOTE: Each correct selection is worth one point.",
+   "images": [
+    "https://img.examtopics.com/az-104/image640.png"
+   ],
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "Lifecycle management:",
+     "options": [
+      {
+       "key": "A",
+       "text": "storage1 only"
+      },
+      {
+       "key": "B",
+       "text": "storage2 only"
+      },
+      {
+       "key": "C",
+       "text": "storage1 and storage3 only"
+      },
+      {
+       "key": "D",
+       "text": "storage2 and storage3 only"
+      },
+      {
+       "key": "E",
+       "text": "storage1, storage2, and storage3"
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "The Archive access tier:",
+     "options": [
+      {
+       "key": "A",
+       "text": "storage1 only"
+      },
+      {
+       "key": "B",
+       "text": "storage2 only"
+      },
+      {
+       "key": "C",
+       "text": "storage1 and storage3 only"
+      },
+      {
+       "key": "D",
+       "text": "storage2 and storage3 only"
+      },
+      {
+       "key": "E",
+       "text": "storage1, storage2, and storage3"
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:E",
+    "2:B"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:E",
+     "2:B"
+    ],
+    "note": "StorageV2, BlobStorage y BlockBlobStorage admiten reglas de ciclo de vida. El nivel Archive no está disponible con redundancia por zonas (ZRS ni GZRS), así que solo storage2 (RA-GRS) puede usarlo."
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 56,
+   "text": "You have an Azure subscription named Subscription1.\n\nYou have 5 TB of data that you need to transfer to Subscription1.\n\nYou plan to use an Azure Import/Export job.\n\nWhat can you use as the destination of the imported data?",
+   "options": [
+    {
+     "key": "A",
+     "text": "an Azure Cosmos DB database"
+    },
+    {
+     "key": "B",
+     "text": "Azure Data Lake Store"
+    },
+    {
+     "key": "C",
+     "text": "Azure Blob storage"
+    },
+    {
+     "key": "D",
+     "text": "Azure Data Factory"
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Import/Export importa en Blob Storage o en Azure Files.",
+    "why": {
+     "A": "Cosmos DB no es destino.",
+     "B": "Data Lake Store (Gen1) no es destino.",
+     "D": "Data Factory no es un almacén de destino."
+    }
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 57,
+   "text": "You have an Azure subscription that contains a storage account named storage1. The storage1 account contains a container named container1.\n\nYou create a blob lifecycle rule named rule1.\n\nYou need to configure rule1 to automatically move blobs that were NOT updated for 45 days from contained to the Cool access tier.\n\nHow should you complete the rule? To answer, select the appropriate options in the answer area.\n\nNOTE: Each correct selection is worth one point.",
+   "type": "hotspot",
+   "boxes": [
+    {
+     "key": "1",
+     "label": "Condition for tierToCool",
+     "options": [
+      {
+       "key": "A",
+       "text": "\"daysAfterCreationGreaterThan\""
+      },
+      {
+       "key": "B",
+       "text": "\"daysAfterLastAccessTimeGreaterThan\""
+      },
+      {
+       "key": "C",
+       "text": "\"daysAfterModificationGreaterThan\""
+      }
+     ]
+    },
+    {
+     "key": "2",
+     "label": "blobTypes",
+     "options": [
+      {
+       "key": "A",
+       "text": "\"AppendBlob\""
+      },
+      {
+       "key": "B",
+       "text": "\"Blockblob\""
+      },
+      {
+       "key": "C",
+       "text": "\"Pageblob\""
+      }
+     ]
+    }
+   ],
+   "correct": [
+    "1:C",
+    "2:B"
+   ],
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "1:C",
+     "2:B"
+    ],
+    "note": "Lo que no se ha actualizado en 45 días se mide con daysAfterModificationGreaterThan. Las reglas de ciclo de vida para mover de nivel se aplican a blobs en bloques."
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 58,
+   "text": "You have an Azure subscription named Subscription1.\n\nYou have 5 TB of data that you need to transfer to Subscription1.\n\nYou plan to use an Azure Import/Export job.\n\nWhat can you use as the destination of the imported data?",
+   "options": [
+    {
+     "key": "A",
+     "text": "an Azure Cosmos DB database"
+    },
+    {
+     "key": "B",
+     "text": "Azure Blob Storage"
+    },
+    {
+     "key": "C",
+     "text": "Azure SQL Database"
+    },
+    {
+     "key": "D",
+     "text": "the Azure File Sync Storage Sync Service"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Import/Export importa en Blob Storage o en Azure Files.",
+    "why": {
+     "A": "Cosmos DB no es destino.",
+     "C": "SQL Database no es destino.",
+     "D": "El servicio de File Sync no es destino."
+    }
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 59,
+   "text": "You plan to create an Azure Storage account named storage1 that will contain a file share named share1.\n\nYou need to ensure that share1 can support SMB Multichannel. The solution must minimize costs.\n\nHow should you configure storage?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Premium performance with locally-redundant storage (LRS)"
+    },
+    {
+     "key": "B",
+     "text": "Standard performance with zone-redundant storage (ZRS)"
+    },
+    {
+     "key": "C",
+     "text": "Premium performance with geo-redundant storage (GRS)"
+    },
+    {
+     "key": "D",
+     "text": "Standard performance with locally-redundant storage (LRS)"
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "SMB Multichannel solo existe en recursos compartidos Premium (FileStorage). LRS es la redundancia más barata, y Premium no admite GRS.",
+    "why": {
+     "B": "Standard no admite SMB Multichannel.",
+     "C": "Los recursos compartidos Premium no admiten GRS.",
+     "D": "Standard no admite SMB Multichannel."
+    }
+   },
+   "topic": "Almacenamiento"
+  },
+  {
+   "n": 60,
+   "text": "You have an Azure subscription named Subscription1.\n\nYou have 5 TB of data that you need to transfer to Subscription1.\n\nYou plan to use an Azure Import/Export job.\n\nWhat can you use as the destination of the imported data?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Azure Data Lake Store"
+    },
+    {
+     "key": "B",
+     "text": "Azure File Storage"
+    },
+    {
+     "key": "C",
+     "text": "Azure SQL Database"
+    },
+    {
+     "key": "D",
+     "text": "the Azure File Sync Storage Sync Service"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Import/Export importa en Azure Files o en Blob Storage.",
+    "why": {
+     "A": "Data Lake Store (Gen1) no es destino.",
+     "C": "SQL Database no es destino.",
+     "D": "El servicio de File Sync no es destino."
+    }
+   },
+   "topic": "Almacenamiento"
+  }
+ ]
+}
