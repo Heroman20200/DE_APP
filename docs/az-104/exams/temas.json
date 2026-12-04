@@ -1,0 +1,132 @@
+[
+ {
+  "area": "Identidades y gobierno",
+  "peso": "20-25%",
+  "temas": [
+   "Identidades y gobierno",
+   "Entra ID",
+   "Microsoft Entra ID",
+   "Usuarios y grupos",
+   "RBAC",
+   "Azure Policy",
+   "Bloqueos",
+   "Etiquetas",
+   "Suscripciones",
+   "Grupos de administración",
+   "Costes",
+   "SSPR"
+  ],
+  "resumen": "Quién puede entrar (Microsoft Entra ID: usuarios, grupos, invitados) y qué puede hacer sobre los recursos (RBAC). Azure Policy, bloqueos, etiquetas y grupos de administración ponen reglas y orden a las suscripciones.",
+  "claves": [
+   "RBAC dice quién puede hacer qué; Azure Policy dice qué se puede crear y cómo, sea quien sea.",
+   "Owner gestiona recursos y accesos; Contributor gestiona recursos pero no da permisos; Reader solo mira; User Access Administrator solo da permisos.",
+   "Los permisos y las directivas se heredan hacia abajo: grupo de administración > suscripción > grupo de recursos > recurso.",
+   "Bloqueo CanNotDelete deja modificar pero no borrar; ReadOnly no deja ni modificar. Afectan incluso al Owner.",
+   "Las etiquetas no se heredan solas: usa Azure Policy (por ejemplo, heredar etiqueta del grupo de recursos)."
+  ]
+ },
+ {
+  "area": "Almacenamiento",
+  "peso": "15-20%",
+  "temas": [
+   "Almacenamiento",
+   "Storage",
+   "Cuentas de almacenamiento",
+   "Blob Storage",
+   "Azure Files",
+   "SAS",
+   "Redundancia",
+   "AzCopy",
+   "Ciclo de vida"
+  ],
+  "resumen": "Cuentas de almacenamiento (blobs, archivos, colas y tablas): cómo se replican, cómo se da acceso (claves, SAS, Entra ID, firewall) y cómo se ahorra con niveles de acceso y reglas de ciclo de vida.",
+  "claves": [
+   "Redundancia: LRS (un centro de datos), ZRS (zonas de la región), GRS/RA-GRS (otra región), GZRS/RA-GZRS (zonas + otra región). RA = puedes leer en la secundaria.",
+   "SAS da acceso limitado en tiempo y permisos; con una directiva de acceso almacenada puedes revocarla sin rotar la clave.",
+   "Niveles: Hot, Cool (30 días mín.), Cold (90), Archive (180, hay que rehidratar para leer).",
+   "Para copiar muchos datos: AzCopy; para explorar a mano: Storage Explorer.",
+   "Azure Files se monta por SMB (puerto 445) o NFS; Azure File Sync lo sincroniza con servidores Windows."
+  ]
+ },
+ {
+  "area": "Proceso",
+  "peso": "20-25%",
+  "temas": [
+   "Proceso",
+   "Máquinas virtuales",
+   "VM",
+   "VMSS",
+   "Conjuntos de escalado",
+   "ARM",
+   "Bicep",
+   "Plantillas",
+   "App Service",
+   "Contenedores",
+   "ACI",
+   "Container Apps",
+   "ACR"
+  ],
+  "resumen": "Crear y mantener lo que ejecuta código: máquinas virtuales y conjuntos de escalado, App Service, contenedores (ACR, ACI, Container Apps) y despliegues repetibles con plantillas ARM o Bicep.",
+  "claves": [
+   "Conjunto de disponibilidad: 99,95% (dominios de error y actualización en un centro de datos). Zonas de disponibilidad: 99,99%.",
+   "Cambiar el tamaño de una VM puede requerir desasignarla si el nuevo tamaño no está en el clúster actual.",
+   "El plan de App Service define precio y escalado; las ranuras de implementación necesitan nivel Standard o superior.",
+   "ACI para un contenedor rápido y sin orquestador; Container Apps para microservicios que escalan solos (incluso a cero).",
+   "ARM/Bicep son declarativos; el modo Complete borra lo que no esté en la plantilla, el Incremental (por defecto) no."
+  ]
+ },
+ {
+  "area": "Redes",
+  "peso": "15-20%",
+  "temas": [
+   "Redes",
+   "Redes virtuales",
+   "VNet",
+   "Emparejamiento",
+   "Peering",
+   "NSG",
+   "ASG",
+   "DNS",
+   "Load Balancer",
+   "Equilibrador de carga",
+   "Bastion",
+   "Private Endpoint",
+   "Service Endpoint",
+   "Rutas",
+   "UDR",
+   "VPN"
+  ],
+  "resumen": "Redes virtuales y subredes, cómo se conectan (emparejamiento, VPN), cómo se protegen (NSG, ASG, Bastion, puntos de conexión) y cómo se resuelven nombres y se reparte el tráfico (Azure DNS, Load Balancer).",
+  "claves": [
+   "El emparejamiento no es transitivo y los espacios de direcciones no pueden solaparse.",
+   "Las reglas de NSG se evalúan por prioridad (número más bajo primero) y la primera que coincide decide.",
+   "Service endpoint: el tráfico va por la red troncal de Azure pero el servicio sigue con IP pública. Private endpoint: el servicio recibe una IP privada en tu VNet.",
+   "Bastion da RDP/SSH por el navegador sin IP pública en la VM; necesita la subred AzureBastionSubnet.",
+   "Load Balancer es capa 4 (TCP/UDP); Application Gateway es capa 7 (HTTP, rutas por URL, WAF)."
+  ]
+ },
+ {
+  "area": "Supervisión y copias de seguridad",
+  "peso": "10-15%",
+  "temas": [
+   "Supervisión y copias de seguridad",
+   "Supervisión",
+   "Azure Monitor",
+   "Log Analytics",
+   "Alertas",
+   "Network Watcher",
+   "Backup",
+   "Azure Backup",
+   "Site Recovery",
+   "Recovery Services"
+  ],
+  "resumen": "Azure Monitor (métricas, registros, alertas, Insights), Network Watcher para diagnosticar la red, y Azure Backup y Site Recovery para recuperar datos o levantar las VMs en otra región.",
+  "claves": [
+   "Métricas: números cada poco tiempo, casi en tiempo real. Registros: eventos detallados que se consultan con KQL en Log Analytics.",
+   "Una alerta = regla (qué vigilar) + grupo de acciones (a quién avisar o qué ejecutar). Las reglas de procesamiento silencian o cambian alertas.",
+   "El almacén de Recovery Services debe estar en la misma región que las VMs que protege.",
+   "Site Recovery replica VMs a otra región para conmutar por error; Backup guarda copias para restaurar.",
+   "Network Watcher: Comprobación de flujo IP (¿qué regla bloquea?), Próximo salto (¿por dónde va?), Connection monitor (conectividad continua)."
+  ]
+ }
+]

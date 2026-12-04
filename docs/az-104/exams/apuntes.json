@@ -1,0 +1,286 @@
+[
+ {
+  "area": "Identidades y gobierno",
+  "peso": "20-25%",
+  "intro": "Usuarios y grupos de Microsoft Entra ID, permisos con RBAC y reglas de gobierno sobre suscripciones y recursos.",
+  "puntos": [
+   "Microsoft Entra ID (antes Azure AD) es el directorio. Un inquilino puede tener varias suscripciones; cada suscripción confía en un solo inquilino.",
+   "Grupos: de seguridad (para permisos) o de Microsoft 365 (buzón y colaboración). Pertenencia asignada o dinámica; la dinámica necesita licencia Entra ID P1.",
+   "Usuarios externos: invitación B2B. Quedan como tipo Invitado (Guest) en tu directorio y se autentican en su propia organización.",
+   "Las licencias se pueden asignar a grupos. El usuario necesita la ubicación de uso (Usage location) rellena para recibir una licencia.",
+   "SSPR (autoservicio de contraseña): se activa para Ninguno, Seleccionados (un grupo) o Todos. Pide métodos de autenticación, por ejemplo móvil o correo.",
+   "RBAC = entidad de seguridad + definición de rol + ámbito. Se hereda hacia abajo y se suma: los permisos efectivos son la unión de todas las asignaciones.",
+   "Roles clave: Owner (todo, incluso dar acceso), Contributor (todo menos dar acceso), Reader (solo ver), User Access Administrator (solo gestionar accesos). Hay roles específicos, como Virtual Machine Contributor.",
+   "Los roles de Entra ID (Global Administrator, User Administrator...) gestionan el directorio; los roles de Azure (RBAC) gestionan recursos. Son cosas distintas.",
+   "Para un rol a medida: rol personalizado en JSON con Actions, NotActions, DataActions y AssignableScopes.",
+   "Azure Policy evalúa recursos: Deny (bloquea), Audit (avisa), Append/Modify (añade o cambia propiedades), DeployIfNotExists (despliega lo que falta). Varias directivas juntas forman una iniciativa.",
+   "Los recursos que ya existían no se corrigen solos: para Modify o DeployIfNotExists hace falta una tarea de corrección (remediation) con identidad administrada.",
+   "Bloqueos: CanNotDelete (se puede modificar, no borrar) y ReadOnly (ni modificar). Se heredan y afectan a todos, también al Owner; hay que quitarlos antes.",
+   "Etiquetas: pares nombre-valor para organizar y repartir costes. No se heredan del grupo de recursos salvo con Azure Policy. Máximo 50 por recurso.",
+   "Mover recursos entre grupos o suscripciones: el grupo de origen y el de destino quedan bloqueados durante el traslado; el recurso no cambia de región.",
+   "Costes: presupuestos con alertas (avisan, no paran recursos), Cost Management para analizar, Azure Advisor para recomendaciones (por ejemplo, VMs infrautilizadas).",
+   "Grupos de administración: agrupan suscripciones para aplicar Policy y RBAC de una vez. Hasta 6 niveles de profundidad (sin contar la raíz)."
+  ],
+  "pistas": [
+   {
+    "si": "impedir que se creen recursos fuera de ciertas regiones",
+    "entonces": "Azure Policy con efecto Deny (ubicaciones permitidas)"
+   },
+   {
+    "si": "que nadie borre un recurso, aunque sea Owner",
+    "entonces": "bloqueo CanNotDelete"
+   },
+   {
+    "si": "dar permisos a alguien sin que pueda dar permisos a otros",
+    "entonces": "rol Contributor (o uno específico), no Owner"
+   },
+   {
+    "si": "solo gestionar quién tiene acceso, sin tocar recursos",
+    "entonces": "User Access Administrator"
+   },
+   {
+    "si": "aplicar la misma directiva a muchas suscripciones",
+    "entonces": "asignarla en un grupo de administración"
+   },
+   {
+    "si": "usuarios añadidos o quitados de un grupo según su departamento",
+    "entonces": "grupo con pertenencia dinámica (Entra ID P1)"
+   },
+   {
+    "si": "un socio externo necesita acceso a un recurso",
+    "entonces": "invitarlo como usuario invitado B2B y asignarle un rol"
+   },
+   {
+    "si": "etiquetar automáticamente con la etiqueta del grupo de recursos",
+    "entonces": "Azure Policy de herencia de etiquetas con Modify"
+   }
+  ]
+ },
+ {
+  "area": "Almacenamiento",
+  "peso": "15-20%",
+  "intro": "Cuentas de almacenamiento, redundancia, acceso seguro y gestión de blobs y Azure Files.",
+  "puntos": [
+   "Tipo de cuenta recomendado: Standard general-purpose v2 (blobs, archivos, colas, tablas). Premium para baja latencia: block blobs, file shares o page blobs por separado.",
+   "Redundancia: LRS (3 copias en un centro de datos), ZRS (3 zonas), GRS (LRS + copia en la región emparejada), GZRS (ZRS + región emparejada). Con RA- puedes leer en la secundaria.",
+   "Se puede cambiar la redundancia después (algunas conversiones, como a ZRS, se piden como migración). Premium solo admite LRS y ZRS.",
+   "Acceso: claves de cuenta (acceso total, rotar con dos claves), SAS (limitado en permisos, tiempo e IP), Entra ID + RBAC (por ejemplo Storage Blob Data Reader) y acceso anónimo si se permite.",
+   "Tipos de SAS: de cuenta, de servicio y de delegación de usuario (firmada con credenciales de Entra ID, la más segura para blobs).",
+   "Directiva de acceso almacenada: define permisos y caducidad en el contenedor; las SAS que la usan se revocan cambiando o borrando la directiva. Sin ella, revocar obliga a rotar la clave.",
+   "Firewall de la cuenta: permitir solo redes virtuales o IPs concretas. La excepción de 'servicios de Microsoft de confianza' deja pasar, por ejemplo, Azure Backup.",
+   "Azure Files: recursos compartidos SMB/NFS. Acceso por identidad con AD DS local, Entra Domain Services o Entra Kerberos; luego permisos de recurso compartido por RBAC y NTFS.",
+   "Azure File Sync: servicio de sincronización + grupo de sincronización + agente en el servidor Windows. Cloud tiering deja en local solo lo que más se usa.",
+   "Niveles de acceso de blobs: Hot, Cool (mínimo 30 días), Cold (90) y Archive (180, fuera de línea; hay que rehidratar, que tarda horas).",
+   "Administración del ciclo de vida: reglas que mueven blobs a niveles más fríos o los borran según días desde la última modificación o acceso.",
+   "Protección de datos: eliminación temporal de blobs y contenedores (días de retención), control de versiones, instantáneas y almacenamiento inmutable (WORM).",
+   "Replicación de objetos: copia blobs de forma asíncrona entre cuentas. Necesita el control de versiones en ambas cuentas y la fuente de cambios en la de origen.",
+   "Cifrado: siempre activo con claves de Microsoft; puedes usar claves propias en Key Vault (customer-managed) o cifrado de infraestructura (doble cifrado), que solo se elige al crear la cuenta.",
+   "AzCopy: línea de comandos para copias masivas (azcopy copy, azcopy sync). Storage Explorer: aplicación gráfica. Data Box: para enviar muchísimos datos por mensajería."
+  ],
+  "pistas": [
+   {
+    "si": "leer datos en la región secundaria sin esperar a una conmutación",
+    "entonces": "RA-GRS o RA-GZRS"
+   },
+   {
+    "si": "sobrevivir a la caída de una zona sin salir de la región",
+    "entonces": "ZRS"
+   },
+   {
+    "si": "dar acceso temporal a un blob sin compartir la clave",
+    "entonces": "SAS (mejor de delegación de usuario)"
+   },
+   {
+    "si": "poder revocar SAS ya entregadas sin rotar claves",
+    "entonces": "directiva de acceso almacenada"
+   },
+   {
+    "si": "mover a archivo los blobs que nadie toca en 180 días",
+    "entonces": "regla de administración del ciclo de vida"
+   },
+   {
+    "si": "recuperar un blob borrado por error",
+    "entonces": "eliminación temporal (soft delete)"
+   },
+   {
+    "si": "copiar millones de archivos desde local",
+    "entonces": "AzCopy"
+   },
+   {
+    "si": "servidores de archivos locales con caché de lo más usado",
+    "entonces": "Azure File Sync con cloud tiering"
+   }
+  ]
+ },
+ {
+  "area": "Proceso",
+  "peso": "20-25%",
+  "intro": "Máquinas virtuales, conjuntos de escalado, App Service, contenedores y plantillas ARM o Bicep.",
+  "puntos": [
+   "ARM y Bicep: plantillas declarativas. Bicep se compila a ARM JSON (az bicep decompile convierte JSON a Bicep). Partes: parameters, variables, resources, outputs.",
+   "Modo de despliegue Incremental (por defecto) deja lo que ya hay; Complete borra del grupo de recursos lo que no esté en la plantilla.",
+   "Puedes exportar la plantilla de un grupo de recursos o de un despliegue anterior desde el portal.",
+   "Disponibilidad de VMs: conjunto de disponibilidad (dominios de error y de actualización, 99,95%), zonas de disponibilidad (99,99%) y una VM sola con disco Premium SSD (99,9%).",
+   "Una VM solo se puede añadir a un conjunto de disponibilidad al crearla. Para cambiarla hay que recrearla.",
+   "Cambiar de tamaño reinicia la VM; si el tamaño no está disponible en el clúster de hardware actual, hay que desasignarla primero.",
+   "Discos: Standard HDD, Standard SSD, Premium SSD, Premium SSD v2 y Ultra. Un disco de datos se puede ampliar, no reducir. El disco temporal se pierde al desasignar.",
+   "Cifrado: Azure Disk Encryption (BitLocker/DM-Crypt, claves en Key Vault) o cifrado en el host (encryption at host), que cifra también el disco temporal y la caché.",
+   "Mover una VM a otro grupo de recursos o suscripción: mover el recurso con sus dependencias. A otra región: Azure Resource Mover o Site Recovery.",
+   "Conjuntos de escalado (VMSS): VMs iguales que escalan con reglas (por ejemplo CPU > 70%) o por horario. Modo de orquestación Uniform o Flexible.",
+   "App Service: el plan define región, tamaño y precio. Free/Shared no escalan; Basic escala a mano; Standard y superiores tienen escalado automático, ranuras y copias de seguridad.",
+   "Ranuras de implementación (Standard o superior): despliegas en staging y haces swap a producción sin cortes. Las configuraciones marcadas como 'de ranura' no se intercambian.",
+   "Dominio personalizado: registro CNAME (subdominio) o A + TXT (dominio raíz) para validar. TLS con certificado administrado gratis, importado de Key Vault o subido.",
+   "Contenedores: Azure Container Registry guarda las imágenes (niveles Basic, Standard, Premium con geo-replicación). ACI ejecuta contenedores sueltos; los grupos de contenedores comparten red y almacenamiento.",
+   "Azure Container Apps: microservicios con escalado automático por HTTP, eventos o CPU (KEDA), incluso a cero réplicas."
+  ],
+  "pistas": [
+   {
+    "si": "protegerse de la caída de un centro de datos entero",
+    "entonces": "zonas de disponibilidad"
+   },
+   {
+    "si": "protegerse de fallos de rack o de mantenimiento planificado",
+    "entonces": "conjunto de disponibilidad"
+   },
+   {
+    "si": "probar una versión nueva de la web y pasarla a producción sin cortes",
+    "entonces": "ranura de implementación + swap (Standard o superior)"
+   },
+   {
+    "si": "que el número de VMs suba y baje solo según la carga",
+    "entonces": "conjunto de escalado de VM con escalado automático"
+   },
+   {
+    "si": "ejecutar un contenedor puntual sin gestionar servidores",
+    "entonces": "Azure Container Instances"
+   },
+   {
+    "si": "desplegar lo mismo muchas veces de forma repetible",
+    "entonces": "plantilla ARM o Bicep"
+   },
+   {
+    "si": "que el despliegue borre lo que no está en la plantilla",
+    "entonces": "modo Complete"
+   },
+   {
+    "si": "cifrar también el disco temporal y la caché de la VM",
+    "entonces": "cifrado en el host (encryption at host)"
+   }
+  ]
+ },
+ {
+  "area": "Redes",
+  "peso": "15-20%",
+  "intro": "Redes virtuales, conectividad, seguridad de red, DNS y equilibrio de carga.",
+  "puntos": [
+   "VNet: espacio de direcciones privado en una región y una suscripción. Azure reserva 5 IPs en cada subred (la primera, las tres siguientes y la última).",
+   "Emparejamiento (peering): conecta VNets por la red troncal de Azure, también entre regiones (global). No es transitivo y los espacios no pueden solaparse.",
+   "Para que una VNet use la puerta de enlace VPN de otra a través del peering: 'Permitir tránsito de puerta de enlace' en la que la tiene y 'Usar puertas de enlace remotas' en la otra.",
+   "IP pública: SKU Standard (estática, segura por defecto, con zonas) o Basic (retirada). Una IP pública Standard necesita un NSG que permita el tráfico.",
+   "Rutas definidas por el usuario (UDR): tabla de rutas asociada a una subred; por ejemplo, enviar 0.0.0.0/0 a una aplicación virtual (firewall) como próximo salto.",
+   "NSG: reglas con prioridad 100-4096; gana la de número más bajo que coincida. Se pueden asociar a subred y a NIC: el tráfico debe pasar los dos.",
+   "Reglas por defecto de un NSG: permiten el tráfico dentro de la VNet y desde Azure Load Balancer, y deniegan el resto de entrada.",
+   "ASG (grupos de seguridad de aplicaciones): agrupan NICs por función (web, bd) para usarlos como origen o destino en las reglas del NSG en lugar de IPs.",
+   "Reglas de seguridad efectivas: en la NIC de la VM o con Network Watcher se ve el resultado combinado de los NSG de subred y NIC.",
+   "Azure Bastion: RDP/SSH desde el portal por TLS, sin IP pública en las VMs. Va en una subred llamada AzureBastionSubnet (/26 o mayor).",
+   "Service endpoint: la subred llega al servicio PaaS por la red troncal y el servicio puede restringirse a esa subred, pero sigue con su IP pública.",
+   "Private endpoint: una NIC con IP privada de tu VNet para el servicio PaaS. Necesita DNS privado (zona privatelink) para resolver el nombre a la IP privada.",
+   "Azure DNS: zonas públicas (delegar cambiando los NS en el registrador) y zonas privadas vinculadas a VNets, con registro automático de las VMs si se activa.",
+   "Load Balancer (capa 4): público o interno, con grupo de back-end, sonda de estado y reglas. SKU Standard con zonas; las VMs del back-end deben estar en la misma VNet.",
+   "Si el equilibrador no reparte tráfico: revisa la sonda de estado, el NSG (debe permitir la etiqueta AzureLoadBalancer) y que la aplicación escuche en el puerto."
+  ],
+  "pistas": [
+   {
+    "si": "conectar dos VNets con baja latencia y sin VPN",
+    "entonces": "emparejamiento de VNets"
+   },
+   {
+    "si": "A emparejada con B y B con C, pero A no llega a C",
+    "entonces": "el emparejamiento no es transitivo: emparejar A con C o usar un hub con enrutamiento"
+   },
+   {
+    "si": "entrar por RDP sin poner IP pública a la VM",
+    "entonces": "Azure Bastion"
+   },
+   {
+    "si": "que una cuenta de almacenamiento tenga IP privada en tu red",
+    "entonces": "private endpoint + zona DNS privada"
+   },
+   {
+    "si": "aplicar reglas a 'todas las VMs web' sin listar IPs",
+    "entonces": "grupo de seguridad de aplicaciones (ASG)"
+   },
+   {
+    "si": "forzar que el tráfico a internet pase por un firewall",
+    "entonces": "tabla de rutas (UDR) con 0.0.0.0/0 al firewall"
+   },
+   {
+    "si": "saber qué regla de NSG bloquea un paquete",
+    "entonces": "Comprobación de flujo IP de Network Watcher"
+   },
+   {
+    "si": "repartir tráfico HTTP por URL o con WAF",
+    "entonces": "Application Gateway (capa 7), no Load Balancer"
+   },
+   {
+    "si": "que los nombres de las VMs se registren solos en un DNS privado",
+    "entonces": "zona DNS privada con registro automático en el vínculo de la VNet"
+   }
+  ]
+ },
+ {
+  "area": "Supervisión y copias de seguridad",
+  "peso": "10-15%",
+  "intro": "Azure Monitor, alertas, Network Watcher, Azure Backup y Site Recovery.",
+  "puntos": [
+   "Azure Monitor recoge métricas (numéricas, casi en tiempo real, 93 días) y registros (eventos y trazas, en un área de trabajo de Log Analytics, consultas KQL).",
+   "Configuración de diagnóstico: envía registros y métricas de un recurso a Log Analytics, a una cuenta de almacenamiento o a Event Hubs.",
+   "El registro de actividad dice quién hizo qué en el plano de control (crear, borrar, cambiar recursos). Se guarda 90 días; para más, envíalo a Log Analytics.",
+   "Para las VMs: Azure Monitor Agent con reglas de recopilación de datos (DCR). VM Insights muestra rendimiento y mapa de dependencias.",
+   "Alertas: regla (métrica, registro, registro de actividad o estado del servicio) + grupo de acciones (correo, SMS, push, voz, webhook, Logic App, Function, runbook).",
+   "Reglas de procesamiento de alertas: suprimen notificaciones durante un mantenimiento o añaden grupos de acciones a muchas alertas a la vez.",
+   "Network Watcher: Comprobación de flujo IP, Próximo salto, Solución de problemas de conexión, registros de flujo y Connection monitor. Se habilita por región.",
+   "Almacén de Recovery Services: Azure Backup de VMs, SQL en VM, Azure Files y agente MARS; también Site Recovery. Debe estar en la misma región que lo que protege.",
+   "Almacén de Backup (Backup vault): copias de discos administrados, blobs, PostgreSQL y AKS.",
+   "Directiva de copia de seguridad: frecuencia (diaria, semanal o cada pocas horas en la mejorada) y retención. Instantáneas instantáneas para restaurar rápido.",
+   "Restaurar una VM: crear VM nueva, reemplazar discos o restaurar discos. También restauración de archivos sueltos montando el punto de recuperación.",
+   "La eliminación temporal del almacén guarda 14 días las copias borradas. Antes de borrar un almacén hay que quitar todos los elementos protegidos.",
+   "Site Recovery: replica VMs a otra región. Pasos: habilitar replicación, conmutación por error de prueba (en red aislada), conmutación por error y conmutación por recuperación.",
+   "Informes de copia de seguridad: necesitan un área de Log Analytics que reciba los diagnósticos del almacén."
+  ],
+  "pistas": [
+   {
+    "si": "avisar por SMS cuando la CPU pase del 80%",
+    "entonces": "alerta de métrica + grupo de acciones con SMS"
+   },
+   {
+    "si": "saber quién borró un recurso",
+    "entonces": "registro de actividad"
+   },
+   {
+    "si": "consultar registros de varias VMs con un lenguaje de consulta",
+    "entonces": "Log Analytics con KQL"
+   },
+   {
+    "si": "silenciar alertas durante una ventana de mantenimiento",
+    "entonces": "regla de procesamiento de alertas"
+   },
+   {
+    "si": "hacer copia de VMs de West Europe",
+    "entonces": "almacén de Recovery Services en West Europe"
+   },
+   {
+    "si": "levantar las VMs en otra región si cae la principal",
+    "entonces": "Azure Site Recovery"
+   },
+   {
+    "si": "probar la recuperación sin afectar a producción",
+    "entonces": "conmutación por error de prueba de Site Recovery"
+   },
+   {
+    "si": "ver por dónde sale el tráfico de una VM",
+    "entonces": "Próximo salto de Network Watcher"
+   }
+  ]
+ }
+]
